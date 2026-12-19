@@ -10,7 +10,7 @@
 | --- | --- | ---: | ---: | --- | --- |
 | [PS28_R5X](./PS28_R5X/) | 双路交织 · 三级流水 SAR | 12 bit | 4 GS/s | TSMC 28 nm HPC+ | [报告](./PS28_R5X/PS28_R5X_Design_Report.pdf) · [下载 ZIP](./PS28_R5X/PS28_R5X_T28HPCplus.zip?raw=1) |
 | [PL14_R7D](./PL14_R7D/) | 双路交织 · 四级 MDAC / Flash 流水线 | 14 bit | 2.5 GS/s | TSMC 28 nm HPC+ | [报告](./PL14_R7D/04_Report/PL14_R7D_Design_Report.pdf) · [下载 ZIP](./PL14_R7D/PL14_R7D_Design.zip?raw=1) |
-| [SDM32_SP](./SDM32_SP/) | 三级开关电容 ΣΔ · 1 位反馈 | 32 位输出 | 10 kS/s | SMIC BC018 180 nm | [报告](./SDM32_SP/04_Report/SDM32_SP_Design_Report.pdf) · [下载 ZIP](./SDM32_SP/SDM32_SP_Design.zip?raw=1) |
+| [SDM32_SP](./SDM32_SP/) | 三级开关电容 ΣΔ · 1 位反馈 | 32 bit | 10 kS/s | SMIC BC018 180 nm | [报告](./SDM32_SP/04_Report/SDM32_SP_Design_Report.pdf) · [下载 ZIP](./SDM32_SP/SDM32_SP_Design.zip?raw=1) |
 
 ## 源码导航
 
