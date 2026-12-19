@@ -1,0 +1,42 @@
+// SDM32 SP | sp_clock_peak_tt
+// Based on a completed TT run. Parameters match the archived circuit and stimulus.
+simulator lang=spectre
+include "tech_tt.scs"
+include "../01_Netlist/sdm32.scs"
+parameters VDD=1.8 VA=5 A=2.5 CM=2.5 F=1000 Fm=8000000 T=1/Fm NC=15
+Vsup (vdd 0) vsource dc=VDD
+Vana (va 0) vsource dc=VA
+Vip (vip 0) vsource type=sine sinedc=CM dc=CM ampl=A freq=F sinephase=90
+Vin (vin 0) vsource type=sine sinedc=CM dc=CM ampl=A freq=F sinephase=270
+Vr (rst 0) vsource type=pulse val0=VDD val1=0 delay=3*T+0.3n rise=100p fall=100p width=(NC+2)*T period=(NC+10)*T
+Vclk (clk 0) vsource type=pulse val0=0 val1=VDD delay=0.1n rise=100p fall=100p width=51n period=T
+X (vip vin va vdd 0 rst clk dout) sdm32 ns1=90 na1=72 nf1=3780 sc1=6 pg=12 ng=8 nd=8 nlo=5 ntop=12 nint=24 da=12 nsh=8 kp=22 kz=128 msh=2 mearly=6
+Xload (dout 0) mim2_typ2_ckt wr=9u lr=9u mr=1
+simOpts options temp=27 reltol=5e-06 vabstol=1e-7 iabstol=1e-12
+save X.X1n.Xs.m1 X.X1n.Xs.m2 X.X1n.Xs.m3 X.X1n.Xs.m4 X.X1n.Xs.m5 X.X1n.aux X.X1n.bot X.X1p.Xs.m1
+save X.X1p.Xs.m2 X.X1p.Xs.m3 X.X1p.Xs.m4 X.X1p.Xs.m5 X.X1p.aux X.X1p.bot X.X2n.bot X.X2n.top
+save X.X2n.zb X.X2n.zm X.X2p.bot X.X2p.top X.X2p.zb X.X2p.zm X.X3n.bot X.X3n.top
+save X.X3p.bot X.X3p.top X.Xbn.bp X.Xbn.ns X.Xbn.ps X.Xck.X1.Xn.x X.Xck.X1.r X.Xck.X1b.Xn.x
+save X.Xck.X1b.r X.Xck.X2.Xn.x X.Xck.X2.r X.Xck.X2b.Xn.x X.Xck.X2b.r X.Xck.Xd1.z X.Xck.Xd2.z X.Xck.Xd3.z
+save X.Xck.Xd4.z X.Xck.Xd5.z X.Xck.Xd6.z X.Xck.Xd7.z X.Xck.Xe.Xn.x X.Xck.Xe.r X.Xck.Xh.Xn.x X.Xck.Xh.r
+save X.Xck.b0 X.Xck.b1 X.Xck.b2 X.Xck.b4 X.Xck.b6 X.Xck.b7 X.Xck.d1 X.Xck.d2
+save X.Xck.d3 X.Xck.d4 X.Xck.d5 X.Xck.d6 X.Xck.d7 X.Xcmp.Xl1.x X.Xcmp.Xl2.x X.Xcmp.dn
+save X.Xcmp.dp X.Xcmp.r X.Xcmp.rb X.Xcmp.s X.Xcmp.yn X.Xcmp.yp X.Xenn.x X.Xenp.x
+save X.XgAS.x X.XgDT.x X.Xlh.b1 X.Xlh.b2 X.Xlh.lb X.Xlh.lt X.Xlh.t1 X.Xlh.t2
+save X.Xll.b1 X.Xll.b2 X.Xll.lb X.Xll.lt X.Xll.t1 X.Xll.t2 X.Xls.b1 X.Xls.b2
+save X.Xls.lb X.Xls.lt X.Xls.t1 X.Xls.t2 X.Xoa.cm X.Xoa.dn X.Xoa.dp X.Xoa.hn
+save X.Xoa.hp X.Xoa.s X.Xoa.ss X.Xoa.vb X.Xoa.vc X.Xob.cm X.Xob.dn X.Xob.dp
+save X.Xob.hn X.Xob.hp X.Xob.s X.Xob.ss X.Xob.vb X.Xob.vc X.Xoc.cm X.Xoc.dn
+save X.Xoc.dp X.Xoc.hn X.Xoc.hp X.Xoc.s X.Xoc.ss X.Xoc.vb X.Xoc.vc X.Xref.d
+save X.Xref.mid X.Xref.s X.XrstUp.b1 X.XrstUp.b2 X.XrstUp.lb X.XrstUp.lt X.XrstUp.t1 X.XrstUp.t2
+save X.Xsn.Xa.bot X.Xsn.Xb.bot X.Xsn.Xc.bot X.Xsp.Xa.bot X.Xsp.Xb.bot X.Xsp.Xc.bot X.bn X.cn
+save X.cp X.hi X.hib X.hn X.hp X.ln X.lo X.lob
+save X.lp X.n1 X.n1b X.n2 X.n2b X.nh X.nr X.nrs5
+save X.nsA X.ntD X.p1 X.p1b X.p2 X.p2b X.pe X.ph
+save X.q X.qb X.rs5 X.sA X.si X.sib X.sn X.sp
+save X.spareH X.spareL X.spareS X.tD X.topn X.topp X.v1n X.v1p
+save X.v2n X.v2p X.v3n X.v3p X.vcm X.vmid X.x1n X.x1p
+save X.x2n X.x2p X.x3n X.x3p clk dout rst va
+save vdd vin vip
+save Vsup:p Vana:p
+tr tran stop=NC*T maxstep=125p method=gear2only

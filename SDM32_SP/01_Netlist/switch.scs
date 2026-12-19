@@ -1,0 +1,23 @@
+// Primitive sizes in metres. Per-finger diffusion estimates are pre-layout.
+simulator lang=spectre
+subckt tg (a b ck ckb vdd vss)
+parameters m0=1
+Mn (a ck b vss) n18 w=10u l=180n m=m0 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+Mp (a ckb b vdd) p18 w=12u l=180n m=2*m0 ad=4.2p as=4.2p pd=24.7u ps=24.7u
+ends tg
+subckt inv (i o vdd vss)
+parameters d=1
+Mn (o i vss vss) n18 w=2u l=180n m=d ad=0.7p as=0.7p pd=4.7u ps=4.7u
+Mp (o i vdd vdd) p18 w=4u l=180n m=d ad=1.4p as=1.4p pd=8.7u ps=8.7u
+ends inv
+subckt nand2 (a b o vdd vss)
+parameters d=1
+Mn1 (o a x vss) n18 w=4u l=180n m=d ad=1.4p as=1.4p pd=8.7u ps=8.7u
+Mn2 (x b vss vss) n18 w=4u l=180n m=d ad=1.4p as=1.4p pd=8.7u ps=8.7u
+Mp1 (o a vdd vdd) p18 w=4u l=180n m=d ad=1.4p as=1.4p pd=8.7u ps=8.7u
+Mp2 (o b vdd vdd) p18 w=4u l=180n m=d ad=1.4p as=1.4p pd=8.7u ps=8.7u
+ends nand2
+subckt cu (t b)
+parameters k=1
+Xcap (t b) mim2_typ2_ckt wr=10u lr=10u mr=k
+ends cu

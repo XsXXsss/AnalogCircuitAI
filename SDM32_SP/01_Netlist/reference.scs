@@ -1,0 +1,14 @@
+// Common-mode bias for the low-voltage core. The 1-bit feedback uses the 5 V analog rails.
+simulator lang=spectre
+subckt refs (vdd vss bn vcm)
+Xrt (vdd mid) rpposab_ckt w=2u l=39u
+Xrb (mid vss) rpposab_ckt w=2u l=39u
+Xcm (mid vss) mim2_typ2_ckt wr=20u lr=20u mr=20
+// Unity gain common-mode buffer. NMOS pair, PMOS mirror, capacitive load.
+Mt (s bn vss vss) n18 w=10u l=500n m=50 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M1 (d mid s vss) n18 w=10u l=360n m=20 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M2 (vcm vcm s vss) n18 w=10u l=360n m=20 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M3 (d d vdd vdd) p18 w=10u l=500n m=64 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M4 (vcm d vdd vdd) p18 w=10u l=500n m=64 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+Xco (vcm vss) mim2_typ2_ckt wr=20u lr=20u mr=25
+ends refs

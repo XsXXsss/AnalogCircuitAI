@@ -1,0 +1,112 @@
+// SDM32 SP | 8 MHz | 5 V analog input and 1.8 V core.
+// Third-order discrete time CIFF. x1, x2, x3 sample old values on P1.
+// p1 = top-plate sample, p1b = bottom-plate sample, ph = summer hold,
+// pe = comparator evaluation, p2 = virtual node transfer, p2b = DAC enable.
+simulator lang=spectre
+include "bias.scs"
+include "switch.scs"
+include "ota.scs"
+include "quantizer.scs"
+include "clock.scs"
+include "reference.scs"
+include "frontend.scs"
+
+subckt sampletg (a b ck ckb vdd vss)
+Mn (a ck b vss) n18 w=12u l=180n ad=4.2p as=4.2p pd=24.7u ps=24.7u
+Mp (a ckb b vdd) p18 w=8u l=180n ad=2.8p as=2.8p pd=16.7u ps=16.7u
+ends sampletg
+subckt half (i out vx refh refl vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 hp hn lp ln)
+parameters ns=10 nf=60 ms=4
+Xzero (vx out rst nr vdd vss) tg
+Xf (vx out) cu k=nf
+Xs (top bot) cu k=ns
+Xsc (top vcm p1 n1 vdd vss) sampletg
+Xsi (bot i p1b n1b vdd vss) tg m0=ms
+Xint (top vx p2 n2 vdd vss) tg m0=ms
+Xdah (bot refh hp hn vdd vss) tg m0=ms
+Xdal (bot refl lp ln vdd vss) tg m0=ms
+ends half
+
+subckt resonant (i cross out vx refh refl vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 hp hn lp ln)
+parameters ns=10 nf=60 ms=4 kz=128
+Xzero (vx out rst nr vdd vss) tg
+Xf (vx out) cu k=nf
+Xs (top bot) cu k=ns
+Xsc (top vcm p1 n1 vdd vss) sampletg
+Xsi (bot i p1b n1b vdd vss) tg m0=ms
+Xint (top vx p2 n2 vdd vss) tg m0=ms
+Xdah (bot refh hp hn vdd vss) tg m0=ms
+Xdal (bot refl lp ln vdd vss) tg m0=ms
+// Two 200 fF arms with a kz-unit shunt. Reset the floating centre once at startup.
+// The opposite output of stage 3 is sampled on P1B and returned to VCM on P2B.
+Xzsm (zb cross p1b n1b vdd vss) tg
+Xzret (zb vcm hp hn vdd vss) tg
+Xzrst (zm vcm rst nr vdd vss) tg
+Xz1 (zm zb) cu k=1
+Xz2 (top zm) cu k=1
+Xz3 (zm vcm) cu k=kz
+ends resonant
+
+// Matched opposite-facing devices. nsh and msh set independent total N/P width.
+// Split the PMOS channel area. Clear the large group with N1 while the
+// late symmetric N/P group still clamps the differential top plates.
+subckt symsh (a b ck ckb earlyb vdd vss)
+parameters mn=5 mp=10 me=6
+MpeA (a earlyb b vdd) p18 w=6u l=180n m=me ad=2.1p as=2.1p pd=12.7u ps=12.7u
+MpeB (b earlyb a vdd) p18 w=6u l=180n m=me ad=2.1p as=2.1p pd=12.7u ps=12.7u
+MnA (a ck b vss) n18 w=5u l=180n m=mn ad=1.75p as=1.75p pd=10.7u ps=10.7u
+MnB (b ck a vss) n18 w=5u l=180n m=mn ad=1.75p as=1.75p pd=10.7u ps=10.7u
+MpA (a ckb b vdd) p18 w=6u l=180n m=mp ad=2.1p as=2.1p pd=12.7u ps=12.7u
+MpB (b ckb a vdd) p18 w=6u l=180n m=mp ad=2.1p as=2.1p pd=12.7u ps=12.7u
+ends symsh
+
+subckt sdm32 (vip vin va vdd vss rst clk dout)
+parameters ns1=90 na1=72 nf1=3780 sc1=6 pg=12 ng=8 nd=8 nlo=5 ntop=12 nint=24 da=12 nsh=8 kp=22 kz=128 msh=2 mearly=6
+Xck (clk p1 p1b ph pe p2 p2b vdd vss) clocks kp=kp
+Xref (vdd vss bn vcm) refs
+Xbn (vdd vss bn cn cp) bias
+Xnr (rst nr vdd vss) inv d=12
+Xn1 (p1 n1 vdd vss) inv d=24
+Xn1b (p1b n1b vdd vss) inv d=32
+Xnh (ph nh vdd vss) inv d=16
+Xn2 (p2 n2 vdd vss) inv d=16
+Xn2b (p2b n2b vdd vss) inv d=8
+// Reset precharges each internal series plate and both sampling bottom plates.
+XrstUp (rst nr rs5 nrs5 va vss) up drive=3
+XgAS (p1b nr nsA vdd vss) nand2 d=10
+XgA (nsA sA vdd vss) inv d=16
+XgDT (p2b nr ntD vdd vss) nand2 d=10
+XgD (ntD tD vdd vss) inv d=16
+Xenp (tD q hn vdd vss) nand2 d=10
+Xenn (tD qb ln vdd vss) nand2 d=10
+Xhp (hn hp vdd vss) inv d=12
+Xlp (ln lp vdd vss) inv d=12
+Xbuf (qb dout vdd vss) inv d=6
+// Separate rail drivers for the two DAC polarities and the input TG.
+Xls (sA nsA spareS sib va vss) up drive=12
+Xsbi (sib si va vss) hvbuf m0=14
+// Ratiometric half-rail, used on both sides during the sample phase.
+XmrH (va vmid) rpposab_ckt w=4u l=42u
+XmrL (vmid vss) rpposab_ckt w=4u l=42u
+Xmc (vmid vss) mim2_typ2_ckt wr=25u lr=25u mr=64
+Xlh (hp hn hi spareH va vss) up drive=6
+Xll (lp ln lo spareL va vss) up drive=6
+// Derive complementary PMOS control from the local NMOS control.
+Xhb (hi hib va vss) hvbuf m0=da
+Xlb (lo lob va vss) hvbuf m0=da
+X1p (vip x1p v1n va vcm vdd vss rst nr p1 n1 si sib p2 n2 hib lo topp vmid rs5) front ns=ns1 na=na1 nf=nf1 pg=pg ng=ng nd=nd nlo=nlo ntop=ntop nint=nint
+X1n (vin x1n v1p va vcm vdd vss rst nr p1 n1 si sib p2 n2 lob hi topn vmid rs5) front ns=ns1 na=na1 nf=nf1 pg=pg ng=ng nd=nd nlo=nlo ntop=ntop nint=nint
+// Differential sampling switch. Bottom remains connected to the input while P1B falls.
+Xsh (topp topn p1b n1b n1 vdd vss) symsh mn=nsh mp=msh me=mearly
+Xoa (v1p v1n x1p x1n vcm vdd vss bn cn cp) ota sc=sc1
+X2p (x1p x3n x2p v2n vcm vcm vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 p2b n2b vss vdd) resonant ns=3 nf=12 ms=1 kz=kz
+X2n (x1n x3p x2n v2p vcm vcm vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 p2b n2b vss vdd) resonant ns=3 nf=12 ms=1 kz=kz
+Xob (v2p v2n x2p x2n vcm vdd vss bn cn cp) ota sc=0.5
+X3p (x2p x3p v3n vcm vcm vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 p2b n2b vss vdd) half ns=2 nf=16 ms=1
+X3n (x2n x3n v3p vcm vcm vcm vdd vss rst nr p1 n1 p1b n1b p2 n2 p2b n2b vss vdd) half ns=2 nf=16 ms=1
+Xoc (v3p v3n x3p x3n vcm vdd vss bn cn cp) ota sc=0.5
+// The charge redistribution inverts the differential polarity.
+Xsp (x1p x2p x3p sn vcm p1 n1 p1b n1b ph nh vdd vss) sumside
+Xsn (x1n x2n x3n sp vcm p1 n1 p1b n1b ph nh vdd vss) sumside
+Xcmp (sp sn pe q qb vdd vss) onebit
+ends sdm32

@@ -1,0 +1,18 @@
+// Self-starting resistor-fed diode strings and current mirrors.
+simulator lang=spectre
+subckt bias (vdd vss vbn vcn vcp)
+XRbn (vdd vbn) rpposab_ckt w=4u l=46.73u
+Mbn (vbn vbn vss vss) n18 w=10u l=500n m=5 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+XRbp (bp vss) rpposab_ckt w=4u l=44.8u
+Mbp (bp bp vdd vdd) p18 w=10u l=500n m=13 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+Mpc (vcn bp vdd vdd) p18 w=10u l=500n m=13 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+Mcn (vcn vcn ns vss) n18 w=10u l=360n m=3 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+XRcn (ns vss) rpposab_ckt w=4u l=16.78u
+Mnc (vcp vbn vss vss) n18 w=10u l=500n m=5 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+Mcp (vcp vcp ps vdd) p18 w=10u l=360n m=8 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+XRcp (ps vdd) rpposab_ckt w=4u l=9.31u
+XCbn (vbn vss) mim2_typ2_ckt wr=25u lr=25u mr=20
+XCbp (bp vdd) mim2_typ2_ckt wr=25u lr=25u mr=4
+XCcn (vcn vss) mim2_typ2_ckt wr=25u lr=25u mr=20
+XCcp (vcp vdd) mim2_typ2_ckt wr=25u lr=25u mr=20
+ends bias

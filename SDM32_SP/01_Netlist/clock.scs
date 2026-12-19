@@ -1,0 +1,36 @@
+// Single external clock. Seven on-chip noninverting delays.
+// Each rising/falling edge traverses two real inverters and a MIM load. The first load is adjustable by layout.
+simulator lang=spectre
+subckt delay2 (i o vdd vss)
+parameters k=2
+Xa (i z vdd vss) inv
+Xc (z vss) mim2_typ2_ckt wr=10u lr=10u mr=k
+Xb (z o vdd vss) inv d=4
+ends delay2
+subckt driver (a b y vdd vss)
+parameters drive=16
+Xn (a b r vdd vss) nand2 d=4
+Xi (r y vdd vss) inv d=drive
+ends driver
+subckt clocks (clk p1 p1b ph pe p2 p2b vdd vss)
+parameters kp=14
+Xd1 (clk d1 vdd vss) delay2 k=kp
+Xd2 (d1 d2 vdd vss) delay2
+Xd3 (d2 d3 vdd vss) delay2
+Xd4 (d3 d4 vdd vss) delay2
+Xd5 (d4 d5 vdd vss) delay2
+Xd6 (d5 d6 vdd vss) delay2
+Xd7 (d6 d7 vdd vss) delay2
+Xinv0 (clk b0 vdd vss) inv d=4
+Xinv1 (d1 b1 vdd vss) inv d=4
+Xinv2 (d2 b2 vdd vss) inv d=4
+Xinv4 (d4 b4 vdd vss) inv d=4
+Xinv6 (d6 b6 vdd vss) inv d=4
+Xinv7 (d7 b7 vdd vss) inv d=4
+X1 (clk d2 p1 vdd vss) driver drive=22
+X1b (d1 d3 p1b vdd vss) driver drive=26
+Xh (b0 b2 ph vdd vss) driver drive=18
+Xe (b0 b4 pe vdd vss) driver drive=4
+X2 (b0 b6 p2 vdd vss) driver drive=16
+X2b (b1 b7 p2b vdd vss) driver drive=14
+ends clocks

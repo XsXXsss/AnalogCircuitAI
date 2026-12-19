@@ -1,0 +1,38 @@
+// Capacitive summer, StrongARM dynamic latch, static NAND latch.
+simulator lang=spectre
+subckt sumtap (x top vcm p1b n1b ph nh vdd vss)
+parameters units=6
+Xc (top bot) cu k=units
+Xsample (bot x p1b n1b vdd vss) tg m0=2
+Xhold (bot vcm ph nh vdd vss) tg m0=2
+ends sumtap
+
+subckt sumside (x1 x2 x3 top vcm p1 n1 p1b n1b ph nh vdd vss)
+Xzero (top vcm p1 n1 vdd vss) tg m0=2
+Xa (x1 top vcm p1b n1b ph nh vdd vss) sumtap units=6
+Xb (x2 top vcm p1b n1b ph nh vdd vss) sumtap units=9
+Xc (x3 top vcm p1b n1b ph nh vdd vss) sumtap units=10
+ends sumside
+
+subckt onebit (ip in eval q qb vdd vss)
+Mt (s eval vss vss) n18 w=10u l=180n m=2 ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M1 (dn ip s vss) n18 w=10u l=240n ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M2 (dp in s vss) n18 w=10u l=240n ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M3 (yn yp dn vss) n18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+M4 (yp yn dp vss) n18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+M5 (yn yp vdd vdd) p18 w=6u l=180n ad=2.1p as=2.1p pd=12.7u ps=12.7u
+M6 (yp yn vdd vdd) p18 w=6u l=180n ad=2.1p as=2.1p pd=12.7u ps=12.7u
+M7 (dn eval vdd vdd) p18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+M8 (dp eval vdd vdd) p18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+M9 (yn eval vdd vdd) p18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+M10 (yp eval vdd vdd) p18 w=4u l=180n ad=1.4p as=1.4p pd=8.7u ps=8.7u
+// Grounded MOS gate loads, with BSIM voltage-dependent capacitance.
+McyN (vss yn vss vss) n18 w=8u l=300n ad=2.8p as=2.8p pd=16.7u ps=16.7u
+McyP (vss yp vss vss) n18 w=8u l=300n ad=2.8p as=2.8p pd=16.7u ps=16.7u
+McdN (vss dn vss vss) n18 w=6u l=260n ad=2.1p as=2.1p pd=12.7u ps=12.7u
+McdP (vss dp vss vss) n18 w=6u l=260n ad=2.1p as=2.1p pd=12.7u ps=12.7u
+Xl1 (yn rb r vdd vss) nand2
+Xl2 (yp r rb vdd vss) nand2
+Xq (rb q vdd vss) inv d=3
+Xqb (r qb vdd vss) inv d=3
+ends onebit

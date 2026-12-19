@@ -1,0 +1,6 @@
+// Point Spectre -I to the licensed model directory. MOS SS, MIM and resistors TT.
+// SMIC BC018 BCD Epi v1.13, 1.8 V core and MIM2 TYP2
+simulator lang=spectre
+include "bc018_v1p13_spe.lib" section=ss
+include "bc018_v1p13_spe.lib" section=mim_tt
+include "bc018_v1p13_spe.lib" section=res_tt

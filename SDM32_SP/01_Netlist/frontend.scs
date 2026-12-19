@@ -1,0 +1,60 @@
+// SMIC BC018 5 V input, separate common-mode sampling branch for 1-bit DAC headroom.
+simulator lang=spectre
+subckt hvbuf (i o va vss)
+parameters m0=1
+Mn (o i vss vss) n50 w=8u l=600n m=m0 ad=4.8p as=4.8p pd=17.2u ps=17.2u
+Mp (o i va va) p50 w=16u l=500n m=m0 ad=9.6p as=9.6p pd=33.2u ps=33.2u
+ends hvbuf
+
+subckt up (a ab o ob va vss)
+parameters drive=10
+// Cross-coupled PMOS level shifter. Both input phases are from 1.8 V CMOS.
+Mn1 (lb a vss vss) n50 w=18u l=600n m=4 ad=10.8p as=10.8p pd=37.2u ps=37.2u
+Mn2 (lt ab vss vss) n50 w=18u l=600n m=4 ad=10.8p as=10.8p pd=37.2u ps=37.2u
+Mp1 (lb lt va va) p50 w=1.5u l=500n ad=0.9p as=0.9p pd=4.2u ps=4.2u
+Mp2 (lt lb va va) p50 w=1.5u l=500n ad=0.9p as=0.9p pd=4.2u ps=4.2u
+Xdl (lb vss) cu k=1
+Xdr (lt vss) cu k=1
+Xb1 (lb b1 va vss) hvbuf
+Xt1 (lt t1 va vss) hvbuf
+Xb2 (b1 b2 va vss) hvbuf m0=3
+Xt2 (t1 t2 va vss) hvbuf m0=3
+Xb3 (b2 o va vss) hvbuf m0=drive
+Xt3 (t2 ob va vss) hvbuf m0=drive
+ends up
+
+subckt chain (a b rs5 vmid vss)
+parameters k=60
+Xk0 (a m1) cu k=k*6
+Xk1 (m2 m1) cu k=k*6
+Xk2 (m2 m3) cu k=k*6
+Xk3 (m4 m3) cu k=k*6
+Xk4 (m4 m5) cu k=k*6
+Xk5 (b m5) cu k=k*6
+Mr0 (m1 rs5 vmid vss) n50 w=0.8u l=600n ad=0.480p as=0.480p pd=2.800u ps=2.800u
+Mr1 (m2 rs5 vmid vss) n50 w=0.8u l=600n ad=0.480p as=0.480p pd=2.800u ps=2.800u
+Mr2 (m3 rs5 vmid vss) n50 w=0.8u l=600n ad=0.480p as=0.480p pd=2.800u ps=2.800u
+Mr3 (m4 rs5 vmid vss) n50 w=0.8u l=600n ad=0.480p as=0.480p pd=2.800u ps=2.800u
+Mr4 (m5 rs5 vmid vss) n50 w=0.8u l=600n ad=0.480p as=0.480p pd=2.800u ps=2.800u
+ends chain
+
+subckt front (i out vx va vcm vdd vss rst nr p1 n1 si sib p2 n2 hib lo top vmid rs5)
+parameters pg=16 ns=60 na=48 nf=2520 ng=16 nd=10 nlo=10 ntop=4 nint=12
+Xzero (vx out rst nr vdd vss) tg m0=6
+Xf (vx out) cu k=nf
+MrBot (bot rs5 vmid vss) n50 w=6u l=600n ad=3.6p as=3.6p pd=13.2u ps=13.2u
+MrAux (aux rs5 vmid vss) n50 w=6u l=600n ad=3.6p as=3.6p pd=13.2u ps=13.2u
+Xs (top bot rs5 vmid vss) chain k=ns
+Xa (top aux) cu k=na
+Msct (top p1 vcm vss) n18 w=12u l=180n m=ntop ad=4.2p as=4.2p pd=24.7u ps=24.7u
+Mscb (top n1 vcm vdd) p18 w=8u l=180n m=ntop ad=2.8p as=2.8p pd=16.7u ps=16.7u
+Xint (top vx p2 n2 vdd vss) tg m0=nint
+Msin (bot si i vss) n50 w=10u l=600n m=ng ad=6p as=6p pd=21.2u ps=21.2u
+Msip (bot sib i va) p50 w=20u l=500n m=pg ad=12p as=12p pd=41.2u ps=41.2u
+Mdhi (bot hib va va) p50 w=4u l=500n m=nd ad=2.4p as=2.4p pd=9.2u ps=9.2u
+Mdlo (bot lo vss vss) n50 w=2u l=600n m=nlo ad=1.2p as=1.2p pd=5.2u ps=5.2u
+Masin (aux si vmid vss) n50 w=10u l=600n m=ng ad=6p as=6p pd=21.2u ps=21.2u
+Masip (aux sib vmid va) p50 w=20u l=500n m=pg ad=12p as=12p pd=41.2u ps=41.2u
+Madhi (aux hib va va) p50 w=4u l=500n m=nd ad=2.4p as=2.4p pd=9.2u ps=9.2u
+Madlo (aux lo vss vss) n50 w=2u l=600n m=nlo ad=1.2p as=1.2p pd=5.2u ps=5.2u
+ends front

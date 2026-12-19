@@ -1,0 +1,33 @@
+// Fully differential telescopic OTA, continuous-time common-mode feedback.
+// Positive differential input (ip-in) raises op-on. sc scales all branches.
+simulator lang=spectre
+subckt sense (a b)
+Xr1 (a s1) rhrp_3k_ckt w=0.8u l=40u
+Xr2 (s1 s2) rhrp_3k_ckt w=0.8u l=40u
+Xr3 (s2 s3) rhrp_3k_ckt w=0.8u l=40u
+Xr4 (s3 s4) rhrp_3k_ckt w=0.8u l=40u
+Xr5 (s4 s5) rhrp_3k_ckt w=0.8u l=40u
+Xr6 (s5 b) rhrp_3k_ckt w=0.8u l=40u
+ends sense
+subckt ota (ip in op on vcm vdd vss vbn vcn vcp)
+parameters sc=1
+Mtail (s vbn vss vss) n18 w=10u l=500n m=50*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M1 (dn ip s vss) n18 w=10u l=360n m=20*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M2 (dp in s vss) n18 w=10u l=360n m=20*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M3 (on vcn dn vss) n18 w=10u l=360n m=16*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M4 (op vcn dp vss) n18 w=10u l=360n m=16*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M5 (on vcp hn vdd) p18 w=10u l=360n m=40*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M6 (op vcp hp vdd) p18 w=10u l=360n m=40*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M7 (hn vb vdd vdd) p18 w=10u l=500n m=64*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M8 (hp vb vdd vdd) p18 w=10u l=500n m=64*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+// Continuous-time common mode detector and reference pair.
+Xr1 (op cm) sense
+Xr2 (on cm) sense
+Xc1 (op cm) mim2_typ2_ckt wr=9u lr=9u mr=2*sc
+Xc2 (on cm) mim2_typ2_ckt wr=9u lr=9u mr=2*sc
+M9 (vc cm ss vss) n18 w=10u l=360n m=4*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M10 (vb vcm ss vss) n18 w=10u l=360n m=4*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M11 (ss vbn vss vss) n18 w=10u l=500n m=10*sc ad=3.5p as=3.5p pd=20.7u ps=20.7u
+M12 (vb vb vdd vdd) p18 w=6.5u l=500n m=20*sc ad=2.275p as=2.275p pd=13.7u ps=13.7u
+M13 (vc vc vdd vdd) p18 w=6.5u l=500n m=20*sc ad=2.275p as=2.275p pd=13.7u ps=13.7u
+ends ota

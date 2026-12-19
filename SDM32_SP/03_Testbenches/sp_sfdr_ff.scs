@@ -1,0 +1,17 @@
+// SDM32 SP | sp_sfdr_ff
+// Additional deck, no measured result in this release. Full scale. Fast MOS, nominal passives.
+simulator lang=spectre
+include "tech_ff.scs"
+include "../01_Netlist/sdm32.scs"
+parameters VDD=1.8 VA=5 A=2.5 CM=2.5 F=1093.75 Fm=8000000 T=1/Fm NC=56006
+Vsup (vdd 0) vsource dc=VDD
+Vana (va 0) vsource dc=VA
+Vip (vip 0) vsource type=sine sinedc=CM dc=CM ampl=A freq=F
+Vin (vin 0) vsource type=sine sinedc=CM dc=CM ampl=A freq=F sinephase=180
+Vr (rst 0) vsource type=pulse val0=VDD val1=0 delay=3*T+0.3n rise=100p fall=100p width=(NC+2)*T period=(NC+10)*T
+Vclk (clk 0) vsource type=pulse val0=0 val1=VDD delay=0.1n rise=100p fall=100p width=51n period=T
+X (vip vin va vdd 0 rst clk dout) sdm32 ns1=90 na1=72 nf1=3780 sc1=6 pg=12 ng=8 nd=8 nlo=5 ntop=12 nint=24 da=12 nsh=8 kp=22 kz=128 msh=2 mearly=6
+Xload (dout 0) mim2_typ2_ckt wr=9u lr=9u mr=1
+simOpts options temp=27 reltol=5e-06 vabstol=1e-7 iabstol=1e-12
+save dout
+tr tran noisefmax=4G noisefmin=10 noiseseed=55301 stop=NC*T maxstep=125p method=gear2only strobeperiod=T strobedelay=121n saveclock=1800 savefile="sp_sfdr_ff.tran"
