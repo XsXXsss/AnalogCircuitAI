@@ -1,0 +1,101 @@
+simulator lang=spectre
+include "logic.scs"
+subckt merge (p n dd ss c1_0 c1_1 c1_2 c1_3 c2_0 c2_1 c2_2 c2_3 c3_0 c3_1 c3_2 c3_3 c4_0 c4_1 c4_2 c4_3 c4_4 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13)
+Xr1_0_0 (c1_0 n p r1_0_0 dd ss) regp
+Xr1_0_1 (r1_0_0 n p r1_0_1 dd ss) regp
+Xr1_0_2 (r1_0_1 p n r1_0_2 dd ss) regp
+Xr1_1_0 (c1_1 n p r1_1_0 dd ss) regp
+Xr1_1_1 (r1_1_0 n p r1_1_1 dd ss) regp
+Xr1_1_2 (r1_1_1 p n r1_1_2 dd ss) regp
+Xr1_2_0 (c1_2 n p r1_2_0 dd ss) regp
+Xr1_2_1 (r1_2_0 n p r1_2_1 dd ss) regp
+Xr1_2_2 (r1_2_1 p n r1_2_2 dd ss) regp
+Xr1_3_0 (c1_3 n p r1_3_0 dd ss) regp
+Xr1_3_1 (r1_3_0 n p r1_3_1 dd ss) regp
+Xr1_3_2 (r1_3_1 p n r1_3_2 dd ss) regp
+Xr2_0_0 (c2_0 p n r2_0_0 dd ss) regp
+Xr2_0_1 (r2_0_0 p n r2_0_1 dd ss) regp
+Xr2_1_0 (c2_1 p n r2_1_0 dd ss) regp
+Xr2_1_1 (r2_1_0 p n r2_1_1 dd ss) regp
+Xr2_2_0 (c2_2 p n r2_2_0 dd ss) regp
+Xr2_2_1 (r2_2_0 p n r2_2_1 dd ss) regp
+Xr2_3_0 (c2_3 p n r2_3_0 dd ss) regp
+Xr2_3_1 (r2_3_0 p n r2_3_1 dd ss) regp
+Xr3_0_0 (c3_0 n p r3_0_0 dd ss) regp
+Xr3_0_1 (r3_0_0 p n r3_0_1 dd ss) regp
+Xr3_1_0 (c3_1 n p r3_1_0 dd ss) regp
+Xr3_1_1 (r3_1_0 p n r3_1_1 dd ss) regp
+Xr3_2_0 (c3_2 n p r3_2_0 dd ss) regp
+Xr3_2_1 (r3_2_0 p n r3_2_1 dd ss) regp
+Xr3_3_0 (c3_3 n p r3_3_0 dd ss) regp
+Xr3_3_1 (r3_3_0 p n r3_3_1 dd ss) regp
+Xr4_0_0 (c4_0 p n r4_0_0 dd ss) regp
+Xr4_1_0 (c4_1 p n r4_1_0 dd ss) regp
+Xr4_2_0 (c4_2 p n r4_2_0 dd ss) regp
+Xr4_3_0 (c4_3 p n r4_3_0 dd ss) regp
+Xr4_4_0 (c4_4 p n r4_4_0 dd ss) regp
+Xb2 (r2_3_1 nb2 dd ss) inv k=3
+Xb3 (r3_3_1 nb3 dd ss) inv k=2
+Xb4 (r4_4_0 nb4 dd ss) inv k=2
+Xfa3 (r4_3_0 dd ss sum3 cy4 dd ss) fa
+Xfa4 (r3_0_1 nb4 cy4 sum4 cy5 dd ss) fa
+Xfa5 (r3_1_1 nb4 cy5 sum5 cy6 dd ss) fa
+Xfa6 (r3_2_1 r4_4_0 cy6 sum6 cy7 dd ss) fa
+Xfa7 (r2_0_1 nb3 cy7 sum7 cy8 dd ss) fa
+Xfa8 (r2_1_1 nb3 cy8 sum8 cy9 dd ss) fa
+Xfa9 (r2_2_1 r3_3_1 cy9 sum9 cy10 dd ss) fa
+Xfa10 (r1_0_2 nb2 cy10 sum10 cy11 dd ss) fa
+Xfa11 (r1_1_2 nb2 cy11 sum11 cy12 dd ss) fa
+Xfa12 (r1_2_2 nb2 cy12 sum12 cy13 dd ss) fa
+Xfa13 (r1_3_2 nb2 cy13 sum13 cy14 dd ss) fa
+Xclip (cy14 nb2 clip0 dd ss) xor2
+Xclipn (clip0 clipb dd ss) inv k=10
+Xclipp (clipb clip dd ss) inv k=10
+Xsat0 (r4_0_0 r1_3_2 clip clipb z0 dd ss) sel
+Xout0 (z0 p n d0 dd ss) regp
+Cout0 (d0 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat1 (r4_1_0 r1_3_2 clip clipb z1 dd ss) sel
+Xout1 (z1 p n d1 dd ss) regp
+Cout1 (d1 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat2 (r4_2_0 r1_3_2 clip clipb z2 dd ss) sel
+Xout2 (z2 p n d2 dd ss) regp
+Cout2 (d2 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat3 (sum3 r1_3_2 clip clipb z3 dd ss) sel
+Xout3 (z3 p n d3 dd ss) regp
+Cout3 (d3 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat4 (sum4 r1_3_2 clip clipb z4 dd ss) sel
+Xout4 (z4 p n d4 dd ss) regp
+Cout4 (d4 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat5 (sum5 r1_3_2 clip clipb z5 dd ss) sel
+Xout5 (z5 p n d5 dd ss) regp
+Cout5 (d5 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat6 (sum6 r1_3_2 clip clipb z6 dd ss) sel
+Xout6 (z6 p n d6 dd ss) regp
+Cout6 (d6 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat7 (sum7 r1_3_2 clip clipb z7 dd ss) sel
+Xout7 (z7 p n d7 dd ss) regp
+Cout7 (d7 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat8 (sum8 r1_3_2 clip clipb z8 dd ss) sel
+Xout8 (z8 p n d8 dd ss) regp
+Cout8 (d8 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat9 (sum9 r1_3_2 clip clipb z9 dd ss) sel
+Xout9 (z9 p n d9 dd ss) regp
+Cout9 (d9 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat10 (sum10 r1_3_2 clip clipb z10 dd ss) sel
+Xout10 (z10 p n d10 dd ss) regp
+Cout10 (d10 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat11 (sum11 r1_3_2 clip clipb z11 dd ss) sel
+Xout11 (z11 p n d11 dd ss) regp
+Cout11 (d11 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat12 (sum12 r1_3_2 clip clipb z12 dd ss) sel
+Xout12 (z12 p n d12 dd ss) regp
+Cout12 (d12 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+Xsat13 (sum13 r1_3_2 clip clipb z13 dd ss) sel
+Xout13 (z13 p n d13 dd ss) regp
+Cout13 (d13 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5
+ends merge
+subckt pl14 (ip in ck ckb dd ss t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13)
+Xafe (t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 ip in ck ckb dd ss ac1_0 ac1_1 ac1_2 ac1_3 ac2_0 ac2_1 ac2_2 ac2_3 ac3_0 ac3_1 ac3_2 ac3_3 ac4_0 ac4_1 ac4_2 ac4_3 ac4_4 bc1_0 bc1_1 bc1_2 bc1_3 bc2_0 bc2_1 bc2_2 bc2_3 bc3_0 bc3_1 bc3_2 bc3_3 bc4_0 bc4_1 bc4_2 bc4_3 bc4_4) adc
+Xeven (ck ckb dd ss ac1_0 ac1_1 ac1_2 ac1_3 ac2_0 ac2_1 ac2_2 ac2_3 ac3_0 ac3_1 ac3_2 ac3_3 ac4_0 ac4_1 ac4_2 ac4_3 ac4_4 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13) merge
+Xodd (ckb ck dd ss bc1_0 bc1_1 bc1_2 bc1_3 bc2_0 bc2_1 bc2_2 bc2_3 bc3_0 bc3_1 bc3_2 bc3_3 bc4_0 bc4_1 bc4_2 bc4_3 bc4_4 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13) merge
+ends pl14

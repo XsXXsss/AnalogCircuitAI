@@ -1,0 +1,20 @@
+// PL14 R7D | Front-end only | TSMC 28 nm HPC+ | TT
+// In 03_Testbenches: spectre ++aps +mt=1 -I"$PDK_MODELS" r7dbuf_ramp_tt.scs -format psfascii +log r7dbuf_ramp_tt.log
+simulator lang=spectre
+global 0
+include "tech_tt.scs"
+opt options temp=27 reltol=3e-4 vabstol=5e-7 iabstol=1e-12 digits=11
+include "../01_Netlist/front.scs"
+Vdd (dd 0) vsource type=pwl wave=[0 0 10n 0.9]
+Vip (srcp 0) vsource type=pwl wave=[0 0 10n 0.45]
+Vin (srcn 0) vsource type=pwl wave=[0 0 10n 0.45]
+Rip (srcp ip) rnodl w=4u l=6.531u m=6
+Cmdp (dp 0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=144
+Cflp (fp 0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rin (srcn in) rnodl w=4u l=6.531u m=6
+Cmdn (dn 0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=144
+Cfln (fn 0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Xfront (ip in dp dn fp fn dd 0) input7
+save dd ip in dp dn fp fn Vdd:p Xfront.Xmd.gnp Xfront.Xmd.gpp Xfront.Xfl.gnp Xfront.Xfl.gpp
+tr tran stop=8u maxstep=2n errpreset=moderate method=gear2only
+

@@ -1,0 +1,7 @@
+// TSMC N28 HPC+ | iPDK CRN28HPC+ v1.0 2p2a 20160226 | FF
+// Set -I to the licensed CRN28HPCp/models/spectre directory.
+simulator lang=spectre
+include "crn28hpcp_lct_1d8_elk_v1d0_2p2_shrink0d9_embedded_usage.scs" section=ffmacro_mos_moscap
+include "crn28hpcp_lct_1d8_elk_v1d0_2p2_shrink0d9_embedded_usage.scs" section=ff_mom
+simulator lang=spectre
+include "crn28hpcp_lct_1d8_elk_v1d0_2p2_shrink0d9_embedded_usage.scs" section=ff_res_bip_dio_disres

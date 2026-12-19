@@ -1,0 +1,1816 @@
+simulator lang=spectre
+include "cells.scs"
+include "switch.scs"
+include "latch.scs"
+include "front.scs"
+subckt phase1 (clk ft fb cmp tr rb sm sb en dd ss)
+Xi1 (clk d1 dd ss) inv k=12
+C1 (d1 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi2 (d1 d2 dd ss) inv k=12
+C2 (d2 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi3 (d2 d3 dd ss) inv k=12
+C3 (d3 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi4 (d3 d4 dd ss) inv k=12
+C4 (d4 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi5 (d4 d5 dd ss) inv k=12
+C5 (d5 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi6 (d5 d6 dd ss) inv k=12
+C6 (d6 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi7 (d6 d7 dd ss) inv k=12
+C7 (d7 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi8 (d7 d8 dd ss) inv k=12
+C8 (d8 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi9 (d8 d9 dd ss) inv k=12
+C9 (d9 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi10 (d9 d10 dd ss) inv k=12
+C10 (d10 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi11 (d10 d11 dd ss) inv k=12
+C11 (d11 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi12 (d11 d12 dd ss) inv k=12
+C12 (d12 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi13 (d12 d13 dd ss) inv k=12
+C13 (d13 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi14 (d13 d14 dd ss) inv k=12
+C14 (d14 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi15 (d14 d15 dd ss) inv k=12
+C15 (d15 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi16 (d15 d16 dd ss) inv k=12
+C16 (d16 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi17 (d16 d17 dd ss) inv k=12
+C17 (d17 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi18 (d17 d18 dd ss) inv k=12
+C18 (d18 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xft (d2 d16 f dd ss) nr2 k=9
+Xfb (f fb dd ss) inv k=24
+Xfa (fb ft dd ss) inv k=36
+Xc0 (d5 d11 c0 dd ss) nd k=9
+Xc1 (c0 c1 dd ss) inv k=30
+Xc2 (c1 cmp dd ss) inv k=48
+Xt0 (d4 d18 t0 dd ss) nr2 k=12
+Xt1 (t0 t1 dd ss) inv k=36
+Xt2 (t1 t2 dd ss) inv k=96
+Xt3 (t2 rb dd ss) inv k=192
+Xt4 (rb tr dd ss) inv k=288
+Xs1 (tr sb dd ss) inv k=210
+Xs2 (sb sm dd ss) inv k=270
+Xe1 (d12 e1 dd ss) inv k=30
+Xe2 (e1 en dd ss) inv k=78
+ends phase1
+subckt ref1 (vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss)
+Rhi (dd r15) rupolym w=4u l=3.923u m=3
+Rlo (r1 ss) rupolym w=4u l=3.729u m=3
+Cref1 (r1 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl2_0 (r2 r1) rupolym w=4u l=0.876u m=3
+Rl2_1 (r2 r1) rupolym w=4u l=0.876u m=3
+Rl2_2 (r2 r1) rupolym w=4u l=0.876u m=3
+Cref2 (r2 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl3_0 (r3 r2) rupolym w=4u l=0.876u m=3
+Rl3_1 (r3 r2) rupolym w=4u l=0.876u m=3
+Rl3_2 (r3 r2) rupolym w=4u l=0.876u m=3
+Cref3 (r3 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl4_0 (r4 r3) rupolym w=4u l=0.876u m=3
+Rl4_1 (r4 r3) rupolym w=4u l=0.876u m=3
+Rl4_2 (r4 r3) rupolym w=4u l=0.876u m=3
+Cref4 (r4 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl5_0 (r5 r4) rupolym w=4u l=0.876u m=3
+Rl5_1 (r5 r4) rupolym w=4u l=0.876u m=3
+Rl5_2 (r5 r4) rupolym w=4u l=0.876u m=3
+Cref5 (r5 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl6_0 (r6 r5) rupolym w=4u l=0.876u m=3
+Rl6_1 (r6 r5) rupolym w=4u l=0.876u m=3
+Rl6_2 (r6 r5) rupolym w=4u l=0.876u m=3
+Cref6 (r6 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl7_0 (r7 r6) rupolym w=4u l=0.876u m=3
+Rl7_1 (r7 r6) rupolym w=4u l=0.876u m=3
+Rl7_2 (r7 r6) rupolym w=4u l=0.876u m=3
+Cref7 (r7 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl8_0 (r8 r7) rupolym w=4u l=0.876u m=3
+Rl8_1 (r8 r7) rupolym w=4u l=0.876u m=3
+Rl8_2 (r8 r7) rupolym w=4u l=0.876u m=3
+Cref8 (r8 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl9_0 (r9 r8) rupolym w=4u l=0.876u m=3
+Rl9_1 (r9 r8) rupolym w=4u l=0.876u m=3
+Rl9_2 (r9 r8) rupolym w=4u l=0.876u m=3
+Cref9 (r9 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl10_0 (r10 r9) rupolym w=4u l=0.876u m=3
+Rl10_1 (r10 r9) rupolym w=4u l=0.876u m=3
+Rl10_2 (r10 r9) rupolym w=4u l=0.876u m=3
+Cref10 (r10 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl11_0 (r11 r10) rupolym w=4u l=0.876u m=3
+Rl11_1 (r11 r10) rupolym w=4u l=0.876u m=3
+Rl11_2 (r11 r10) rupolym w=4u l=0.876u m=3
+Cref11 (r11 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl12_0 (r12 r11) rupolym w=4u l=0.876u m=3
+Rl12_1 (r12 r11) rupolym w=4u l=0.876u m=3
+Rl12_2 (r12 r11) rupolym w=4u l=0.876u m=3
+Cref12 (r12 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl13_0 (r13 r12) rupolym w=4u l=0.876u m=3
+Rl13_1 (r13 r12) rupolym w=4u l=0.876u m=3
+Rl13_2 (r13 r12) rupolym w=4u l=0.876u m=3
+Cref13 (r13 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl14_0 (r14 r13) rupolym w=4u l=0.876u m=3
+Rl14_1 (r14 r13) rupolym w=4u l=0.876u m=3
+Rl14_2 (r14 r13) rupolym w=4u l=0.876u m=3
+Cref14 (r14 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl15_0 (r15 r14) rupolym w=4u l=0.876u m=3
+Rl15_1 (r15 r14) rupolym w=4u l=0.876u m=3
+Rl15_2 (r15 r14) rupolym w=4u l=0.876u m=3
+Cref15 (r15 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Ra_0 (dd vh) rnodl w=4u l=7.619u m=3
+Ra_1 (dd vh) rnodl w=4u l=7.619u m=3
+Ra_2 (dd vh) rnodl w=4u l=7.619u m=3
+Rb_0 (vh cm) rnodl w=4u l=6.095u m=3
+Rb_1 (vh cm) rnodl w=4u l=6.095u m=3
+Rb_2 (vh cm) rnodl w=4u l=6.095u m=3
+Rc_0 (cm vl) rnodl w=4u l=6.095u m=3
+Rc_1 (cm vl) rnodl w=4u l=6.095u m=3
+Rc_2 (cm vl) rnodl w=4u l=6.095u m=3
+Rd_0 (vl ss) rnodl w=4u l=7.619u m=3
+Rd_1 (vl ss) rnodl w=4u l=7.619u m=3
+Rd_2 (vl ss) rnodl w=4u l=7.619u m=3
+Cvh (vh ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=108
+Ccm (cm ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=108
+Cvl (vl ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=108
+ends ref1
+subckt st1 (ip in ap an op on clk vb dd ss y0 y1 y2 y3)
+Xp (clk ft fb cmp tr rb sm sb en dd ss) phase1
+Xr (vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss) ref1
+Xfp (fp ap ft fb dd ss) tg sc=72
+Cfp (fp ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Xfn (fn an ft fb dd ss) tg sc=72
+Cfn (fn ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Xl1 (fp fn r1 r15 cmp q1 b1 dd ss) latch
+Xl2 (fp fn r2 r14 cmp q2 b2 dd ss) latch
+Xl3 (fp fn r3 r13 cmp q3 b3 dd ss) latch
+Xl4 (fp fn r4 r12 cmp q4 b4 dd ss) latch
+Xl5 (fp fn r5 r11 cmp q5 b5 dd ss) latch
+Xl6 (fp fn r6 r10 cmp q6 b6 dd ss) latch
+Xl7 (fp fn r7 r9 cmp q7 b7 dd ss) latch
+Xl8 (fp fn r8 r8 cmp q8 b8 dd ss) latch
+Xl9 (fp fn r9 r7 cmp q9 b9 dd ss) latch
+Xl10 (fp fn r10 r6 cmp q10 b10 dd ss) latch
+Xl11 (fp fn r11 r5 cmp q11 b11 dd ss) latch
+Xl12 (fp fn r12 r4 cmp q12 b12 dd ss) latch
+Xl13 (fp fn r13 r3 cmp q13 b13 dd ss) latch
+Xl14 (fp fn r14 r2 cmp q14 b14 dd ss) latch
+Xl15 (fp fn r15 r1 cmp q15 b15 dd ss) latch
+Cp0 (tp up0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp0 (up0 in sm sb dd ss) tgs sc=222
+Xdp (up0 cm sb sm dd ss) tg sc=24
+Cn0 (tn un0) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn0 (un0 ip sm sb dd ss) tgs sc=222
+Xdn (un0 cm sb sm dd ss) tg sc=24
+Xna1 (q1 en ab1 dd ss) nd k=6
+Xda1 (ab1 a1 dd ss) inv k=18
+Xnb1 (b1 en bb1 dd ss) nd k=6
+Xdb1 (bb1 b1_sel dd ss) inv k=18
+Cp1 (tp up1) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp1 (up1 in sm sb dd ss) tgs sc=222
+Xap1 (up1 vl a1 ab1 dd ss) tg sc=24
+Xbp1 (up1 vh b1_sel bb1 dd ss) tg sc=24
+Cn1 (tn un1) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn1 (un1 ip sm sb dd ss) tgs sc=222
+Xan1 (un1 vh a1 ab1 dd ss) tg sc=24
+Xbn1 (un1 vl b1_sel bb1 dd ss) tg sc=24
+Xna2 (q2 en ab2 dd ss) nd k=6
+Xda2 (ab2 a2 dd ss) inv k=18
+Xnb2 (b2 en bb2 dd ss) nd k=6
+Xdb2 (bb2 b2_sel dd ss) inv k=18
+Cp2 (tp up2) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp2 (up2 in sm sb dd ss) tgs sc=222
+Xap2 (up2 vl a2 ab2 dd ss) tg sc=24
+Xbp2 (up2 vh b2_sel bb2 dd ss) tg sc=24
+Cn2 (tn un2) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn2 (un2 ip sm sb dd ss) tgs sc=222
+Xan2 (un2 vh a2 ab2 dd ss) tg sc=24
+Xbn2 (un2 vl b2_sel bb2 dd ss) tg sc=24
+Xna3 (q3 en ab3 dd ss) nd k=6
+Xda3 (ab3 a3 dd ss) inv k=18
+Xnb3 (b3 en bb3 dd ss) nd k=6
+Xdb3 (bb3 b3_sel dd ss) inv k=18
+Cp3 (tp up3) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp3 (up3 in sm sb dd ss) tgs sc=222
+Xap3 (up3 vl a3 ab3 dd ss) tg sc=24
+Xbp3 (up3 vh b3_sel bb3 dd ss) tg sc=24
+Cn3 (tn un3) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn3 (un3 ip sm sb dd ss) tgs sc=222
+Xan3 (un3 vh a3 ab3 dd ss) tg sc=24
+Xbn3 (un3 vl b3_sel bb3 dd ss) tg sc=24
+Xna4 (q4 en ab4 dd ss) nd k=6
+Xda4 (ab4 a4 dd ss) inv k=18
+Xnb4 (b4 en bb4 dd ss) nd k=6
+Xdb4 (bb4 b4_sel dd ss) inv k=18
+Cp4 (tp up4) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp4 (up4 in sm sb dd ss) tgs sc=222
+Xap4 (up4 vl a4 ab4 dd ss) tg sc=24
+Xbp4 (up4 vh b4_sel bb4 dd ss) tg sc=24
+Cn4 (tn un4) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn4 (un4 ip sm sb dd ss) tgs sc=222
+Xan4 (un4 vh a4 ab4 dd ss) tg sc=24
+Xbn4 (un4 vl b4_sel bb4 dd ss) tg sc=24
+Xna5 (q5 en ab5 dd ss) nd k=6
+Xda5 (ab5 a5 dd ss) inv k=18
+Xnb5 (b5 en bb5 dd ss) nd k=6
+Xdb5 (bb5 b5_sel dd ss) inv k=18
+Cp5 (tp up5) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp5 (up5 in sm sb dd ss) tgs sc=222
+Xap5 (up5 vl a5 ab5 dd ss) tg sc=24
+Xbp5 (up5 vh b5_sel bb5 dd ss) tg sc=24
+Cn5 (tn un5) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn5 (un5 ip sm sb dd ss) tgs sc=222
+Xan5 (un5 vh a5 ab5 dd ss) tg sc=24
+Xbn5 (un5 vl b5_sel bb5 dd ss) tg sc=24
+Xna6 (q6 en ab6 dd ss) nd k=6
+Xda6 (ab6 a6 dd ss) inv k=18
+Xnb6 (b6 en bb6 dd ss) nd k=6
+Xdb6 (bb6 b6_sel dd ss) inv k=18
+Cp6 (tp up6) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp6 (up6 in sm sb dd ss) tgs sc=222
+Xap6 (up6 vl a6 ab6 dd ss) tg sc=24
+Xbp6 (up6 vh b6_sel bb6 dd ss) tg sc=24
+Cn6 (tn un6) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn6 (un6 ip sm sb dd ss) tgs sc=222
+Xan6 (un6 vh a6 ab6 dd ss) tg sc=24
+Xbn6 (un6 vl b6_sel bb6 dd ss) tg sc=24
+Xna7 (q7 en ab7 dd ss) nd k=6
+Xda7 (ab7 a7 dd ss) inv k=18
+Xnb7 (b7 en bb7 dd ss) nd k=6
+Xdb7 (bb7 b7_sel dd ss) inv k=18
+Cp7 (tp up7) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp7 (up7 in sm sb dd ss) tgs sc=222
+Xap7 (up7 vl a7 ab7 dd ss) tg sc=24
+Xbp7 (up7 vh b7_sel bb7 dd ss) tg sc=24
+Cn7 (tn un7) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn7 (un7 ip sm sb dd ss) tgs sc=222
+Xan7 (un7 vh a7 ab7 dd ss) tg sc=24
+Xbn7 (un7 vl b7_sel bb7 dd ss) tg sc=24
+Xna8 (q8 en ab8 dd ss) nd k=6
+Xda8 (ab8 a8 dd ss) inv k=18
+Xnb8 (b8 en bb8 dd ss) nd k=6
+Xdb8 (bb8 b8_sel dd ss) inv k=18
+Cp8 (tp up8) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp8 (up8 in sm sb dd ss) tgs sc=222
+Xap8 (up8 vl a8 ab8 dd ss) tg sc=24
+Xbp8 (up8 vh b8_sel bb8 dd ss) tg sc=24
+Cn8 (tn un8) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn8 (un8 ip sm sb dd ss) tgs sc=222
+Xan8 (un8 vh a8 ab8 dd ss) tg sc=24
+Xbn8 (un8 vl b8_sel bb8 dd ss) tg sc=24
+Xna9 (q9 en ab9 dd ss) nd k=6
+Xda9 (ab9 a9 dd ss) inv k=18
+Xnb9 (b9 en bb9 dd ss) nd k=6
+Xdb9 (bb9 b9_sel dd ss) inv k=18
+Cp9 (tp up9) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp9 (up9 in sm sb dd ss) tgs sc=222
+Xap9 (up9 vl a9 ab9 dd ss) tg sc=24
+Xbp9 (up9 vh b9_sel bb9 dd ss) tg sc=24
+Cn9 (tn un9) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn9 (un9 ip sm sb dd ss) tgs sc=222
+Xan9 (un9 vh a9 ab9 dd ss) tg sc=24
+Xbn9 (un9 vl b9_sel bb9 dd ss) tg sc=24
+Xna10 (q10 en ab10 dd ss) nd k=6
+Xda10 (ab10 a10 dd ss) inv k=18
+Xnb10 (b10 en bb10 dd ss) nd k=6
+Xdb10 (bb10 b10_sel dd ss) inv k=18
+Cp10 (tp up10) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp10 (up10 in sm sb dd ss) tgs sc=222
+Xap10 (up10 vl a10 ab10 dd ss) tg sc=24
+Xbp10 (up10 vh b10_sel bb10 dd ss) tg sc=24
+Cn10 (tn un10) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn10 (un10 ip sm sb dd ss) tgs sc=222
+Xan10 (un10 vh a10 ab10 dd ss) tg sc=24
+Xbn10 (un10 vl b10_sel bb10 dd ss) tg sc=24
+Xna11 (q11 en ab11 dd ss) nd k=6
+Xda11 (ab11 a11 dd ss) inv k=18
+Xnb11 (b11 en bb11 dd ss) nd k=6
+Xdb11 (bb11 b11_sel dd ss) inv k=18
+Cp11 (tp up11) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp11 (up11 in sm sb dd ss) tgs sc=222
+Xap11 (up11 vl a11 ab11 dd ss) tg sc=24
+Xbp11 (up11 vh b11_sel bb11 dd ss) tg sc=24
+Cn11 (tn un11) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn11 (un11 ip sm sb dd ss) tgs sc=222
+Xan11 (un11 vh a11 ab11 dd ss) tg sc=24
+Xbn11 (un11 vl b11_sel bb11 dd ss) tg sc=24
+Xna12 (q12 en ab12 dd ss) nd k=6
+Xda12 (ab12 a12 dd ss) inv k=18
+Xnb12 (b12 en bb12 dd ss) nd k=6
+Xdb12 (bb12 b12_sel dd ss) inv k=18
+Cp12 (tp up12) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp12 (up12 in sm sb dd ss) tgs sc=222
+Xap12 (up12 vl a12 ab12 dd ss) tg sc=24
+Xbp12 (up12 vh b12_sel bb12 dd ss) tg sc=24
+Cn12 (tn un12) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn12 (un12 ip sm sb dd ss) tgs sc=222
+Xan12 (un12 vh a12 ab12 dd ss) tg sc=24
+Xbn12 (un12 vl b12_sel bb12 dd ss) tg sc=24
+Xna13 (q13 en ab13 dd ss) nd k=6
+Xda13 (ab13 a13 dd ss) inv k=18
+Xnb13 (b13 en bb13 dd ss) nd k=6
+Xdb13 (bb13 b13_sel dd ss) inv k=18
+Cp13 (tp up13) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp13 (up13 in sm sb dd ss) tgs sc=222
+Xap13 (up13 vl a13 ab13 dd ss) tg sc=24
+Xbp13 (up13 vh b13_sel bb13 dd ss) tg sc=24
+Cn13 (tn un13) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn13 (un13 ip sm sb dd ss) tgs sc=222
+Xan13 (un13 vh a13 ab13 dd ss) tg sc=24
+Xbn13 (un13 vl b13_sel bb13 dd ss) tg sc=24
+Xna14 (q14 en ab14 dd ss) nd k=6
+Xda14 (ab14 a14 dd ss) inv k=18
+Xnb14 (b14 en bb14 dd ss) nd k=6
+Xdb14 (bb14 b14_sel dd ss) inv k=18
+Cp14 (tp up14) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp14 (up14 in sm sb dd ss) tgs sc=222
+Xap14 (up14 vl a14 ab14 dd ss) tg sc=24
+Xbp14 (up14 vh b14_sel bb14 dd ss) tg sc=24
+Cn14 (tn un14) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn14 (un14 ip sm sb dd ss) tgs sc=222
+Xan14 (un14 vh a14 ab14 dd ss) tg sc=24
+Xbn14 (un14 vl b14_sel bb14 dd ss) tg sc=24
+Xna15 (q15 en ab15 dd ss) nd k=6
+Xda15 (ab15 a15 dd ss) inv k=18
+Xnb15 (b15 en bb15 dd ss) nd k=6
+Xdb15 (bb15 b15_sel dd ss) inv k=18
+Cp15 (tp up15) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsp15 (up15 in sm sb dd ss) tgs sc=222
+Xap15 (up15 vl a15 ab15 dd ss) tg sc=24
+Xbp15 (up15 vh b15_sel bb15 dd ss) tg sc=24
+Cn15 (tn un15) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xsn15 (un15 ip sm sb dd ss) tgs sc=222
+Xan15 (un15 vh a15 ab15 dd ss) tg sc=24
+Xbn15 (un15 vl b15_sel bb15 dd ss) tg sc=24
+Xrstp (tp cm tr rb dd ss) tg sc=216
+Xrstn (tn cm tr rb dd ss) tg sc=216
+Xg1 (tp tn hp hn vb dd ss) pre7
+Xg2 (hp hn op on vb dd ss) amp5
+Xz0_1 (q1 b2 z0_1 dd ss) nd k=3
+Xz0_3 (q3 b4 z0_3 dd ss) nd k=3
+Xz0_5 (q5 b6 z0_5 dd ss) nd k=3
+Xz0_7 (q7 b8 z0_7 dd ss) nd k=3
+Xz0_9 (q9 b10 z0_9 dd ss) nd k=3
+Xz0_11 (q11 b12 z0_11 dd ss) nd k=3
+Xz0_13 (q13 b14 z0_13 dd ss) nd k=3
+Xz0_15 (q15 dd z0_15 dd ss) nd k=3
+Xw0_0_0 (z0_1 z0_3 w0_0_0 dd ss) nd k=3
+Cgw0_0_0 (w0_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_2 (z0_5 z0_7 w0_0_2 dd ss) nd k=3
+Cgw0_0_2 (w0_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_4 (z0_9 z0_11 w0_0_4 dd ss) nd k=3
+Cgw0_0_4 (w0_0_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_6 (z0_13 z0_15 w0_0_6 dd ss) nd k=3
+Cgw0_0_6 (w0_0_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_0 (w0_0_0 w0_0_2 w0_1_0 dd ss) nr2 k=3
+Cgw0_1_0 (w0_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_2 (w0_0_4 w0_0_6 w0_1_2 dd ss) nr2 k=3
+Cgw0_1_2 (w0_1_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_2_0 (w0_1_0 w0_1_2 w0_2_0 dd ss) nd k=3
+Cgw0_2_0 (w0_2_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar0 (w0_2_0 bar0 dd ss) inv k=3
+Xout0 (bar0 y0 dd ss) inv k=6
+Co0 (y0 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz1_2 (q2 b4 z1_2 dd ss) nd k=3
+Xz1_6 (q6 b8 z1_6 dd ss) nd k=3
+Xz1_10 (q10 b12 z1_10 dd ss) nd k=3
+Xz1_14 (q14 dd z1_14 dd ss) nd k=3
+Xw1_0_0 (z1_2 z1_6 w1_0_0 dd ss) nd k=3
+Cgw1_0_0 (w1_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_2 (z1_10 z1_14 w1_0_2 dd ss) nd k=3
+Cgw1_0_2 (w1_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_1_0 (w1_0_0 w1_0_2 w1_1_0 dd ss) nr2 k=3
+Cgw1_1_0 (w1_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xout1 (w1_1_0 y1 dd ss) inv k=6
+Co1 (y1 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz2_4 (q4 b8 z2_4 dd ss) nd k=3
+Xz2_12 (q12 dd z2_12 dd ss) nd k=3
+Xw2_0_0 (z2_4 z2_12 w2_0_0 dd ss) nd k=3
+Cgw2_0_0 (w2_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar2 (w2_0_0 bar2 dd ss) inv k=3
+Xout2 (bar2 y2 dd ss) inv k=6
+Co2 (y2 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz3_8 (q8 dd z3_8 dd ss) nd k=3
+Xout3 (z3_8 y3 dd ss) inv k=6
+Co3 (y3 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Cflthp (hp ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=18
+Cflthn (hn ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=18
+Cfltop (op ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Cflton (on ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+ends st1
+subckt phase2 (clk ft fb cmp tr rb sm sb en dd ss)
+Xi1 (clk d1 dd ss) inv k=12
+C1 (d1 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi2 (d1 d2 dd ss) inv k=12
+C2 (d2 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi3 (d2 d3 dd ss) inv k=12
+C3 (d3 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi4 (d3 d4 dd ss) inv k=12
+C4 (d4 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi5 (d4 d5 dd ss) inv k=12
+C5 (d5 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi6 (d5 d6 dd ss) inv k=12
+C6 (d6 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi7 (d6 d7 dd ss) inv k=12
+C7 (d7 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi8 (d7 d8 dd ss) inv k=12
+C8 (d8 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi9 (d8 d9 dd ss) inv k=12
+C9 (d9 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi10 (d9 d10 dd ss) inv k=12
+C10 (d10 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi11 (d10 d11 dd ss) inv k=12
+C11 (d11 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi12 (d11 d12 dd ss) inv k=12
+C12 (d12 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi13 (d12 d13 dd ss) inv k=12
+C13 (d13 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi14 (d13 d14 dd ss) inv k=12
+C14 (d14 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi15 (d14 d15 dd ss) inv k=12
+C15 (d15 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi16 (d15 d16 dd ss) inv k=12
+C16 (d16 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi17 (d16 d17 dd ss) inv k=12
+C17 (d17 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi18 (d17 d18 dd ss) inv k=12
+C18 (d18 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xft (d2 d16 f dd ss) nr2 k=9
+Xfb (f fb dd ss) inv k=24
+Xfa (fb ft dd ss) inv k=36
+Xc0 (d5 d11 c0 dd ss) nd k=9
+Xc1 (c0 c1 dd ss) inv k=30
+Xc2 (c1 cmp dd ss) inv k=48
+Xt0 (d4 d18 t0 dd ss) nr2 k=12
+Xt1 (t0 t1 dd ss) inv k=36
+Xt2 (t1 t2 dd ss) inv k=96
+Xt3 (t2 rb dd ss) inv k=192
+Xt4 (rb tr dd ss) inv k=288
+Xs1 (tr sb dd ss) inv k=360
+Xs2 (sb sm dd ss) inv k=384
+Xe1 (d12 e1 dd ss) inv k=30
+Xe2 (e1 en dd ss) inv k=78
+ends phase2
+subckt ref2 (t2_0 t2_1 t2_2 t2_3 t2_4 vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss)
+Rhi (dd r15) rupolym w=4u l=4.093u m=3
+Rlo (r1 ss) rupolym w=4u l=4.093u m=3
+Cref1 (r1 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl2_0 (r2 r1) rupolym w=4u l=1.05u m=3
+Rl2_1 (r2 r1) rupolym w=4u l=1.05u m=3
+Rl2_2 (r2 r1) rupolym w=4u l=1.05u m=3
+Rl2_3 (r2 r1) rupolym w=4u l=1.05u m=3
+Cref2 (r2 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl3_0 (r3 r2) rupolym w=4u l=1.05u m=3
+Rl3_1 (r3 r2) rupolym w=4u l=1.05u m=3
+Rl3_2 (r3 r2) rupolym w=4u l=1.05u m=3
+Rl3_3 (r3 r2) rupolym w=4u l=1.05u m=3
+Cref3 (r3 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl4_0 (r4 r3) rupolym w=4u l=1.05u m=3
+Rl4_1 (r4 r3) rupolym w=4u l=1.05u m=3
+Rl4_2 (r4 r3) rupolym w=4u l=1.05u m=3
+Rl4_3 (r4 r3) rupolym w=4u l=1.05u m=3
+Cref4 (r4 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl5_0 (r5 r4) rupolym w=4u l=1.05u m=3
+Rl5_1 (r5 r4) rupolym w=4u l=1.05u m=3
+Rl5_2 (r5 r4) rupolym w=4u l=1.05u m=3
+Rl5_3 (r5 r4) rupolym w=4u l=1.05u m=3
+Cref5 (r5 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl6_0 (r6 r5) rupolym w=4u l=1.05u m=3
+Rl6_1 (r6 r5) rupolym w=4u l=1.05u m=3
+Rl6_2 (r6 r5) rupolym w=4u l=1.05u m=3
+Rl6_3 (r6 r5) rupolym w=4u l=1.05u m=3
+Cref6 (r6 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl7_0 (r7 r6) rupolym w=4u l=1.05u m=3
+Rl7_1 (r7 r6) rupolym w=4u l=1.05u m=3
+Rl7_2 (r7 r6) rupolym w=4u l=1.05u m=3
+Rl7_3 (r7 r6) rupolym w=4u l=1.05u m=3
+Cref7 (r7 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl8_0 (r8 r7) rupolym w=4u l=1.05u m=3
+Rl8_1 (r8 r7) rupolym w=4u l=1.05u m=3
+Rl8_2 (r8 r7) rupolym w=4u l=1.05u m=3
+Rl8_3 (r8 r7) rupolym w=4u l=1.05u m=3
+Cref8 (r8 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl9_0 (r9 r8) rupolym w=4u l=1.05u m=3
+Rl9_1 (r9 r8) rupolym w=4u l=1.05u m=3
+Rl9_2 (r9 r8) rupolym w=4u l=1.05u m=3
+Rl9_3 (r9 r8) rupolym w=4u l=1.05u m=3
+Cref9 (r9 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl10_0 (r10 r9) rupolym w=4u l=1.05u m=3
+Rl10_1 (r10 r9) rupolym w=4u l=1.05u m=3
+Rl10_2 (r10 r9) rupolym w=4u l=1.05u m=3
+Rl10_3 (r10 r9) rupolym w=4u l=1.05u m=3
+Cref10 (r10 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl11_0 (r11 r10) rupolym w=4u l=1.05u m=3
+Rl11_1 (r11 r10) rupolym w=4u l=1.05u m=3
+Rl11_2 (r11 r10) rupolym w=4u l=1.05u m=3
+Rl11_3 (r11 r10) rupolym w=4u l=1.05u m=3
+Cref11 (r11 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl12_0 (r12 r11) rupolym w=4u l=1.05u m=3
+Rl12_1 (r12 r11) rupolym w=4u l=1.05u m=3
+Rl12_2 (r12 r11) rupolym w=4u l=1.05u m=3
+Rl12_3 (r12 r11) rupolym w=4u l=1.05u m=3
+Cref12 (r12 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl13_0 (r13 r12) rupolym w=4u l=1.05u m=3
+Rl13_1 (r13 r12) rupolym w=4u l=1.05u m=3
+Rl13_2 (r13 r12) rupolym w=4u l=1.05u m=3
+Rl13_3 (r13 r12) rupolym w=4u l=1.05u m=3
+Cref13 (r13 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl14_0 (r14 r13) rupolym w=4u l=1.05u m=3
+Rl14_1 (r14 r13) rupolym w=4u l=1.05u m=3
+Rl14_2 (r14 r13) rupolym w=4u l=1.05u m=3
+Rl14_3 (r14 r13) rupolym w=4u l=1.05u m=3
+Cref14 (r14 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl15_0 (r15 r14) rupolym w=4u l=1.05u m=3
+Rl15_1 (r15 r14) rupolym w=4u l=1.05u m=3
+Rl15_2 (r15 r14) rupolym w=4u l=1.05u m=3
+Rl15_3 (r15 r14) rupolym w=4u l=1.05u m=3
+Cref15 (r15 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Ra_0 (dd vh) rnodl w=4u l=9.26u m=3
+Rb_0 (vh cm) rnodl w=4u l=10.866u m=3
+Rb_1 (vh cm) rnodl w=4u l=10.866u m=3
+Rc_0 (cm vl) rnodl w=4u l=10.866u m=3
+Rc_1 (cm vl) rnodl w=4u l=10.866u m=3
+Rd_0 (vl ss) rnodl w=4u l=9.26u m=3
+Cvh (vh ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Ccm (cm ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Cvl (vl ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Xit0 (t2_0 tb0 dd ss) inv k=6
+Rtrim0_0 (vh z0) rupolym w=4u l=25.409u m=3
+Xet0 (z0 vl t2_0 tb0 dd ss) tg sc=96
+Rft0 (r15 ft0) rupolym w=1u l=79.913u m=3
+Xft0 (ft0 r1 t2_0 tb0 dd ss) tg sc=36
+Xit1 (t2_1 tb1 dd ss) inv k=6
+Rtrim1_0 (vh z1) rupolym w=4u l=12.64u m=3
+Xet1 (z1 vl t2_1 tb1 dd ss) tg sc=96
+Rft1 (r15 ft1) rupolym w=1u l=39.895u m=3
+Xft1 (ft1 r1 t2_1 tb1 dd ss) tg sc=36
+Xit2 (t2_2 tb2 dd ss) inv k=6
+Rtrim2_0 (vh z2) rupolym w=4u l=6.255u m=3
+Xet2 (z2 vl t2_2 tb2 dd ss) tg sc=96
+Rft2 (r15 ft2) rupolym w=1u l=19.887u m=3
+Xft2 (ft2 r1 t2_2 tb2 dd ss) tg sc=36
+Xit3 (t2_3 tb3 dd ss) inv k=6
+Rtrim3_0 (vh z3) rupolym w=4u l=3.063u m=3
+Xet3 (z3 vl t2_3 tb3 dd ss) tg sc=96
+Rft3 (r15 ft3) rupolym w=1u l=9.882u m=3
+Xft3 (ft3 r1 t2_3 tb3 dd ss) tg sc=36
+Xit4 (t2_4 tb4 dd ss) inv k=6
+Rtrim4_0 (vh z4) rupolym w=4u l=3.035u m=3
+Rtrim4_1 (vh z4) rupolym w=4u l=3.035u m=3
+Xet4 (z4 vl t2_4 tb4 dd ss) tg sc=96
+Rft4 (r15 ft4) rupolym w=1u l=4.88u m=3
+Xft4 (ft4 r1 t2_4 tb4 dd ss) tg sc=36
+ends ref2
+subckt st2 (t2_0 t2_1 t2_2 t2_3 t2_4 ip in op on clk vb dd ss y0 y1 y2 y3)
+Xp (clk ft fb cmp tr rb sm sb en dd ss) phase2
+Xr (t2_0 t2_1 t2_2 t2_3 t2_4 vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss) ref2
+Xfp (fp ip ft fb dd ss) tg sc=36
+Cfp (fp ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xfn (fn in ft fb dd ss) tg sc=36
+Cfn (fn ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xl1 (fp fn r1 r15 cmp q1 b1 dd ss) latch
+Xl2 (fp fn r2 r14 cmp q2 b2 dd ss) latch
+Xl3 (fp fn r3 r13 cmp q3 b3 dd ss) latch
+Xl4 (fp fn r4 r12 cmp q4 b4 dd ss) latch
+Xl5 (fp fn r5 r11 cmp q5 b5 dd ss) latch
+Xl6 (fp fn r6 r10 cmp q6 b6 dd ss) latch
+Xl7 (fp fn r7 r9 cmp q7 b7 dd ss) latch
+Xl8 (fp fn r8 r8 cmp q8 b8 dd ss) latch
+Xl9 (fp fn r9 r7 cmp q9 b9 dd ss) latch
+Xl10 (fp fn r10 r6 cmp q10 b10 dd ss) latch
+Xl11 (fp fn r11 r5 cmp q11 b11 dd ss) latch
+Xl12 (fp fn r12 r4 cmp q12 b12 dd ss) latch
+Xl13 (fp fn r13 r3 cmp q13 b13 dd ss) latch
+Xl14 (fp fn r14 r2 cmp q14 b14 dd ss) latch
+Xl15 (fp fn r15 r1 cmp q15 b15 dd ss) latch
+Cp0 (tp up0) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp0 (up0 in sm sb dd ss) tg sc=3
+Xdp (up0 cm sb sm dd ss) tg sc=3
+Cn0 (tn un0) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn0 (un0 ip sm sb dd ss) tg sc=3
+Xdn (un0 cm sb sm dd ss) tg sc=3
+Xna1 (q1 en ab1 dd ss) nd k=3
+Xda1 (ab1 a1 dd ss) inv k=3
+Xnb1 (b1 en bb1 dd ss) nd k=3
+Xdb1 (bb1 b1_sel dd ss) inv k=3
+Cp1 (tp up1) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp1 (up1 in sm sb dd ss) tg sc=3
+Xap1 (up1 vl a1 ab1 dd ss) tg sc=3
+Xbp1 (up1 vh b1_sel bb1 dd ss) tg sc=3
+Cn1 (tn un1) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn1 (un1 ip sm sb dd ss) tg sc=3
+Xan1 (un1 vh a1 ab1 dd ss) tg sc=3
+Xbn1 (un1 vl b1_sel bb1 dd ss) tg sc=3
+Xna2 (q2 en ab2 dd ss) nd k=3
+Xda2 (ab2 a2 dd ss) inv k=3
+Xnb2 (b2 en bb2 dd ss) nd k=3
+Xdb2 (bb2 b2_sel dd ss) inv k=3
+Cp2 (tp up2) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp2 (up2 in sm sb dd ss) tg sc=3
+Xap2 (up2 vl a2 ab2 dd ss) tg sc=3
+Xbp2 (up2 vh b2_sel bb2 dd ss) tg sc=3
+Cn2 (tn un2) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn2 (un2 ip sm sb dd ss) tg sc=3
+Xan2 (un2 vh a2 ab2 dd ss) tg sc=3
+Xbn2 (un2 vl b2_sel bb2 dd ss) tg sc=3
+Xna3 (q3 en ab3 dd ss) nd k=3
+Xda3 (ab3 a3 dd ss) inv k=3
+Xnb3 (b3 en bb3 dd ss) nd k=3
+Xdb3 (bb3 b3_sel dd ss) inv k=3
+Cp3 (tp up3) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp3 (up3 in sm sb dd ss) tg sc=3
+Xap3 (up3 vl a3 ab3 dd ss) tg sc=3
+Xbp3 (up3 vh b3_sel bb3 dd ss) tg sc=3
+Cn3 (tn un3) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn3 (un3 ip sm sb dd ss) tg sc=3
+Xan3 (un3 vh a3 ab3 dd ss) tg sc=3
+Xbn3 (un3 vl b3_sel bb3 dd ss) tg sc=3
+Xna4 (q4 en ab4 dd ss) nd k=3
+Xda4 (ab4 a4 dd ss) inv k=3
+Xnb4 (b4 en bb4 dd ss) nd k=3
+Xdb4 (bb4 b4_sel dd ss) inv k=3
+Cp4 (tp up4) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp4 (up4 in sm sb dd ss) tg sc=3
+Xap4 (up4 vl a4 ab4 dd ss) tg sc=3
+Xbp4 (up4 vh b4_sel bb4 dd ss) tg sc=3
+Cn4 (tn un4) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn4 (un4 ip sm sb dd ss) tg sc=3
+Xan4 (un4 vh a4 ab4 dd ss) tg sc=3
+Xbn4 (un4 vl b4_sel bb4 dd ss) tg sc=3
+Xna5 (q5 en ab5 dd ss) nd k=3
+Xda5 (ab5 a5 dd ss) inv k=3
+Xnb5 (b5 en bb5 dd ss) nd k=3
+Xdb5 (bb5 b5_sel dd ss) inv k=3
+Cp5 (tp up5) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp5 (up5 in sm sb dd ss) tg sc=3
+Xap5 (up5 vl a5 ab5 dd ss) tg sc=3
+Xbp5 (up5 vh b5_sel bb5 dd ss) tg sc=3
+Cn5 (tn un5) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn5 (un5 ip sm sb dd ss) tg sc=3
+Xan5 (un5 vh a5 ab5 dd ss) tg sc=3
+Xbn5 (un5 vl b5_sel bb5 dd ss) tg sc=3
+Xna6 (q6 en ab6 dd ss) nd k=3
+Xda6 (ab6 a6 dd ss) inv k=3
+Xnb6 (b6 en bb6 dd ss) nd k=3
+Xdb6 (bb6 b6_sel dd ss) inv k=3
+Cp6 (tp up6) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp6 (up6 in sm sb dd ss) tg sc=3
+Xap6 (up6 vl a6 ab6 dd ss) tg sc=3
+Xbp6 (up6 vh b6_sel bb6 dd ss) tg sc=3
+Cn6 (tn un6) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn6 (un6 ip sm sb dd ss) tg sc=3
+Xan6 (un6 vh a6 ab6 dd ss) tg sc=3
+Xbn6 (un6 vl b6_sel bb6 dd ss) tg sc=3
+Xna7 (q7 en ab7 dd ss) nd k=3
+Xda7 (ab7 a7 dd ss) inv k=3
+Xnb7 (b7 en bb7 dd ss) nd k=3
+Xdb7 (bb7 b7_sel dd ss) inv k=3
+Cp7 (tp up7) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp7 (up7 in sm sb dd ss) tg sc=3
+Xap7 (up7 vl a7 ab7 dd ss) tg sc=3
+Xbp7 (up7 vh b7_sel bb7 dd ss) tg sc=3
+Cn7 (tn un7) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn7 (un7 ip sm sb dd ss) tg sc=3
+Xan7 (un7 vh a7 ab7 dd ss) tg sc=3
+Xbn7 (un7 vl b7_sel bb7 dd ss) tg sc=3
+Xna8 (q8 en ab8 dd ss) nd k=3
+Xda8 (ab8 a8 dd ss) inv k=3
+Xnb8 (b8 en bb8 dd ss) nd k=3
+Xdb8 (bb8 b8_sel dd ss) inv k=3
+Cp8 (tp up8) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp8 (up8 in sm sb dd ss) tg sc=3
+Xap8 (up8 vl a8 ab8 dd ss) tg sc=3
+Xbp8 (up8 vh b8_sel bb8 dd ss) tg sc=3
+Cn8 (tn un8) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn8 (un8 ip sm sb dd ss) tg sc=3
+Xan8 (un8 vh a8 ab8 dd ss) tg sc=3
+Xbn8 (un8 vl b8_sel bb8 dd ss) tg sc=3
+Xna9 (q9 en ab9 dd ss) nd k=3
+Xda9 (ab9 a9 dd ss) inv k=3
+Xnb9 (b9 en bb9 dd ss) nd k=3
+Xdb9 (bb9 b9_sel dd ss) inv k=3
+Cp9 (tp up9) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp9 (up9 in sm sb dd ss) tg sc=3
+Xap9 (up9 vl a9 ab9 dd ss) tg sc=3
+Xbp9 (up9 vh b9_sel bb9 dd ss) tg sc=3
+Cn9 (tn un9) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn9 (un9 ip sm sb dd ss) tg sc=3
+Xan9 (un9 vh a9 ab9 dd ss) tg sc=3
+Xbn9 (un9 vl b9_sel bb9 dd ss) tg sc=3
+Xna10 (q10 en ab10 dd ss) nd k=3
+Xda10 (ab10 a10 dd ss) inv k=3
+Xnb10 (b10 en bb10 dd ss) nd k=3
+Xdb10 (bb10 b10_sel dd ss) inv k=3
+Cp10 (tp up10) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp10 (up10 in sm sb dd ss) tg sc=3
+Xap10 (up10 vl a10 ab10 dd ss) tg sc=3
+Xbp10 (up10 vh b10_sel bb10 dd ss) tg sc=3
+Cn10 (tn un10) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn10 (un10 ip sm sb dd ss) tg sc=3
+Xan10 (un10 vh a10 ab10 dd ss) tg sc=3
+Xbn10 (un10 vl b10_sel bb10 dd ss) tg sc=3
+Xna11 (q11 en ab11 dd ss) nd k=3
+Xda11 (ab11 a11 dd ss) inv k=3
+Xnb11 (b11 en bb11 dd ss) nd k=3
+Xdb11 (bb11 b11_sel dd ss) inv k=3
+Cp11 (tp up11) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp11 (up11 in sm sb dd ss) tg sc=3
+Xap11 (up11 vl a11 ab11 dd ss) tg sc=3
+Xbp11 (up11 vh b11_sel bb11 dd ss) tg sc=3
+Cn11 (tn un11) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn11 (un11 ip sm sb dd ss) tg sc=3
+Xan11 (un11 vh a11 ab11 dd ss) tg sc=3
+Xbn11 (un11 vl b11_sel bb11 dd ss) tg sc=3
+Xna12 (q12 en ab12 dd ss) nd k=3
+Xda12 (ab12 a12 dd ss) inv k=3
+Xnb12 (b12 en bb12 dd ss) nd k=3
+Xdb12 (bb12 b12_sel dd ss) inv k=3
+Cp12 (tp up12) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp12 (up12 in sm sb dd ss) tg sc=3
+Xap12 (up12 vl a12 ab12 dd ss) tg sc=3
+Xbp12 (up12 vh b12_sel bb12 dd ss) tg sc=3
+Cn12 (tn un12) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn12 (un12 ip sm sb dd ss) tg sc=3
+Xan12 (un12 vh a12 ab12 dd ss) tg sc=3
+Xbn12 (un12 vl b12_sel bb12 dd ss) tg sc=3
+Xna13 (q13 en ab13 dd ss) nd k=3
+Xda13 (ab13 a13 dd ss) inv k=3
+Xnb13 (b13 en bb13 dd ss) nd k=3
+Xdb13 (bb13 b13_sel dd ss) inv k=3
+Cp13 (tp up13) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp13 (up13 in sm sb dd ss) tg sc=3
+Xap13 (up13 vl a13 ab13 dd ss) tg sc=3
+Xbp13 (up13 vh b13_sel bb13 dd ss) tg sc=3
+Cn13 (tn un13) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn13 (un13 ip sm sb dd ss) tg sc=3
+Xan13 (un13 vh a13 ab13 dd ss) tg sc=3
+Xbn13 (un13 vl b13_sel bb13 dd ss) tg sc=3
+Xna14 (q14 en ab14 dd ss) nd k=3
+Xda14 (ab14 a14 dd ss) inv k=3
+Xnb14 (b14 en bb14 dd ss) nd k=3
+Xdb14 (bb14 b14_sel dd ss) inv k=3
+Cp14 (tp up14) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp14 (up14 in sm sb dd ss) tg sc=3
+Xap14 (up14 vl a14 ab14 dd ss) tg sc=3
+Xbp14 (up14 vh b14_sel bb14 dd ss) tg sc=3
+Cn14 (tn un14) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn14 (un14 ip sm sb dd ss) tg sc=3
+Xan14 (un14 vh a14 ab14 dd ss) tg sc=3
+Xbn14 (un14 vl b14_sel bb14 dd ss) tg sc=3
+Xna15 (q15 en ab15 dd ss) nd k=3
+Xda15 (ab15 a15 dd ss) inv k=3
+Xnb15 (b15 en bb15 dd ss) nd k=3
+Xdb15 (bb15 b15_sel dd ss) inv k=3
+Cp15 (tp up15) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsp15 (up15 in sm sb dd ss) tg sc=3
+Xap15 (up15 vl a15 ab15 dd ss) tg sc=3
+Xbp15 (up15 vh b15_sel bb15 dd ss) tg sc=3
+Cn15 (tn un15) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=3
+Xsn15 (un15 ip sm sb dd ss) tg sc=3
+Xan15 (un15 vh a15 ab15 dd ss) tg sc=3
+Xbn15 (un15 vl b15_sel bb15 dd ss) tg sc=3
+Xrstp (tp cm tr rb dd ss) tg sc=54
+Xrstn (tn cm tr rb dd ss) tg sc=54
+Xg1 (tp tn hp hn vb dd ss) pre
+Xg2 (hp hn op on vb dd ss) amp
+Xz0_1 (q1 b2 z0_1 dd ss) nd k=3
+Xz0_3 (q3 b4 z0_3 dd ss) nd k=3
+Xz0_5 (q5 b6 z0_5 dd ss) nd k=3
+Xz0_7 (q7 b8 z0_7 dd ss) nd k=3
+Xz0_9 (q9 b10 z0_9 dd ss) nd k=3
+Xz0_11 (q11 b12 z0_11 dd ss) nd k=3
+Xz0_13 (q13 b14 z0_13 dd ss) nd k=3
+Xz0_15 (q15 dd z0_15 dd ss) nd k=3
+Xw0_0_0 (z0_1 z0_3 w0_0_0 dd ss) nd k=3
+Cgw0_0_0 (w0_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_2 (z0_5 z0_7 w0_0_2 dd ss) nd k=3
+Cgw0_0_2 (w0_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_4 (z0_9 z0_11 w0_0_4 dd ss) nd k=3
+Cgw0_0_4 (w0_0_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_6 (z0_13 z0_15 w0_0_6 dd ss) nd k=3
+Cgw0_0_6 (w0_0_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_0 (w0_0_0 w0_0_2 w0_1_0 dd ss) nr2 k=3
+Cgw0_1_0 (w0_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_2 (w0_0_4 w0_0_6 w0_1_2 dd ss) nr2 k=3
+Cgw0_1_2 (w0_1_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_2_0 (w0_1_0 w0_1_2 w0_2_0 dd ss) nd k=3
+Cgw0_2_0 (w0_2_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar0 (w0_2_0 bar0 dd ss) inv k=3
+Xout0 (bar0 y0 dd ss) inv k=6
+Co0 (y0 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz1_2 (q2 b4 z1_2 dd ss) nd k=3
+Xz1_6 (q6 b8 z1_6 dd ss) nd k=3
+Xz1_10 (q10 b12 z1_10 dd ss) nd k=3
+Xz1_14 (q14 dd z1_14 dd ss) nd k=3
+Xw1_0_0 (z1_2 z1_6 w1_0_0 dd ss) nd k=3
+Cgw1_0_0 (w1_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_2 (z1_10 z1_14 w1_0_2 dd ss) nd k=3
+Cgw1_0_2 (w1_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_1_0 (w1_0_0 w1_0_2 w1_1_0 dd ss) nr2 k=3
+Cgw1_1_0 (w1_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xout1 (w1_1_0 y1 dd ss) inv k=6
+Co1 (y1 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz2_4 (q4 b8 z2_4 dd ss) nd k=3
+Xz2_12 (q12 dd z2_12 dd ss) nd k=3
+Xw2_0_0 (z2_4 z2_12 w2_0_0 dd ss) nd k=3
+Cgw2_0_0 (w2_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar2 (w2_0_0 bar2 dd ss) inv k=3
+Xout2 (bar2 y2 dd ss) inv k=6
+Co2 (y2 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz3_8 (q8 dd z3_8 dd ss) nd k=3
+Xout3 (z3_8 y3 dd ss) inv k=6
+Co3 (y3 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+ends st2
+subckt phase3 (clk ft fb cmp tr rb sm sb en dd ss)
+Xi1 (clk d1 dd ss) inv k=12
+C1 (d1 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi2 (d1 d2 dd ss) inv k=12
+C2 (d2 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi3 (d2 d3 dd ss) inv k=12
+C3 (d3 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi4 (d3 d4 dd ss) inv k=12
+C4 (d4 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi5 (d4 d5 dd ss) inv k=12
+C5 (d5 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi6 (d5 d6 dd ss) inv k=12
+C6 (d6 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi7 (d6 d7 dd ss) inv k=12
+C7 (d7 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi8 (d7 d8 dd ss) inv k=12
+C8 (d8 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi9 (d8 d9 dd ss) inv k=12
+C9 (d9 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi10 (d9 d10 dd ss) inv k=12
+C10 (d10 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi11 (d10 d11 dd ss) inv k=12
+C11 (d11 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi12 (d11 d12 dd ss) inv k=12
+C12 (d12 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi13 (d12 d13 dd ss) inv k=12
+C13 (d13 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi14 (d13 d14 dd ss) inv k=12
+C14 (d14 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi15 (d14 d15 dd ss) inv k=12
+C15 (d15 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi16 (d15 d16 dd ss) inv k=12
+C16 (d16 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi17 (d16 d17 dd ss) inv k=12
+C17 (d17 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi18 (d17 d18 dd ss) inv k=12
+C18 (d18 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xft (d2 d16 f dd ss) nr2 k=9
+Xfb (f fb dd ss) inv k=24
+Xfa (fb ft dd ss) inv k=36
+Xc0 (d5 d11 c0 dd ss) nd k=9
+Xc1 (c0 c1 dd ss) inv k=30
+Xc2 (c1 cmp dd ss) inv k=48
+Xt0 (d4 d18 t0 dd ss) nr2 k=12
+Xt1 (t0 t1 dd ss) inv k=36
+Xt2 (t1 t2 dd ss) inv k=96
+Xt3 (t2 rb dd ss) inv k=192
+Xt4 (rb tr dd ss) inv k=288
+Xs1 (tr sb dd ss) inv k=360
+Xs2 (sb sm dd ss) inv k=384
+Xe1 (d12 e1 dd ss) inv k=30
+Xe2 (e1 en dd ss) inv k=78
+ends phase3
+subckt ref3 (t3_0 t3_1 t3_2 t3_3 vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss)
+Rhi (dd r15) rupolym w=4u l=4.792u m=3
+Rlo (r1 ss) rupolym w=4u l=4.296u m=3
+Cref1 (r1 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl2_0 (r2 r1) rupolym w=4u l=1.015u m=3
+Rl2_1 (r2 r1) rupolym w=4u l=1.015u m=3
+Rl2_2 (r2 r1) rupolym w=4u l=1.015u m=3
+Rl2_3 (r2 r1) rupolym w=4u l=1.015u m=3
+Rl2_4 (r2 r1) rupolym w=4u l=1.015u m=3
+Cref2 (r2 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl3_0 (r3 r2) rupolym w=4u l=1.015u m=3
+Rl3_1 (r3 r2) rupolym w=4u l=1.015u m=3
+Rl3_2 (r3 r2) rupolym w=4u l=1.015u m=3
+Rl3_3 (r3 r2) rupolym w=4u l=1.015u m=3
+Rl3_4 (r3 r2) rupolym w=4u l=1.015u m=3
+Cref3 (r3 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl4_0 (r4 r3) rupolym w=4u l=1.015u m=3
+Rl4_1 (r4 r3) rupolym w=4u l=1.015u m=3
+Rl4_2 (r4 r3) rupolym w=4u l=1.015u m=3
+Rl4_3 (r4 r3) rupolym w=4u l=1.015u m=3
+Rl4_4 (r4 r3) rupolym w=4u l=1.015u m=3
+Cref4 (r4 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl5_0 (r5 r4) rupolym w=4u l=1.015u m=3
+Rl5_1 (r5 r4) rupolym w=4u l=1.015u m=3
+Rl5_2 (r5 r4) rupolym w=4u l=1.015u m=3
+Rl5_3 (r5 r4) rupolym w=4u l=1.015u m=3
+Rl5_4 (r5 r4) rupolym w=4u l=1.015u m=3
+Cref5 (r5 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl6_0 (r6 r5) rupolym w=4u l=1.015u m=3
+Rl6_1 (r6 r5) rupolym w=4u l=1.015u m=3
+Rl6_2 (r6 r5) rupolym w=4u l=1.015u m=3
+Rl6_3 (r6 r5) rupolym w=4u l=1.015u m=3
+Rl6_4 (r6 r5) rupolym w=4u l=1.015u m=3
+Cref6 (r6 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl7_0 (r7 r6) rupolym w=4u l=1.015u m=3
+Rl7_1 (r7 r6) rupolym w=4u l=1.015u m=3
+Rl7_2 (r7 r6) rupolym w=4u l=1.015u m=3
+Rl7_3 (r7 r6) rupolym w=4u l=1.015u m=3
+Rl7_4 (r7 r6) rupolym w=4u l=1.015u m=3
+Cref7 (r7 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl8_0 (r8 r7) rupolym w=4u l=1.015u m=3
+Rl8_1 (r8 r7) rupolym w=4u l=1.015u m=3
+Rl8_2 (r8 r7) rupolym w=4u l=1.015u m=3
+Rl8_3 (r8 r7) rupolym w=4u l=1.015u m=3
+Rl8_4 (r8 r7) rupolym w=4u l=1.015u m=3
+Cref8 (r8 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl9_0 (r9 r8) rupolym w=4u l=1.015u m=3
+Rl9_1 (r9 r8) rupolym w=4u l=1.015u m=3
+Rl9_2 (r9 r8) rupolym w=4u l=1.015u m=3
+Rl9_3 (r9 r8) rupolym w=4u l=1.015u m=3
+Rl9_4 (r9 r8) rupolym w=4u l=1.015u m=3
+Cref9 (r9 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl10_0 (r10 r9) rupolym w=4u l=1.015u m=3
+Rl10_1 (r10 r9) rupolym w=4u l=1.015u m=3
+Rl10_2 (r10 r9) rupolym w=4u l=1.015u m=3
+Rl10_3 (r10 r9) rupolym w=4u l=1.015u m=3
+Rl10_4 (r10 r9) rupolym w=4u l=1.015u m=3
+Cref10 (r10 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl11_0 (r11 r10) rupolym w=4u l=1.015u m=3
+Rl11_1 (r11 r10) rupolym w=4u l=1.015u m=3
+Rl11_2 (r11 r10) rupolym w=4u l=1.015u m=3
+Rl11_3 (r11 r10) rupolym w=4u l=1.015u m=3
+Rl11_4 (r11 r10) rupolym w=4u l=1.015u m=3
+Cref11 (r11 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl12_0 (r12 r11) rupolym w=4u l=1.015u m=3
+Rl12_1 (r12 r11) rupolym w=4u l=1.015u m=3
+Rl12_2 (r12 r11) rupolym w=4u l=1.015u m=3
+Rl12_3 (r12 r11) rupolym w=4u l=1.015u m=3
+Rl12_4 (r12 r11) rupolym w=4u l=1.015u m=3
+Cref12 (r12 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl13_0 (r13 r12) rupolym w=4u l=1.015u m=3
+Rl13_1 (r13 r12) rupolym w=4u l=1.015u m=3
+Rl13_2 (r13 r12) rupolym w=4u l=1.015u m=3
+Rl13_3 (r13 r12) rupolym w=4u l=1.015u m=3
+Rl13_4 (r13 r12) rupolym w=4u l=1.015u m=3
+Cref13 (r13 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl14_0 (r14 r13) rupolym w=4u l=1.015u m=3
+Rl14_1 (r14 r13) rupolym w=4u l=1.015u m=3
+Rl14_2 (r14 r13) rupolym w=4u l=1.015u m=3
+Rl14_3 (r14 r13) rupolym w=4u l=1.015u m=3
+Rl14_4 (r14 r13) rupolym w=4u l=1.015u m=3
+Cref14 (r14 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl15_0 (r15 r14) rupolym w=4u l=1.015u m=3
+Rl15_1 (r15 r14) rupolym w=4u l=1.015u m=3
+Rl15_2 (r15 r14) rupolym w=4u l=1.015u m=3
+Rl15_3 (r15 r14) rupolym w=4u l=1.015u m=3
+Rl15_4 (r15 r14) rupolym w=4u l=1.015u m=3
+Cref15 (r15 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Ra_0 (dd vh) rnodl w=4u l=12.49u m=3
+Rb_0 (vh cm) rnodl w=4u l=9.849u m=3
+Rb_1 (vh cm) rnodl w=4u l=9.849u m=3
+Rc_0 (cm vl) rnodl w=4u l=9.849u m=3
+Rc_1 (cm vl) rnodl w=4u l=9.849u m=3
+Rd_0 (vl ss) rnodl w=4u l=12.49u m=3
+Cvh (vh ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Ccm (cm ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Cvl (vl ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+Xit0 (t3_0 tb0 dd ss) inv k=6
+Rtrim0_0 (vh z0) rupolym w=4u l=5.332u m=3
+Xet0 (z0 vl t3_0 tb0 dd ss) tg sc=96
+Rft0 (r15 ft0) rupolym w=1u l=14.141u m=3
+Xft0 (ft0 r1 t3_0 tb0 dd ss) tg sc=36
+Xit1 (t3_1 tb1 dd ss) inv k=6
+Rtrim1_0 (vh z1) rupolym w=4u l=2.601u m=3
+Xet1 (z1 vl t3_1 tb1 dd ss) tg sc=96
+Rft1 (r15 ft1) rupolym w=1u l=7.009u m=3
+Xft1 (ft1 r1 t3_1 tb1 dd ss) tg sc=36
+Xit2 (t3_2 tb2 dd ss) inv k=6
+Rtrim2_0 (vh z2) rupolym w=4u l=2.574u m=3
+Rtrim2_1 (vh z2) rupolym w=4u l=2.574u m=3
+Xet2 (z2 vl t3_2 tb2 dd ss) tg sc=96
+Rft2 (r15 ft2) rupolym w=1u l=3.443u m=3
+Xft2 (ft2 r1 t3_2 tb2 dd ss) tg sc=36
+Xit3 (t3_3 tb3 dd ss) inv k=6
+Rtrim3_0 (vh z3) rupolym w=4u l=1.208u m=3
+Rtrim3_1 (vh z3) rupolym w=4u l=1.208u m=3
+Xet3 (z3 vl t3_3 tb3 dd ss) tg sc=96
+Rft3 (r15 ft3) rupolym w=1u l=1.661u m=3
+Xft3 (ft3 r1 t3_3 tb3 dd ss) tg sc=36
+ends ref3
+subckt st3 (t3_0 t3_1 t3_2 t3_3 ip in op on clk vb dd ss y0 y1 y2 y3)
+Xp (clk ft fb cmp tr rb sm sb en dd ss) phase3
+Xr (t3_0 t3_1 t3_2 t3_3 vh vl cm r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 dd ss) ref3
+Xfp (fp ip ft fb dd ss) tg sc=36
+Cfp (fp ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xfn (fn in ft fb dd ss) tg sc=36
+Cfn (fn ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xl1 (fp fn r1 r15 cmp q1 b1 dd ss) latch
+Xl2 (fp fn r2 r14 cmp q2 b2 dd ss) latch
+Xl3 (fp fn r3 r13 cmp q3 b3 dd ss) latch
+Xl4 (fp fn r4 r12 cmp q4 b4 dd ss) latch
+Xl5 (fp fn r5 r11 cmp q5 b5 dd ss) latch
+Xl6 (fp fn r6 r10 cmp q6 b6 dd ss) latch
+Xl7 (fp fn r7 r9 cmp q7 b7 dd ss) latch
+Xl8 (fp fn r8 r8 cmp q8 b8 dd ss) latch
+Xl9 (fp fn r9 r7 cmp q9 b9 dd ss) latch
+Xl10 (fp fn r10 r6 cmp q10 b10 dd ss) latch
+Xl11 (fp fn r11 r5 cmp q11 b11 dd ss) latch
+Xl12 (fp fn r12 r4 cmp q12 b12 dd ss) latch
+Xl13 (fp fn r13 r3 cmp q13 b13 dd ss) latch
+Xl14 (fp fn r14 r2 cmp q14 b14 dd ss) latch
+Xl15 (fp fn r15 r1 cmp q15 b15 dd ss) latch
+Cp0 (tp up0) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp0 (up0 in sm sb dd ss) tg sc=3
+Xdp (up0 cm sb sm dd ss) tg sc=3
+Cn0 (tn un0) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn0 (un0 ip sm sb dd ss) tg sc=3
+Xdn (un0 cm sb sm dd ss) tg sc=3
+Xna1 (q1 en ab1 dd ss) nd k=3
+Xda1 (ab1 a1 dd ss) inv k=3
+Xnb1 (b1 en bb1 dd ss) nd k=3
+Xdb1 (bb1 b1_sel dd ss) inv k=3
+Cp1 (tp up1) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp1 (up1 in sm sb dd ss) tg sc=3
+Xap1 (up1 vl a1 ab1 dd ss) tg sc=3
+Xbp1 (up1 vh b1_sel bb1 dd ss) tg sc=3
+Cn1 (tn un1) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn1 (un1 ip sm sb dd ss) tg sc=3
+Xan1 (un1 vh a1 ab1 dd ss) tg sc=3
+Xbn1 (un1 vl b1_sel bb1 dd ss) tg sc=3
+Xna2 (q2 en ab2 dd ss) nd k=3
+Xda2 (ab2 a2 dd ss) inv k=3
+Xnb2 (b2 en bb2 dd ss) nd k=3
+Xdb2 (bb2 b2_sel dd ss) inv k=3
+Cp2 (tp up2) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp2 (up2 in sm sb dd ss) tg sc=3
+Xap2 (up2 vl a2 ab2 dd ss) tg sc=3
+Xbp2 (up2 vh b2_sel bb2 dd ss) tg sc=3
+Cn2 (tn un2) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn2 (un2 ip sm sb dd ss) tg sc=3
+Xan2 (un2 vh a2 ab2 dd ss) tg sc=3
+Xbn2 (un2 vl b2_sel bb2 dd ss) tg sc=3
+Xna3 (q3 en ab3 dd ss) nd k=3
+Xda3 (ab3 a3 dd ss) inv k=3
+Xnb3 (b3 en bb3 dd ss) nd k=3
+Xdb3 (bb3 b3_sel dd ss) inv k=3
+Cp3 (tp up3) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp3 (up3 in sm sb dd ss) tg sc=3
+Xap3 (up3 vl a3 ab3 dd ss) tg sc=3
+Xbp3 (up3 vh b3_sel bb3 dd ss) tg sc=3
+Cn3 (tn un3) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn3 (un3 ip sm sb dd ss) tg sc=3
+Xan3 (un3 vh a3 ab3 dd ss) tg sc=3
+Xbn3 (un3 vl b3_sel bb3 dd ss) tg sc=3
+Xna4 (q4 en ab4 dd ss) nd k=3
+Xda4 (ab4 a4 dd ss) inv k=3
+Xnb4 (b4 en bb4 dd ss) nd k=3
+Xdb4 (bb4 b4_sel dd ss) inv k=3
+Cp4 (tp up4) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp4 (up4 in sm sb dd ss) tg sc=3
+Xap4 (up4 vl a4 ab4 dd ss) tg sc=3
+Xbp4 (up4 vh b4_sel bb4 dd ss) tg sc=3
+Cn4 (tn un4) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn4 (un4 ip sm sb dd ss) tg sc=3
+Xan4 (un4 vh a4 ab4 dd ss) tg sc=3
+Xbn4 (un4 vl b4_sel bb4 dd ss) tg sc=3
+Xna5 (q5 en ab5 dd ss) nd k=3
+Xda5 (ab5 a5 dd ss) inv k=3
+Xnb5 (b5 en bb5 dd ss) nd k=3
+Xdb5 (bb5 b5_sel dd ss) inv k=3
+Cp5 (tp up5) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp5 (up5 in sm sb dd ss) tg sc=3
+Xap5 (up5 vl a5 ab5 dd ss) tg sc=3
+Xbp5 (up5 vh b5_sel bb5 dd ss) tg sc=3
+Cn5 (tn un5) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn5 (un5 ip sm sb dd ss) tg sc=3
+Xan5 (un5 vh a5 ab5 dd ss) tg sc=3
+Xbn5 (un5 vl b5_sel bb5 dd ss) tg sc=3
+Xna6 (q6 en ab6 dd ss) nd k=3
+Xda6 (ab6 a6 dd ss) inv k=3
+Xnb6 (b6 en bb6 dd ss) nd k=3
+Xdb6 (bb6 b6_sel dd ss) inv k=3
+Cp6 (tp up6) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp6 (up6 in sm sb dd ss) tg sc=3
+Xap6 (up6 vl a6 ab6 dd ss) tg sc=3
+Xbp6 (up6 vh b6_sel bb6 dd ss) tg sc=3
+Cn6 (tn un6) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn6 (un6 ip sm sb dd ss) tg sc=3
+Xan6 (un6 vh a6 ab6 dd ss) tg sc=3
+Xbn6 (un6 vl b6_sel bb6 dd ss) tg sc=3
+Xna7 (q7 en ab7 dd ss) nd k=3
+Xda7 (ab7 a7 dd ss) inv k=3
+Xnb7 (b7 en bb7 dd ss) nd k=3
+Xdb7 (bb7 b7_sel dd ss) inv k=3
+Cp7 (tp up7) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp7 (up7 in sm sb dd ss) tg sc=3
+Xap7 (up7 vl a7 ab7 dd ss) tg sc=3
+Xbp7 (up7 vh b7_sel bb7 dd ss) tg sc=3
+Cn7 (tn un7) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn7 (un7 ip sm sb dd ss) tg sc=3
+Xan7 (un7 vh a7 ab7 dd ss) tg sc=3
+Xbn7 (un7 vl b7_sel bb7 dd ss) tg sc=3
+Xna8 (q8 en ab8 dd ss) nd k=3
+Xda8 (ab8 a8 dd ss) inv k=3
+Xnb8 (b8 en bb8 dd ss) nd k=3
+Xdb8 (bb8 b8_sel dd ss) inv k=3
+Cp8 (tp up8) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp8 (up8 in sm sb dd ss) tg sc=3
+Xap8 (up8 vl a8 ab8 dd ss) tg sc=3
+Xbp8 (up8 vh b8_sel bb8 dd ss) tg sc=3
+Cn8 (tn un8) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn8 (un8 ip sm sb dd ss) tg sc=3
+Xan8 (un8 vh a8 ab8 dd ss) tg sc=3
+Xbn8 (un8 vl b8_sel bb8 dd ss) tg sc=3
+Xna9 (q9 en ab9 dd ss) nd k=3
+Xda9 (ab9 a9 dd ss) inv k=3
+Xnb9 (b9 en bb9 dd ss) nd k=3
+Xdb9 (bb9 b9_sel dd ss) inv k=3
+Cp9 (tp up9) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp9 (up9 in sm sb dd ss) tg sc=3
+Xap9 (up9 vl a9 ab9 dd ss) tg sc=3
+Xbp9 (up9 vh b9_sel bb9 dd ss) tg sc=3
+Cn9 (tn un9) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn9 (un9 ip sm sb dd ss) tg sc=3
+Xan9 (un9 vh a9 ab9 dd ss) tg sc=3
+Xbn9 (un9 vl b9_sel bb9 dd ss) tg sc=3
+Xna10 (q10 en ab10 dd ss) nd k=3
+Xda10 (ab10 a10 dd ss) inv k=3
+Xnb10 (b10 en bb10 dd ss) nd k=3
+Xdb10 (bb10 b10_sel dd ss) inv k=3
+Cp10 (tp up10) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp10 (up10 in sm sb dd ss) tg sc=3
+Xap10 (up10 vl a10 ab10 dd ss) tg sc=3
+Xbp10 (up10 vh b10_sel bb10 dd ss) tg sc=3
+Cn10 (tn un10) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn10 (un10 ip sm sb dd ss) tg sc=3
+Xan10 (un10 vh a10 ab10 dd ss) tg sc=3
+Xbn10 (un10 vl b10_sel bb10 dd ss) tg sc=3
+Xna11 (q11 en ab11 dd ss) nd k=3
+Xda11 (ab11 a11 dd ss) inv k=3
+Xnb11 (b11 en bb11 dd ss) nd k=3
+Xdb11 (bb11 b11_sel dd ss) inv k=3
+Cp11 (tp up11) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp11 (up11 in sm sb dd ss) tg sc=3
+Xap11 (up11 vl a11 ab11 dd ss) tg sc=3
+Xbp11 (up11 vh b11_sel bb11 dd ss) tg sc=3
+Cn11 (tn un11) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn11 (un11 ip sm sb dd ss) tg sc=3
+Xan11 (un11 vh a11 ab11 dd ss) tg sc=3
+Xbn11 (un11 vl b11_sel bb11 dd ss) tg sc=3
+Xna12 (q12 en ab12 dd ss) nd k=3
+Xda12 (ab12 a12 dd ss) inv k=3
+Xnb12 (b12 en bb12 dd ss) nd k=3
+Xdb12 (bb12 b12_sel dd ss) inv k=3
+Cp12 (tp up12) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp12 (up12 in sm sb dd ss) tg sc=3
+Xap12 (up12 vl a12 ab12 dd ss) tg sc=3
+Xbp12 (up12 vh b12_sel bb12 dd ss) tg sc=3
+Cn12 (tn un12) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn12 (un12 ip sm sb dd ss) tg sc=3
+Xan12 (un12 vh a12 ab12 dd ss) tg sc=3
+Xbn12 (un12 vl b12_sel bb12 dd ss) tg sc=3
+Xna13 (q13 en ab13 dd ss) nd k=3
+Xda13 (ab13 a13 dd ss) inv k=3
+Xnb13 (b13 en bb13 dd ss) nd k=3
+Xdb13 (bb13 b13_sel dd ss) inv k=3
+Cp13 (tp up13) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp13 (up13 in sm sb dd ss) tg sc=3
+Xap13 (up13 vl a13 ab13 dd ss) tg sc=3
+Xbp13 (up13 vh b13_sel bb13 dd ss) tg sc=3
+Cn13 (tn un13) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn13 (un13 ip sm sb dd ss) tg sc=3
+Xan13 (un13 vh a13 ab13 dd ss) tg sc=3
+Xbn13 (un13 vl b13_sel bb13 dd ss) tg sc=3
+Xna14 (q14 en ab14 dd ss) nd k=3
+Xda14 (ab14 a14 dd ss) inv k=3
+Xnb14 (b14 en bb14 dd ss) nd k=3
+Xdb14 (bb14 b14_sel dd ss) inv k=3
+Cp14 (tp up14) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp14 (up14 in sm sb dd ss) tg sc=3
+Xap14 (up14 vl a14 ab14 dd ss) tg sc=3
+Xbp14 (up14 vh b14_sel bb14 dd ss) tg sc=3
+Cn14 (tn un14) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn14 (un14 ip sm sb dd ss) tg sc=3
+Xan14 (un14 vh a14 ab14 dd ss) tg sc=3
+Xbn14 (un14 vl b14_sel bb14 dd ss) tg sc=3
+Xna15 (q15 en ab15 dd ss) nd k=3
+Xda15 (ab15 a15 dd ss) inv k=3
+Xnb15 (b15 en bb15 dd ss) nd k=3
+Xdb15 (bb15 b15_sel dd ss) inv k=3
+Cp15 (tp up15) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsp15 (up15 in sm sb dd ss) tg sc=3
+Xap15 (up15 vl a15 ab15 dd ss) tg sc=3
+Xbp15 (up15 vh b15_sel bb15 dd ss) tg sc=3
+Cn15 (tn un15) cfmom_2t nr=8 lr=1.6u w=50n s=50n stm=1 spm=5 multi=3
+Xsn15 (un15 ip sm sb dd ss) tg sc=3
+Xan15 (un15 vh a15 ab15 dd ss) tg sc=3
+Xbn15 (un15 vl b15_sel bb15 dd ss) tg sc=3
+Xrstp (tp cm tr rb dd ss) tg sc=54
+Xrstn (tn cm tr rb dd ss) tg sc=54
+Xg1 (tp tn hp hn vb dd ss) pre
+Xg2 (hp hn op on vb dd ss) amp
+Xz0_1 (q1 b2 z0_1 dd ss) nd k=3
+Xz0_3 (q3 b4 z0_3 dd ss) nd k=3
+Xz0_5 (q5 b6 z0_5 dd ss) nd k=3
+Xz0_7 (q7 b8 z0_7 dd ss) nd k=3
+Xz0_9 (q9 b10 z0_9 dd ss) nd k=3
+Xz0_11 (q11 b12 z0_11 dd ss) nd k=3
+Xz0_13 (q13 b14 z0_13 dd ss) nd k=3
+Xz0_15 (q15 dd z0_15 dd ss) nd k=3
+Xw0_0_0 (z0_1 z0_3 w0_0_0 dd ss) nd k=3
+Cgw0_0_0 (w0_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_2 (z0_5 z0_7 w0_0_2 dd ss) nd k=3
+Cgw0_0_2 (w0_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_4 (z0_9 z0_11 w0_0_4 dd ss) nd k=3
+Cgw0_0_4 (w0_0_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_6 (z0_13 z0_15 w0_0_6 dd ss) nd k=3
+Cgw0_0_6 (w0_0_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_0 (w0_0_0 w0_0_2 w0_1_0 dd ss) nr2 k=3
+Cgw0_1_0 (w0_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_2 (w0_0_4 w0_0_6 w0_1_2 dd ss) nr2 k=3
+Cgw0_1_2 (w0_1_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_2_0 (w0_1_0 w0_1_2 w0_2_0 dd ss) nd k=3
+Cgw0_2_0 (w0_2_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar0 (w0_2_0 bar0 dd ss) inv k=3
+Xout0 (bar0 y0 dd ss) inv k=6
+Co0 (y0 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz1_2 (q2 b4 z1_2 dd ss) nd k=3
+Xz1_6 (q6 b8 z1_6 dd ss) nd k=3
+Xz1_10 (q10 b12 z1_10 dd ss) nd k=3
+Xz1_14 (q14 dd z1_14 dd ss) nd k=3
+Xw1_0_0 (z1_2 z1_6 w1_0_0 dd ss) nd k=3
+Cgw1_0_0 (w1_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_2 (z1_10 z1_14 w1_0_2 dd ss) nd k=3
+Cgw1_0_2 (w1_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_1_0 (w1_0_0 w1_0_2 w1_1_0 dd ss) nr2 k=3
+Cgw1_1_0 (w1_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xout1 (w1_1_0 y1 dd ss) inv k=6
+Co1 (y1 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz2_4 (q4 b8 z2_4 dd ss) nd k=3
+Xz2_12 (q12 dd z2_12 dd ss) nd k=3
+Xw2_0_0 (z2_4 z2_12 w2_0_0 dd ss) nd k=3
+Cgw2_0_0 (w2_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar2 (w2_0_0 bar2 dd ss) inv k=3
+Xout2 (bar2 y2 dd ss) inv k=6
+Co2 (y2 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz3_8 (q8 dd z3_8 dd ss) nd k=3
+Xout3 (z3_8 y3 dd ss) inv k=6
+Co3 (y3 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+ends st3
+subckt phase4 (clk ft fb cmp dd ss)
+Xi1 (clk d1 dd ss) inv k=12
+C1 (d1 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi2 (d1 d2 dd ss) inv k=12
+C2 (d2 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi3 (d2 d3 dd ss) inv k=12
+C3 (d3 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi4 (d3 d4 dd ss) inv k=12
+C4 (d4 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi5 (d4 d5 dd ss) inv k=12
+C5 (d5 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi6 (d5 d6 dd ss) inv k=12
+C6 (d6 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi7 (d6 d7 dd ss) inv k=12
+C7 (d7 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi8 (d7 d8 dd ss) inv k=12
+C8 (d8 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi9 (d8 d9 dd ss) inv k=12
+C9 (d9 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi10 (d9 d10 dd ss) inv k=12
+C10 (d10 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi11 (d10 d11 dd ss) inv k=12
+C11 (d11 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi12 (d11 d12 dd ss) inv k=12
+C12 (d12 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi13 (d12 d13 dd ss) inv k=12
+C13 (d13 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi14 (d13 d14 dd ss) inv k=12
+C14 (d14 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi15 (d14 d15 dd ss) inv k=12
+C15 (d15 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xi16 (d15 d16 dd ss) inv k=12
+C16 (d16 ss) cfmom_2t nr=8 lr=1.5u w=50n s=50n stm=1 spm=5 multi=3
+Xft (d2 d16 f dd ss) nr2 k=9
+Xfb (f fb dd ss) inv k=24
+Xfa (fb ft dd ss) inv k=36
+Xc0 (d5 d11 c0 dd ss) nd k=9
+Xc1 (c0 c1 dd ss) inv k=30
+Xc2 (c1 cmp dd ss) inv k=96
+ends phase4
+subckt ref4 (t4_0 t4_1 t4_2 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20 r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 r31 dd ss)
+Rhi (dd r31) rupolym w=4u l=7.02u m=3
+Rlo (r1 ss) rupolym w=4u l=5.786u m=3
+Cref1 (r1 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl2_0 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_1 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_2 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_3 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_4 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_5 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_6 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_7 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_8 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_9 (r2 r1) rupolym w=4u l=0.947u m=3
+Rl2_10 (r2 r1) rupolym w=4u l=0.947u m=3
+Cref2 (r2 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl3_0 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_1 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_2 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_3 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_4 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_5 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_6 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_7 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_8 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_9 (r3 r2) rupolym w=4u l=0.947u m=3
+Rl3_10 (r3 r2) rupolym w=4u l=0.947u m=3
+Cref3 (r3 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl4_0 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_1 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_2 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_3 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_4 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_5 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_6 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_7 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_8 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_9 (r4 r3) rupolym w=4u l=0.947u m=3
+Rl4_10 (r4 r3) rupolym w=4u l=0.947u m=3
+Cref4 (r4 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl5_0 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_1 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_2 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_3 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_4 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_5 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_6 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_7 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_8 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_9 (r5 r4) rupolym w=4u l=0.947u m=3
+Rl5_10 (r5 r4) rupolym w=4u l=0.947u m=3
+Cref5 (r5 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl6_0 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_1 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_2 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_3 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_4 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_5 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_6 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_7 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_8 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_9 (r6 r5) rupolym w=4u l=0.947u m=3
+Rl6_10 (r6 r5) rupolym w=4u l=0.947u m=3
+Cref6 (r6 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl7_0 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_1 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_2 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_3 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_4 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_5 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_6 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_7 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_8 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_9 (r7 r6) rupolym w=4u l=0.947u m=3
+Rl7_10 (r7 r6) rupolym w=4u l=0.947u m=3
+Cref7 (r7 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl8_0 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_1 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_2 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_3 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_4 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_5 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_6 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_7 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_8 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_9 (r8 r7) rupolym w=4u l=0.947u m=3
+Rl8_10 (r8 r7) rupolym w=4u l=0.947u m=3
+Cref8 (r8 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl9_0 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_1 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_2 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_3 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_4 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_5 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_6 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_7 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_8 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_9 (r9 r8) rupolym w=4u l=0.947u m=3
+Rl9_10 (r9 r8) rupolym w=4u l=0.947u m=3
+Cref9 (r9 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl10_0 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_1 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_2 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_3 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_4 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_5 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_6 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_7 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_8 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_9 (r10 r9) rupolym w=4u l=0.947u m=3
+Rl10_10 (r10 r9) rupolym w=4u l=0.947u m=3
+Cref10 (r10 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl11_0 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_1 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_2 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_3 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_4 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_5 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_6 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_7 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_8 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_9 (r11 r10) rupolym w=4u l=0.947u m=3
+Rl11_10 (r11 r10) rupolym w=4u l=0.947u m=3
+Cref11 (r11 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl12_0 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_1 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_2 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_3 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_4 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_5 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_6 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_7 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_8 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_9 (r12 r11) rupolym w=4u l=0.947u m=3
+Rl12_10 (r12 r11) rupolym w=4u l=0.947u m=3
+Cref12 (r12 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl13_0 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_1 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_2 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_3 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_4 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_5 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_6 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_7 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_8 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_9 (r13 r12) rupolym w=4u l=0.947u m=3
+Rl13_10 (r13 r12) rupolym w=4u l=0.947u m=3
+Cref13 (r13 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl14_0 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_1 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_2 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_3 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_4 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_5 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_6 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_7 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_8 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_9 (r14 r13) rupolym w=4u l=0.947u m=3
+Rl14_10 (r14 r13) rupolym w=4u l=0.947u m=3
+Cref14 (r14 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl15_0 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_1 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_2 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_3 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_4 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_5 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_6 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_7 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_8 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_9 (r15 r14) rupolym w=4u l=0.947u m=3
+Rl15_10 (r15 r14) rupolym w=4u l=0.947u m=3
+Cref15 (r15 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl16_0 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_1 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_2 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_3 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_4 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_5 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_6 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_7 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_8 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_9 (r16 r15) rupolym w=4u l=0.947u m=3
+Rl16_10 (r16 r15) rupolym w=4u l=0.947u m=3
+Cref16 (r16 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl17_0 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_1 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_2 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_3 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_4 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_5 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_6 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_7 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_8 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_9 (r17 r16) rupolym w=4u l=0.947u m=3
+Rl17_10 (r17 r16) rupolym w=4u l=0.947u m=3
+Cref17 (r17 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl18_0 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_1 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_2 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_3 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_4 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_5 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_6 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_7 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_8 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_9 (r18 r17) rupolym w=4u l=0.947u m=3
+Rl18_10 (r18 r17) rupolym w=4u l=0.947u m=3
+Cref18 (r18 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl19_0 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_1 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_2 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_3 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_4 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_5 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_6 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_7 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_8 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_9 (r19 r18) rupolym w=4u l=0.947u m=3
+Rl19_10 (r19 r18) rupolym w=4u l=0.947u m=3
+Cref19 (r19 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl20_0 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_1 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_2 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_3 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_4 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_5 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_6 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_7 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_8 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_9 (r20 r19) rupolym w=4u l=0.947u m=3
+Rl20_10 (r20 r19) rupolym w=4u l=0.947u m=3
+Cref20 (r20 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl21_0 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_1 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_2 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_3 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_4 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_5 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_6 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_7 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_8 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_9 (r21 r20) rupolym w=4u l=0.947u m=3
+Rl21_10 (r21 r20) rupolym w=4u l=0.947u m=3
+Cref21 (r21 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl22_0 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_1 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_2 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_3 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_4 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_5 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_6 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_7 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_8 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_9 (r22 r21) rupolym w=4u l=0.947u m=3
+Rl22_10 (r22 r21) rupolym w=4u l=0.947u m=3
+Cref22 (r22 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl23_0 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_1 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_2 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_3 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_4 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_5 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_6 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_7 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_8 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_9 (r23 r22) rupolym w=4u l=0.947u m=3
+Rl23_10 (r23 r22) rupolym w=4u l=0.947u m=3
+Cref23 (r23 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl24_0 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_1 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_2 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_3 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_4 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_5 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_6 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_7 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_8 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_9 (r24 r23) rupolym w=4u l=0.947u m=3
+Rl24_10 (r24 r23) rupolym w=4u l=0.947u m=3
+Cref24 (r24 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl25_0 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_1 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_2 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_3 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_4 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_5 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_6 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_7 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_8 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_9 (r25 r24) rupolym w=4u l=0.947u m=3
+Rl25_10 (r25 r24) rupolym w=4u l=0.947u m=3
+Cref25 (r25 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl26_0 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_1 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_2 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_3 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_4 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_5 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_6 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_7 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_8 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_9 (r26 r25) rupolym w=4u l=0.947u m=3
+Rl26_10 (r26 r25) rupolym w=4u l=0.947u m=3
+Cref26 (r26 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl27_0 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_1 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_2 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_3 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_4 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_5 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_6 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_7 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_8 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_9 (r27 r26) rupolym w=4u l=0.947u m=3
+Rl27_10 (r27 r26) rupolym w=4u l=0.947u m=3
+Cref27 (r27 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl28_0 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_1 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_2 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_3 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_4 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_5 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_6 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_7 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_8 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_9 (r28 r27) rupolym w=4u l=0.947u m=3
+Rl28_10 (r28 r27) rupolym w=4u l=0.947u m=3
+Cref28 (r28 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl29_0 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_1 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_2 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_3 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_4 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_5 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_6 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_7 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_8 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_9 (r29 r28) rupolym w=4u l=0.947u m=3
+Rl29_10 (r29 r28) rupolym w=4u l=0.947u m=3
+Cref29 (r29 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl30_0 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_1 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_2 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_3 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_4 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_5 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_6 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_7 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_8 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_9 (r30 r29) rupolym w=4u l=0.947u m=3
+Rl30_10 (r30 r29) rupolym w=4u l=0.947u m=3
+Cref30 (r30 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Rl31_0 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_1 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_2 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_3 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_4 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_5 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_6 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_7 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_8 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_9 (r31 r30) rupolym w=4u l=0.947u m=3
+Rl31_10 (r31 r30) rupolym w=4u l=0.947u m=3
+Cref31 (r31 ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=6
+Xit0 (t4_0 tb0 dd ss) inv k=6
+Rtrim0_0 (r31 z0) rupolym w=4u l=23.288u m=3
+Xet0 (z0 r1 t4_0 tb0 dd ss) tg sc=36
+Xit1 (t4_1 tb1 dd ss) inv k=6
+Rtrim1_0 (r31 z1) rupolym w=4u l=11.565u m=3
+Xet1 (z1 r1 t4_1 tb1 dd ss) tg sc=36
+Xit2 (t4_2 tb2 dd ss) inv k=6
+Rtrim2_0 (r31 z2) rupolym w=4u l=5.704u m=3
+Xet2 (z2 r1 t4_2 tb2 dd ss) tg sc=36
+ends ref4
+subckt st4 (t4_0 t4_1 t4_2 ip in clk dd ss y0 y1 y2 y3 y4)
+Xp (clk ft fb cmp dd ss) phase4
+Xr (t4_0 t4_1 t4_2 r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 r19 r20 r21 r22 r23 r24 r25 r26 r27 r28 r29 r30 r31 dd ss) ref4
+Xfp (fp ip ft fb dd ss) tg sc=36
+Cfp (fp ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xfn (fn in ft fb dd ss) tg sc=36
+Cfn (fn ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=9
+Xl1 (fp fn r1 r31 cmp q1 b1 dd ss) latch
+Xl2 (fp fn r2 r30 cmp q2 b2 dd ss) latch
+Xl3 (fp fn r3 r29 cmp q3 b3 dd ss) latch
+Xl4 (fp fn r4 r28 cmp q4 b4 dd ss) latch
+Xl5 (fp fn r5 r27 cmp q5 b5 dd ss) latch
+Xl6 (fp fn r6 r26 cmp q6 b6 dd ss) latch
+Xl7 (fp fn r7 r25 cmp q7 b7 dd ss) latch
+Xl8 (fp fn r8 r24 cmp q8 b8 dd ss) latch
+Xl9 (fp fn r9 r23 cmp q9 b9 dd ss) latch
+Xl10 (fp fn r10 r22 cmp q10 b10 dd ss) latch
+Xl11 (fp fn r11 r21 cmp q11 b11 dd ss) latch
+Xl12 (fp fn r12 r20 cmp q12 b12 dd ss) latch
+Xl13 (fp fn r13 r19 cmp q13 b13 dd ss) latch
+Xl14 (fp fn r14 r18 cmp q14 b14 dd ss) latch
+Xl15 (fp fn r15 r17 cmp q15 b15 dd ss) latch
+Xl16 (fp fn r16 r16 cmp q16 b16 dd ss) latch
+Xl17 (fp fn r17 r15 cmp q17 b17 dd ss) latch
+Xl18 (fp fn r18 r14 cmp q18 b18 dd ss) latch
+Xl19 (fp fn r19 r13 cmp q19 b19 dd ss) latch
+Xl20 (fp fn r20 r12 cmp q20 b20 dd ss) latch
+Xl21 (fp fn r21 r11 cmp q21 b21 dd ss) latch
+Xl22 (fp fn r22 r10 cmp q22 b22 dd ss) latch
+Xl23 (fp fn r23 r9 cmp q23 b23 dd ss) latch
+Xl24 (fp fn r24 r8 cmp q24 b24 dd ss) latch
+Xl25 (fp fn r25 r7 cmp q25 b25 dd ss) latch
+Xl26 (fp fn r26 r6 cmp q26 b26 dd ss) latch
+Xl27 (fp fn r27 r5 cmp q27 b27 dd ss) latch
+Xl28 (fp fn r28 r4 cmp q28 b28 dd ss) latch
+Xl29 (fp fn r29 r3 cmp q29 b29 dd ss) latch
+Xl30 (fp fn r30 r2 cmp q30 b30 dd ss) latch
+Xl31 (fp fn r31 r1 cmp q31 b31 dd ss) latch
+Xz0_1 (q1 b2 z0_1 dd ss) nd k=3
+Xz0_3 (q3 b4 z0_3 dd ss) nd k=3
+Xz0_5 (q5 b6 z0_5 dd ss) nd k=3
+Xz0_7 (q7 b8 z0_7 dd ss) nd k=3
+Xz0_9 (q9 b10 z0_9 dd ss) nd k=3
+Xz0_11 (q11 b12 z0_11 dd ss) nd k=3
+Xz0_13 (q13 b14 z0_13 dd ss) nd k=3
+Xz0_15 (q15 b16 z0_15 dd ss) nd k=3
+Xz0_17 (q17 b18 z0_17 dd ss) nd k=3
+Xz0_19 (q19 b20 z0_19 dd ss) nd k=3
+Xz0_21 (q21 b22 z0_21 dd ss) nd k=3
+Xz0_23 (q23 b24 z0_23 dd ss) nd k=3
+Xz0_25 (q25 b26 z0_25 dd ss) nd k=3
+Xz0_27 (q27 b28 z0_27 dd ss) nd k=3
+Xz0_29 (q29 b30 z0_29 dd ss) nd k=3
+Xz0_31 (q31 dd z0_31 dd ss) nd k=3
+Xw0_0_0 (z0_1 z0_3 w0_0_0 dd ss) nd k=3
+Cgw0_0_0 (w0_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_2 (z0_5 z0_7 w0_0_2 dd ss) nd k=3
+Cgw0_0_2 (w0_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_4 (z0_9 z0_11 w0_0_4 dd ss) nd k=3
+Cgw0_0_4 (w0_0_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_6 (z0_13 z0_15 w0_0_6 dd ss) nd k=3
+Cgw0_0_6 (w0_0_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_8 (z0_17 z0_19 w0_0_8 dd ss) nd k=3
+Cgw0_0_8 (w0_0_8 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_10 (z0_21 z0_23 w0_0_10 dd ss) nd k=3
+Cgw0_0_10 (w0_0_10 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_12 (z0_25 z0_27 w0_0_12 dd ss) nd k=3
+Cgw0_0_12 (w0_0_12 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_0_14 (z0_29 z0_31 w0_0_14 dd ss) nd k=3
+Cgw0_0_14 (w0_0_14 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_0 (w0_0_0 w0_0_2 w0_1_0 dd ss) nr2 k=3
+Cgw0_1_0 (w0_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_2 (w0_0_4 w0_0_6 w0_1_2 dd ss) nr2 k=3
+Cgw0_1_2 (w0_1_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_4 (w0_0_8 w0_0_10 w0_1_4 dd ss) nr2 k=3
+Cgw0_1_4 (w0_1_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_1_6 (w0_0_12 w0_0_14 w0_1_6 dd ss) nr2 k=3
+Cgw0_1_6 (w0_1_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_2_0 (w0_1_0 w0_1_2 w0_2_0 dd ss) nd k=3
+Cgw0_2_0 (w0_2_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_2_2 (w0_1_4 w0_1_6 w0_2_2 dd ss) nd k=3
+Cgw0_2_2 (w0_2_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw0_3_0 (w0_2_0 w0_2_2 w0_3_0 dd ss) nr2 k=3
+Cgw0_3_0 (w0_3_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xout0 (w0_3_0 y0 dd ss) inv k=6
+Co0 (y0 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz1_2 (q2 b4 z1_2 dd ss) nd k=3
+Xz1_6 (q6 b8 z1_6 dd ss) nd k=3
+Xz1_10 (q10 b12 z1_10 dd ss) nd k=3
+Xz1_14 (q14 b16 z1_14 dd ss) nd k=3
+Xz1_18 (q18 b20 z1_18 dd ss) nd k=3
+Xz1_22 (q22 b24 z1_22 dd ss) nd k=3
+Xz1_26 (q26 b28 z1_26 dd ss) nd k=3
+Xz1_30 (q30 dd z1_30 dd ss) nd k=3
+Xw1_0_0 (z1_2 z1_6 w1_0_0 dd ss) nd k=3
+Cgw1_0_0 (w1_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_2 (z1_10 z1_14 w1_0_2 dd ss) nd k=3
+Cgw1_0_2 (w1_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_4 (z1_18 z1_22 w1_0_4 dd ss) nd k=3
+Cgw1_0_4 (w1_0_4 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_0_6 (z1_26 z1_30 w1_0_6 dd ss) nd k=3
+Cgw1_0_6 (w1_0_6 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_1_0 (w1_0_0 w1_0_2 w1_1_0 dd ss) nr2 k=3
+Cgw1_1_0 (w1_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_1_2 (w1_0_4 w1_0_6 w1_1_2 dd ss) nr2 k=3
+Cgw1_1_2 (w1_1_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw1_2_0 (w1_1_0 w1_1_2 w1_2_0 dd ss) nd k=3
+Cgw1_2_0 (w1_2_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar1 (w1_2_0 bar1 dd ss) inv k=3
+Xout1 (bar1 y1 dd ss) inv k=6
+Co1 (y1 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz2_4 (q4 b8 z2_4 dd ss) nd k=3
+Xz2_12 (q12 b16 z2_12 dd ss) nd k=3
+Xz2_20 (q20 b24 z2_20 dd ss) nd k=3
+Xz2_28 (q28 dd z2_28 dd ss) nd k=3
+Xw2_0_0 (z2_4 z2_12 w2_0_0 dd ss) nd k=3
+Cgw2_0_0 (w2_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw2_0_2 (z2_20 z2_28 w2_0_2 dd ss) nd k=3
+Cgw2_0_2 (w2_0_2 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xw2_1_0 (w2_0_0 w2_0_2 w2_1_0 dd ss) nr2 k=3
+Cgw2_1_0 (w2_1_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xout2 (w2_1_0 y2 dd ss) inv k=6
+Co2 (y2 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz3_8 (q8 b16 z3_8 dd ss) nd k=3
+Xz3_24 (q24 dd z3_24 dd ss) nd k=3
+Xw3_0_0 (z3_8 z3_24 w3_0_0 dd ss) nd k=3
+Cgw3_0_0 (w3_0_0 ss) cfmom_2t nr=8 lr=1.3u w=50n s=50n stm=1 spm=5 multi=3
+Xbar3 (w3_0_0 bar3 dd ss) inv k=3
+Xout3 (bar3 y3 dd ss) inv k=6
+Co3 (y3 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+Xz4_16 (q16 dd z4_16 dd ss) nd k=3
+Xout4 (z4_16 y4 dd ss) inv k=6
+Co4 (y4 ss) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=3
+ends st4
+
+subckt lane (t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 ip in ap an p n vb dd ss c1_0 c1_1 c1_2 c1_3 c2_0 c2_1 c2_2 c2_3 c3_0 c3_1 c3_2 c3_3 c4_0 c4_1 c4_2 c4_3 c4_4)
+X1 (ip in ap an rp rn p vb dd ss c1_0 c1_1 c1_2 c1_3) st1
+X2 (t2_0 t2_1 t2_2 t2_3 t2_4 rp rn sp sn n vb dd ss c2_0 c2_1 c2_2 c2_3) st2
+X3 (t3_0 t3_1 t3_2 t3_3 sp sn tp tn p vb dd ss c3_0 c3_1 c3_2 c3_3) st3
+X4 (t4_0 t4_1 t4_2 tp tn n dd ss c4_0 c4_1 c4_2 c4_3 c4_4) st4
+ends lane
+
+subckt adc (t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 ip in ck ckb dd ss ac1_0 ac1_1 ac1_2 ac1_3 ac2_0 ac2_1 ac2_2 ac2_3 ac3_0 ac3_1 ac3_2 ac3_3 ac4_0 ac4_1 ac4_2 ac4_3 ac4_4 bc1_0 bc1_1 bc1_2 bc1_3 bc2_0 bc2_1 bc2_2 bc2_3 bc3_0 bc3_1 bc3_2 bc3_3 bc4_0 bc4_1 bc4_2 bc4_3 bc4_4)
+Xbias (vb dd ss) bias
+Xfront (ip in dp dn fp fn dd ss) input7
+Xa (t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 dp dn fp fn ck ckb vb dd ss ac1_0 ac1_1 ac1_2 ac1_3 ac2_0 ac2_1 ac2_2 ac2_3 ac3_0 ac3_1 ac3_2 ac3_3 ac4_0 ac4_1 ac4_2 ac4_3 ac4_4) lane
+Xb (t2_0 t2_1 t2_2 t2_3 t2_4 t3_0 t3_1 t3_2 t3_3 t4_0 t4_1 t4_2 dp dn fp fn ckb ck vb dd ss bc1_0 bc1_1 bc1_2 bc1_3 bc2_0 bc2_1 bc2_2 bc2_3 bc3_0 bc3_1 bc3_2 bc3_3 bc4_0 bc4_1 bc4_2 bc4_3 bc4_4) lane
+ends adc

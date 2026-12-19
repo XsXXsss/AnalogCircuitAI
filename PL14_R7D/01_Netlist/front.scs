@@ -1,0 +1,55 @@
+simulator lang=spectre
+subckt mainbuf (ip in op on dd ss)
+Rhip0 (dd hip1) rupolym w=0.5u l=40u m=1
+Rhip1 (hip1 hip2) rupolym w=0.5u l=40u m=1
+Rhip2 (hip2 gnp) rupolym w=0.5u l=40u m=1
+Rlop0 (ss lop1) rupolym w=0.5u l=40u m=1
+Rlop1 (lop1 lop2) rupolym w=0.5u l=40u m=1
+Rlop2 (lop2 gpp) rupolym w=0.5u l=40u m=1
+Chip (ip gnp) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=100
+Clop (ip gpp) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=100
+Mnp (dd gnp op op) nch_ulvt_mac w=8u l=30n nf=16 multi=20
+Mpp (ss gpp op op) pch_ulvt_mac w=8u l=30n nf=16 multi=30
+Mxnp (op on ss ss) nch_hvt_mac w=1u l=30n nf=2 multi=11
+Mxpp (op on dd dd) pch_hvt_mac w=2u l=30n nf=4 multi=11
+Rhin0 (dd hin1) rupolym w=0.5u l=40u m=1
+Rhin1 (hin1 hin2) rupolym w=0.5u l=40u m=1
+Rhin2 (hin2 gnn) rupolym w=0.5u l=40u m=1
+Rlon0 (ss lon1) rupolym w=0.5u l=40u m=1
+Rlon1 (lon1 lon2) rupolym w=0.5u l=40u m=1
+Rlon2 (lon2 gpn) rupolym w=0.5u l=40u m=1
+Chin (in gnn) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=100
+Clon (in gpn) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=100
+Mnn (dd gnn on on) nch_ulvt_mac w=8u l=30n nf=16 multi=20
+Mpn (ss gpn on on) pch_ulvt_mac w=8u l=30n nf=16 multi=30
+Mxnn (on op ss ss) nch_hvt_mac w=1u l=30n nf=2 multi=11
+Mxpn (on op dd dd) pch_hvt_mac w=2u l=30n nf=4 multi=11
+ends mainbuf
+subckt flashbuf (ip in op on dd ss)
+Rhip0 (dd hip1) rupolym w=0.5u l=40u m=1
+Rhip1 (hip1 hip2) rupolym w=0.5u l=40u m=1
+Rhip2 (hip2 gnp) rupolym w=0.5u l=40u m=1
+Rlop0 (ss lop1) rupolym w=0.5u l=40u m=1
+Rlop1 (lop1 lop2) rupolym w=0.5u l=40u m=1
+Rlop2 (lop2 gpp) rupolym w=0.5u l=40u m=1
+Chip (ip gnp) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=20
+Clop (ip gpp) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=20
+Mnp (dd gnp op op) nch_ulvt_mac w=8u l=30n nf=16 multi=4
+Mpp (ss gpp op op) pch_ulvt_mac w=8u l=30n nf=16 multi=6
+Cdelayp (op ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=58
+Rhin0 (dd hin1) rupolym w=0.5u l=40u m=1
+Rhin1 (hin1 hin2) rupolym w=0.5u l=40u m=1
+Rhin2 (hin2 gnn) rupolym w=0.5u l=40u m=1
+Rlon0 (ss lon1) rupolym w=0.5u l=40u m=1
+Rlon1 (lon1 lon2) rupolym w=0.5u l=40u m=1
+Rlon2 (lon2 gpn) rupolym w=0.5u l=40u m=1
+Chin (in gnn) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=20
+Clon (in gpn) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=20
+Mnn (dd gnn on on) nch_ulvt_mac w=8u l=30n nf=16 multi=4
+Mpn (ss gpn on on) pch_ulvt_mac w=8u l=30n nf=16 multi=6
+Cdelayn (on ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=58
+ends flashbuf
+subckt input7 (ip in dp dn fp fn dd ss)
+Xmd (ip in dp dn dd ss) mainbuf
+Xfl (ip in fp fn dd ss) flashbuf
+ends input7

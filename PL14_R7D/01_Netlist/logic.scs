@@ -1,0 +1,32 @@
+// Static positive-edge transmission gate register, differential clock pins.
+subckt regp (d ck ck_b q dd ss)
+Xi (d m ck_b ck dd ss) tg
+Xm (m mb dd ss) inv
+Xmback (mb mf dd ss) inv
+Xmf (mf m ck ck_b dd ss) tg
+Xs (mb s ck ck_b dd ss) tg
+Xq (s q dd ss) inv k=2
+Xqback (q qf dd ss) inv
+Xsf (qf s ck_b ck dd ss) tg
+ends regp
+
+// Two complementary transmission gates. s=0 selects d0.
+subckt sel (d0 d1 s sb y dd ss)
+X0 (d0 w sb s dd ss) tg
+X1 (d1 w s sb dd ss) tg
+X2 (w n dd ss) inv
+X3 (n y dd ss) inv
+ends sel
+
+subckt xor2 (a b y dd ss)
+Xa (a ab dd ss) inv
+Xb (b bb dd ss) inv
+Xs (b bb a ab y dd ss) sel
+ends xor2
+
+subckt fa (a b ci s co dd ss)
+Xp (a b p dd ss) xor2
+Xpb (p pb dd ss) inv
+Xc (a ci p pb co dd ss) sel
+Xsum (p ci s dd ss) xor2
+ends fa

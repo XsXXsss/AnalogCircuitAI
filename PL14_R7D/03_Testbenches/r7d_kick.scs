@@ -1,0 +1,23 @@
+// PL14 R7D | Complete two-lane converter | TSMC 28 nm HPC+ | TT
+// In 03_Testbenches: spectre ++aps +mt=1 -I"$PDK_MODELS" r7d_kick.scs -format psfascii +log r7d_kick.log
+simulator lang=spectre
+global 0
+include "tech_tt.scs"
+opt options temp=27 reltol=3e-4 vabstol=5e-7 iabstol=1e-12 digits=11
+include "../01_Netlist/pl14.scs"
+Vdd (dd 0) vsource dc=0.9
+Vck (ck 0) vsource type=pulse val0=0 val1=0.9 delay=300p rise=8p fall=8p width=392p period=800p
+Vckb (ckb 0) vsource type=pulse val0=0.9 val1=0 delay=300p rise=8p fall=8p width=392p period=800p
+Vip (srcp 0) vsource type=sine sinedc=0.45 ampl=0.0 freq=312500000.0 sinephase=0 delay=2.99555555555556e-09
+Vin (srcn 0) vsource type=sine sinedc=0.45 ampl=0.0 freq=312500000.0 sinephase=0 delay=2.99555555555556e-09
+Rip (srcp ip) rnodl w=4u l=6.531u m=6
+Rin (srcn in) rnodl w=4u l=6.531u m=6
+Xdut (ip in ck ckb dd 0 0 0 0 0 0 0 0 0 0 0 0 0 a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13) pl14
+save a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13
+save ip in ck Vdd:p Vip:p Vin:p srcp srcn
+save Xdut.Xafe.Xa.X1.sm Xdut.Xafe.Xa.X1.ft Xdut.Xafe.Xa.X1.cmp
+save Xdut.Xafe.dp Xdut.Xafe.dn Xdut.Xafe.fp Xdut.Xafe.fn
+save Xdut.Xafe.Xfront.Xmd.gnp Xdut.Xafe.Xfront.Xmd.gpp Xdut.Xafe.Xfront.Xmd.gnn Xdut.Xafe.Xfront.Xmd.gpn
+save Xdut.Xafe.Xfront.Xfl.gnp Xdut.Xafe.Xfront.Xfl.gpp Xdut.Xafe.Xfront.Xfl.gnn Xdut.Xafe.Xfront.Xfl.gpn
+tr tran stop=6400p maxstep=6p errpreset=moderate method=gear2only
+

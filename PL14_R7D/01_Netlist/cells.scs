@@ -1,0 +1,89 @@
+// Static CMOS cells. Terminals of MOS primitives are D G S B.
+subckt inv (a y dd ss)
+parameters k=1
+Mn (y a ss ss) nch_ulvt_mac l=30n w=600n nf=2 multi=k
+Mp (y a dd dd) pch_ulvt_mac l=30n w=1.2u nf=2 multi=k
+ends inv
+
+subckt nd (a b y dd ss)
+parameters k=1
+Mn1 (y a x ss) nch_ulvt_mac l=30n w=1.2u nf=2 multi=k
+Mn2 (x b ss ss) nch_ulvt_mac l=30n w=1.2u nf=2 multi=k
+Cx (x ss) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=5 multi=k
+Mp1 (y a dd dd) pch_ulvt_mac l=30n w=1.2u nf=2 multi=k
+Mp2 (y b dd dd) pch_ulvt_mac l=30n w=1.2u nf=2 multi=k
+ends nd
+
+subckt nr2 (a b y dd ss)
+parameters k=1
+Mn1 (y a ss ss) nch_ulvt_mac l=30n w=600n nf=2 multi=k
+Mn2 (y b ss ss) nch_ulvt_mac l=30n w=600n nf=2 multi=k
+Mp1 (y a x dd) pch_ulvt_mac l=30n w=2.4u nf=4 multi=k
+Mp2 (x b dd dd) pch_ulvt_mac l=30n w=2.4u nf=4 multi=k
+Cx (x dd) cfmom_2t nr=8 lr=1u w=50n s=50n stm=1 spm=5 multi=k
+ends nr2
+
+subckt bias (vb dd ss)
+Rb (dd vb) rupolym w=1u l=3.224u m=3
+Mb (vb vb ss ss) nch_lvt_mac w=1u l=60n nf=2 multi=3
+Cb (vb ss) cfmom_2t nr=32 lr=3u w=50n s=50n stm=1 spm=5 multi=24
+ends bias
+
+subckt pre (ip in op on vb dd ss)
+Mp (on ip s ss) nch_lvt_mac w=18u l=30n nf=24 multi=3
+Mn (op in s ss) nch_lvt_mac w=18u l=30n nf=24 multi=3
+Mt (s vb ss ss) nch_lvt_mac w=24u l=60n nf=24 multi=3
+Rp1 (dd op) rupolym w=4u l=4.259u m=3
+Rn1 (dd on) rupolym w=4u l=4.259u m=3
+Rp2 (dd op) rupolym w=4u l=4.259u m=3
+Rn2 (dd on) rupolym w=4u l=4.259u m=3
+ends pre
+
+subckt amp (ip in op on vb dd ss)
+Mp (on ip s ss) nch_lvt_mac w=36u l=30n nf=48 multi=3
+Mn (op in s ss) nch_lvt_mac w=36u l=30n nf=48 multi=3
+Mt (s vb ss ss) nch_lvt_mac w=60u l=60n nf=60 multi=3
+Rp1 (dd op) rupolym w=4u l=5.197u m=3
+Rp2 (dd op) rupolym w=4u l=5.197u m=3
+Rp3 (dd op) rupolym w=4u l=5.197u m=3
+Rp4 (dd op) rupolym w=4u l=5.197u m=3
+Rp5 (dd op) rupolym w=4u l=5.197u m=3
+Rp6 (dd op) rupolym w=4u l=5.197u m=3
+Rn1 (dd on) rupolym w=4u l=5.197u m=3
+Rn2 (dd on) rupolym w=4u l=5.197u m=3
+Rn3 (dd on) rupolym w=4u l=5.197u m=3
+Rn4 (dd on) rupolym w=4u l=5.197u m=3
+Rn5 (dd on) rupolym w=4u l=5.197u m=3
+Rn6 (dd on) rupolym w=4u l=5.197u m=3
+ends amp
+
+subckt amp5 (ip in op on vb dd ss)
+Mp (on ip s ss) nch_lvt_mac w=36u l=30n nf=36 multi=3
+Mn (op in s ss) nch_lvt_mac w=36u l=30n nf=36 multi=3
+Mt (s vb ss ss) nch_lvt_mac w=60u l=60n nf=60 multi=3
+Mcp (op ip cc ss) nch_lvt_mac w=16u l=30n nf=16 multi=3
+Mcn (on in cc ss) nch_lvt_mac w=16u l=30n nf=16 multi=3
+Mct (cc vb ss ss) nch_lvt_mac w=2u l=60n nf=2 multi=3
+Rp0 (dd op) rupolym w=4u l=5.032u m=3
+Rp1 (dd op) rupolym w=4u l=5.032u m=3
+Rp2 (dd op) rupolym w=4u l=5.032u m=3
+Rp3 (dd op) rupolym w=4u l=5.032u m=3
+Rp4 (dd op) rupolym w=4u l=5.032u m=3
+Rp5 (dd op) rupolym w=4u l=5.032u m=3
+Rn0 (dd on) rupolym w=4u l=5.032u m=3
+Rn1 (dd on) rupolym w=4u l=5.032u m=3
+Rn2 (dd on) rupolym w=4u l=5.032u m=3
+Rn3 (dd on) rupolym w=4u l=5.032u m=3
+Rn4 (dd on) rupolym w=4u l=5.032u m=3
+Rn5 (dd on) rupolym w=4u l=5.032u m=3
+ends amp5
+
+subckt pre7 (ip in op on vb dd ss)
+Mp (on ip s ss) nch_lvt_mac w=18u l=30n nf=24 multi=10
+Mn (op in s ss) nch_lvt_mac w=18u l=30n nf=24 multi=10
+Mt (s vb ss ss) nch_lvt_mac w=24u l=60n nf=24 multi=10
+Rp1 (dd op) rupolym w=4u l=4.356u m=10
+Rn1 (dd on) rupolym w=4u l=4.356u m=10
+Rp2 (dd op) rupolym w=4u l=4.356u m=10
+Rn2 (dd on) rupolym w=4u l=4.356u m=10
+ends pre7
