@@ -1,30 +1,32 @@
 # AnalogCircuitAI
 
-模拟与混合信号电路设计库。每个项目提供可在线查看的电路网表、数字 RTL、仿真测试台、设计报告和完整设计包。
+**English** · [简体中文](./README.zh-CN.md)
 
-## 电路索引
+A collection of analog and mixed-signal circuit designs. Explore two high-speed analog-to-digital converters (ADCs) through their Spectre netlists, digital RTL, testbenches, and design reports. Each project is also available as a ZIP archive.
 
-| 项目 | 架构 | 分辨率 | 采样率 | 工艺 | 设计资料 |
+## Circuit index
+
+| Project | Architecture | Resolution | Sample rate | Process | Design files |
 | --- | --- | ---: | ---: | --- | --- |
-| [PS28_R5X](./PS28_R5X/) | 双路交织 · 三级流水 SAR | 12 bit | 4 GS/s | TSMC 28 nm HPC+ | [报告](./PS28_R5X/PS28_R5X_Design_Report.pdf) · [下载 ZIP](./PS28_R5X/PS28_R5X_T28HPCplus.zip?raw=1) |
-| [PL14_R7D](./PL14_R7D/) | 双路交织 · 四级 MDAC / Flash 流水线 | 14 bit | 2.5 GS/s | TSMC 28 nm HPC+ | [报告](./PL14_R7D/04_Report/PL14_R7D_Design_Report.pdf) · [下载 ZIP](./PL14_R7D/PL14_R7D_Design.zip?raw=1) |
+| [PS28_R5X](./PS28_R5X/) | Two-way time-interleaved, three-stage pipelined SAR | 12 bits | 4 GS/s | TSMC 28 nm HPC+ | [Report](./PS28_R5X/PS28_R5X_Design_Report.pdf) · [Download ZIP](./PS28_R5X/PS28_R5X_T28HPCplus.zip?raw=1) |
+| [PL14_R7D](./PL14_R7D/) | Two-way time-interleaved, four-stage MDAC/flash pipeline | 14 bits | 2.5 GS/s | TSMC 28 nm HPC+ | [Report](./PL14_R7D/04_Report/PL14_R7D_Design_Report.pdf) · [Download ZIP](./PL14_R7D/PL14_R7D_Design.zip?raw=1) |
 
-## 源码导航
+## Source files and tests
 
-| 项目 | Spectre 顶层 | 数字电路 | 测试入口 |
+| Project | Top-level Spectre netlist | Digital logic | Testbenches |
 | --- | --- | --- | --- |
-| PS28_R5X | [adc4g_sync.scs](./PS28_R5X/circuit/adc4g_sync.scs) | [数字顶层](./PS28_R5X/rtl/adc_core.sv) · [交织校准](./PS28_R5X/rtl/ti_tracker.sv) · [冗余位 LMS](./PS28_R5X/rtl/overlap_lms.sv) | [整核与分级](./PS28_R5X/tests/spectre/) · [RTL 回放与自检](./PS28_R5X/tests/rtl/) |
-| PL14_R7D | [pl14.scs](./PL14_R7D/01_Netlist/pl14.scs) | [Flash 编码](./PL14_R7D/02_RTL/pl14_r7d_encoder.v) · [对齐与合码](./PL14_R7D/02_RTL/pl14_r7d_merge.v) | [整机与缓冲器](./PL14_R7D/03_Testbenches/) |
+| PS28_R5X | [adc4g_sync.scs](./PS28_R5X/circuit/adc4g_sync.scs) | [Top level](./PS28_R5X/rtl/adc_core.sv) · [Interleaving calibration](./PS28_R5X/rtl/ti_tracker.sv) · [Redundancy calibration (LMS)](./PS28_R5X/rtl/overlap_lms.sv) | [Full core and individual stages](./PS28_R5X/tests/spectre/) · [RTL replay and self-checks](./PS28_R5X/tests/rtl/) |
+| PL14_R7D | [pl14.scs](./PL14_R7D/01_Netlist/pl14.scs) | [Flash encoder](./PL14_R7D/02_RTL/pl14_r7d_encoder.v) · [Alignment and code merging](./PL14_R7D/02_RTL/pl14_r7d_merge.v) | [Full ADC and input buffer](./PL14_R7D/03_Testbenches/) |
 
-## 如何阅读报告
+## Reading the reports
 
-- **PS28_R5X** 的第 3 页介绍数字校准，第 4–6 页给出 ViVA 频谱和第三级判决波形，第 7 页说明功耗与工艺角，第 8–9 页给出接口和复跑方法。
-- **PL14_R7D** 的第 2–3 页介绍输入缓冲和数字合码，第 4–6 页给出频谱、回踢与缓冲器特性，第 7 页列出测试条件和命令。
+- **PS28_R5X** covers digital calibration on page 3, ViVA spectra and third-stage decision waveforms on pages 4–6, power consumption and process corners on page 7, and interfaces and simulation instructions on pages 8–9.
+- **PL14_R7D** covers input buffering and digital code merging on pages 2–3, spectra, kickback, and buffer performance on pages 4–6, and test conditions and commands on page 7.
 
-两份报告记录的是原理图级仿真与数字验证结果，没有硅片实测或版图后仿真数据。两个项目的频谱点数、校准方式和功耗统计范围不同，比较指标时请核对各自的测试条件。
+Both reports cover schematic-level simulation and digital verification. They include no silicon measurements or post-layout simulations. Check the FFT length, calibration method, and circuits included in the power figures before comparing the two designs.
 
-## 使用环境
+## Simulation environment
 
-电路采用 Cadence Spectre 网表，模型版本为 TSMC CRN28HPC+ v1.0 2p2a。仓库不分发 PDK 模型、原始波形或仿真日志。运行晶体管级测试需要本地授权模型，路径设置见各项目说明。
+The netlists use Cadence Spectre and TSMC CRN28HPC+ v1.0 2p2a models. Transistor-level simulations require a locally licensed copy of the models. See each project’s README for the model paths. The repository excludes PDK models, raw waveforms, and simulation logs.
 
-仓库许可证见 [MIT License](./LICENSE)。工艺模型的使用遵循相应授权。
+The repository uses the [MIT License](./LICENSE). Process models are subject to their own license terms.
