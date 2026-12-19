@@ -1,0 +1,56 @@
+subckt iv (a y dd ss)
+parameters k=1
+Mna (y a ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mpa (y a dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+ends iv
+subckt nd2 (a b y dd ss)
+parameters k=1
+Mna (y a n1 ss) nch_ulvt_mac l=30n w=600n nf=4 multi=k
+Mnb (n1 b ss ss) nch_ulvt_mac l=30n w=600n nf=4 multi=k
+Mpa (y a dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpb (y b dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+ends nd2
+subckt nd3 (a b c y dd ss)
+parameters k=1
+Mna (y a n1 ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mnb (n1 b n2 ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mnc (n2 c ss ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mpa (y a dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpb (y b dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpc (y c dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+ends nd3
+subckt nr2 (a b y dd ss)
+parameters k=1
+Mna (y a ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mnb (y b ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mpa (y a p1 dd) pch_ulvt_mac l=30n w=960n nf=4 multi=k
+Mpb (p1 b dd dd) pch_ulvt_mac l=30n w=960n nf=4 multi=k
+ends nr2
+subckt nr3 (a b c y dd ss)
+parameters k=1
+Mna (y a ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mnb (y b ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mnc (y c ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mpa (y a p1 dd) pch_ulvt_mac l=30n w=1440n nf=6 multi=k
+Mpb (p1 b p2 dd) pch_ulvt_mac l=30n w=1440n nf=6 multi=k
+Mpc (p2 c dd dd) pch_ulvt_mac l=30n w=1440n nf=6 multi=k
+ends nr3
+subckt nx2 (a b y dd ss)
+parameters k=1
+Mna (y a n1 ss) nch_ulvt_mac l=30n w=600n nf=4 multi=k
+Mnb (n1 b ss ss) nch_ulvt_mac l=30n w=600n nf=4 multi=k
+Mpa (y a dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpb (y b dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+C1 (n1 ss) capacitor c=12f
+ends nx2
+subckt nx3 (a b c y dd ss)
+parameters k=1
+Mna (y a n1 ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mnb (n1 b n2 ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mnc (n2 c ss ss) nch_ulvt_mac l=30n w=900n nf=6 multi=k
+Mpa (y a dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpb (y b dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mpc (y c dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+C1 (n1 ss) capacitor c=12f
+C2 (n2 ss) capacitor c=12f
+ends nx3

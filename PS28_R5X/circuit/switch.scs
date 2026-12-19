@@ -1,0 +1,12 @@
+subckt tg (a b en eb dd ss)
+parameters sc=1
+Mn (a en b ss) nch_ulvt_mac l=30n w=1u nf=2 multi=sc
+Mp (a eb b dd) pch_ulvt_mac l=30n w=1.5u nf=2 multi=sc
+ends tg
+
+// Input TG. Device ratio chosen by coherent sine testing of the loaded sampler.
+subckt tgs (a b en eb dd ss)
+parameters sc=1
+Mn (a en b ss) nch_ulvt_mac l=30n w=2.5u nf=4 multi=sc
+Mp (a eb b dd) pch_ulvt_mac l=30n w=860n nf=2 multi=sc
+ends tgs

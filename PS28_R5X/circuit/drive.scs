@@ -1,0 +1,140 @@
+// Candidate local inverting and non-inverting bottom-plate buffers.
+// Bench only. The bank can be disconnected at the sampling aperture.
+subckt splitbuf (d on off dd ss)
+parameters k=1
+Mna (f d ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k
+Mpa (f d dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k
+Mnb (off f ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k*3
+Mpb (off f dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k*3
+Mnc (on off ss ss) nch_ulvt_mac l=30n w=300n nf=2 multi=k*8
+Mpc (on off dd dd) pch_ulvt_mac l=30n w=480n nf=2 multi=k*8
+ends splitbuf
+
+// Per-bit local decision storage. Retention is dynamic.
+subckt bitmem1 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=1.45f
+Cdb (bb ss) capacitor c=1.45f
+Mprea (ab run dd dd) pch_ulvt_mac w=600n l=30n nf=2
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=800n l=30n nf=2
+Mina (xa qp ss ss) nch_ulvt_mac w=600n l=30n nf=2
+Mpreb (bb run dd dd) pch_ulvt_mac w=600n l=30n nf=2
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=800n l=30n nf=2
+Minb (xb qn ss ss) nch_ulvt_mac w=600n l=30n nf=2
+Mtrima (ab stb ab ss) nch_ulvt_mac w=480n l=30n nf=1
+Mbala (ab runb ab dd) pch_ulvt_mac w=240n l=30n nf=1
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=480n l=30n nf=1
+Mbalb (bb runb bb dd) pch_ulvt_mac w=240n l=30n nf=1
+Mparka (xa stb ss ss) nch_ulvt_mac w=304n l=30n nf=1
+Mparkb (xb stb ss ss) nch_ulvt_mac w=304n l=30n nf=1
+ends bitmem1
+subckt bitmem2 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=2.9f
+Cdb (bb ss) capacitor c=2.9f
+Mprea (ab run dd dd) pch_ulvt_mac w=1200n l=30n nf=4
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=1600n l=30n nf=4
+Mina (xa qp ss ss) nch_ulvt_mac w=600n l=30n nf=2
+Mpreb (bb run dd dd) pch_ulvt_mac w=1200n l=30n nf=4
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=1600n l=30n nf=4
+Minb (xb qn ss ss) nch_ulvt_mac w=600n l=30n nf=2
+Mtrima (ab stb ab ss) nch_ulvt_mac w=960n l=30n nf=2
+Mbala (ab runb ab dd) pch_ulvt_mac w=480n l=30n nf=2
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=960n l=30n nf=2
+Mbalb (bb runb bb dd) pch_ulvt_mac w=480n l=30n nf=2
+Mparka (xa stb ss ss) nch_ulvt_mac w=608n l=30n nf=2
+Mparkb (xb stb ss ss) nch_ulvt_mac w=608n l=30n nf=2
+ends bitmem2
+subckt bitmem3 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=2.9f
+Cdb (bb ss) capacitor c=2.9f
+Mprea (ab run dd dd) pch_ulvt_mac w=1200n l=30n nf=4
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=1600n l=30n nf=4
+Mina (xa qp ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mpreb (bb run dd dd) pch_ulvt_mac w=1200n l=30n nf=4
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=1600n l=30n nf=4
+Minb (xb qn ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mtrima (ab stb ab ss) nch_ulvt_mac w=960n l=30n nf=2
+Mbala (ab runb ab dd) pch_ulvt_mac w=480n l=30n nf=2
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=960n l=30n nf=2
+Mbalb (bb runb bb dd) pch_ulvt_mac w=480n l=30n nf=2
+Mparka (xa stb ss ss) nch_ulvt_mac w=608n l=30n nf=2
+Mparkb (xb stb ss ss) nch_ulvt_mac w=608n l=30n nf=2
+ends bitmem3
+subckt bitmem5 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=4.35f
+Cdb (bb ss) capacitor c=4.35f
+Mprea (ab run dd dd) pch_ulvt_mac w=1800n l=30n nf=6
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=2400n l=30n nf=6
+Mina (xa qp ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mpreb (bb run dd dd) pch_ulvt_mac w=1800n l=30n nf=6
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=2400n l=30n nf=6
+Minb (xb qn ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mtrima (ab stb ab ss) nch_ulvt_mac w=1440n l=30n nf=3
+Mbala (ab runb ab dd) pch_ulvt_mac w=720n l=30n nf=3
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=1440n l=30n nf=3
+Mbalb (bb runb bb dd) pch_ulvt_mac w=720n l=30n nf=3
+Mparka (xa stb ss ss) nch_ulvt_mac w=912n l=30n nf=3
+Mparkb (xb stb ss ss) nch_ulvt_mac w=912n l=30n nf=3
+ends bitmem5
+subckt bitmem6 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=4.35f
+Cdb (bb ss) capacitor c=4.35f
+Mprea (ab run dd dd) pch_ulvt_mac w=1800n l=30n nf=6
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=2400n l=30n nf=6
+Mina (xa qp ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mpreb (bb run dd dd) pch_ulvt_mac w=1800n l=30n nf=6
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=2400n l=30n nf=6
+Minb (xb qn ss ss) nch_ulvt_mac w=1200n l=30n nf=4
+Mtrima (ab stb ab ss) nch_ulvt_mac w=1440n l=30n nf=3
+Mbala (ab runb ab dd) pch_ulvt_mac w=720n l=30n nf=3
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=1440n l=30n nf=3
+Mbalb (bb runb bb dd) pch_ulvt_mac w=720n l=30n nf=3
+Mparka (xa stb ss ss) nch_ulvt_mac w=912n l=30n nf=3
+Mparkb (xb stb ss ss) nch_ulvt_mac w=912n l=30n nf=3
+ends bitmem6
+subckt bitmem13 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=7.25f
+Cdb (bb ss) capacitor c=7.25f
+Mprea (ab run dd dd) pch_ulvt_mac w=3000n l=30n nf=10
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=4000n l=30n nf=10
+Mina (xa qp ss ss) nch_ulvt_mac w=1800n l=30n nf=6
+Mpreb (bb run dd dd) pch_ulvt_mac w=3000n l=30n nf=10
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=4000n l=30n nf=10
+Minb (xb qn ss ss) nch_ulvt_mac w=1800n l=30n nf=6
+Mtrima (ab stb ab ss) nch_ulvt_mac w=2400n l=30n nf=5
+Mbala (ab runb ab dd) pch_ulvt_mac w=1200n l=30n nf=5
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=2400n l=30n nf=5
+Mbalb (bb runb bb dd) pch_ulvt_mac w=1200n l=30n nf=5
+Mparka (xa stb ss ss) nch_ulvt_mac w=1520n l=30n nf=4
+Mparkb (xb stb ss ss) nch_ulvt_mac w=1520n l=30n nf=4
+ends bitmem13
+
+subckt bitmem9 (qp qn st stb run runb ab bb dd ss)
+Cda (ab ss) capacitor c=2.25f
+Cdb (bb ss) capacitor c=2.25f
+Mprea (ab run dd dd) pch_ulvt_mac w=1100n l=30n nf=2
+Mkeepa (ab bb dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Msela (ab st xa ss) nch_ulvt_mac w=1400n l=30n nf=2
+Mina (xa qp ss ss) nch_ulvt_mac w=1100n l=30n nf=2
+Mpreb (bb run dd dd) pch_ulvt_mac w=1100n l=30n nf=2
+Mkeepb (bb ab dd dd) pch_ulvt_mac w=300n l=30n nf=2
+Mselb (bb st xb ss) nch_ulvt_mac w=1400n l=30n nf=2
+Minb (xb qn ss ss) nch_ulvt_mac w=1100n l=30n nf=2
+Mtrima (ab stb ab ss) nch_ulvt_mac w=780n l=30n nf=1
+Mbala (ab runb ab dd) pch_ulvt_mac w=430n l=30n nf=1
+Mtrimb (bb stb bb ss) nch_ulvt_mac w=780n l=30n nf=1
+Mbalb (bb runb bb dd) pch_ulvt_mac w=430n l=30n nf=1
+Mparka (xa stb ss ss) nch_ulvt_mac w=532n l=30n nf=1
+Mparkb (xb stb ss ss) nch_ulvt_mac w=532n l=30n nf=1
+ends bitmem9

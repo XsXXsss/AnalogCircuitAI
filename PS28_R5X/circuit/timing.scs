@@ -1,0 +1,303 @@
+subckt dlfront (i o p n vd dd ss)
+Xa (i x vd ss) iv k=8
+Xb (x o vd ss) iv k=8
+Xc (o z dd ss) iv k=16
+Xd (z p dd ss) iv k=56
+Xe (p n dd ss) iv k=36
+ends dlfront
+subckt dlcell (i o p n vd dd ss)
+Xa (i x vd ss) iv k=2
+Xb (x o vd ss) iv k=2
+Xc (o z dd ss) iv k=4
+Xd (z p dd ss) iv k=14
+Xe (p n dd ss) iv k=9
+ends dlcell
+subckt phase64 (ck ckb vd dd ss p0 n0 p1 n1 p2 n2 p3 n3 p4 n4 p5 n5 p6 n6 p7 n7 p8 n8 p9 n9 p10 n10 p11 n11 p12 n12 p13 n13 p14 n14 p15 n15 p16 n16 p17 n17 p18 n18 p19 n19 p20 n20 p21 n21 p22 n22 p23 n23 p24 n24 p25 n25 p26 n26 p27 n27 p28 n28 p29 n29 p30 n30 p31 n31 p32 n32 p33 n33 p34 n34 p35 n35 p36 n36 p37 n37 p38 n38 p39 n39 p40 n40 p41 n41 p42 n42 p43 n43 p44 n44 p45 n45 p46 n46 p47 n47 p48 n48 p49 n49 p50 n50 p51 n51 p52 n52 p53 n53 p54 n54 p55 n55 p56 n56 p57 n57 p58 n58 p59 n59 p60 n60 p61 n61 p62 n62 p63 n63)
+Xd0 (ck r0 p0 n0 vd dd ss) dlfront
+Xd1 (r0 r1 p1 n1 vd dd ss) dlfront
+Xd2 (r1 r2 p2 n2 vd dd ss) dlcell
+Xd3 (r2 r3 p3 n3 vd dd ss) dlcell
+Xd4 (r3 r4 p4 n4 vd dd ss) dlcell
+Xd5 (r4 r5 p5 n5 vd dd ss) dlcell
+Xd6 (r5 r6 p6 n6 vd dd ss) dlcell
+Xd7 (r6 r7 p7 n7 vd dd ss) dlcell
+Xd8 (r7 r8 p8 n8 vd dd ss) dlcell
+Xd9 (r8 r9 p9 n9 vd dd ss) dlcell
+Xd10 (r9 r10 p10 n10 vd dd ss) dlcell
+Xd11 (r10 r11 p11 n11 vd dd ss) dlcell
+Xd12 (r11 r12 p12 n12 vd dd ss) dlcell
+Xd13 (r12 r13 p13 n13 vd dd ss) dlcell
+Xd14 (r13 r14 p14 n14 vd dd ss) dlcell
+Xd15 (r14 r15 p15 n15 vd dd ss) dlcell
+Xd16 (r15 r16 p16 n16 vd dd ss) dlcell
+Xd17 (r16 r17 p17 n17 vd dd ss) dlcell
+Xd18 (r17 r18 p18 n18 vd dd ss) dlcell
+Xd19 (r18 r19 p19 n19 vd dd ss) dlcell
+Xd20 (r19 r20 p20 n20 vd dd ss) dlcell
+Xd21 (r20 r21 p21 n21 vd dd ss) dlcell
+Xd22 (r21 r22 p22 n22 vd dd ss) dlcell
+Xd23 (r22 r23 p23 n23 vd dd ss) dlcell
+Xd24 (r23 r24 p24 n24 vd dd ss) dlcell
+Xd25 (r24 r25 p25 n25 vd dd ss) dlcell
+Xd26 (r25 r26 p26 n26 vd dd ss) dlcell
+Xd27 (r26 r27 p27 n27 vd dd ss) dlcell
+Xd28 (r27 r28 p28 n28 vd dd ss) dlcell
+Xd29 (r28 r29 p29 n29 vd dd ss) dlcell
+Xd30 (r29 r30 p30 n30 vd dd ss) dlcell
+Xd31 (r30 r31 p31 n31 vd dd ss) dlcell
+Xterm0 (r31 end0 vd ss) iv k=2
+Ct0 (end0 ss) capacitor c=1f
+Xd32 (ckb r32 p32 n32 vd dd ss) dlfront
+Xd33 (r32 r33 p33 n33 vd dd ss) dlfront
+Xd34 (r33 r34 p34 n34 vd dd ss) dlcell
+Xd35 (r34 r35 p35 n35 vd dd ss) dlcell
+Xd36 (r35 r36 p36 n36 vd dd ss) dlcell
+Xd37 (r36 r37 p37 n37 vd dd ss) dlcell
+Xd38 (r37 r38 p38 n38 vd dd ss) dlcell
+Xd39 (r38 r39 p39 n39 vd dd ss) dlcell
+Xd40 (r39 r40 p40 n40 vd dd ss) dlcell
+Xd41 (r40 r41 p41 n41 vd dd ss) dlcell
+Xd42 (r41 r42 p42 n42 vd dd ss) dlcell
+Xd43 (r42 r43 p43 n43 vd dd ss) dlcell
+Xd44 (r43 r44 p44 n44 vd dd ss) dlcell
+Xd45 (r44 r45 p45 n45 vd dd ss) dlcell
+Xd46 (r45 r46 p46 n46 vd dd ss) dlcell
+Xd47 (r46 r47 p47 n47 vd dd ss) dlcell
+Xd48 (r47 r48 p48 n48 vd dd ss) dlcell
+Xd49 (r48 r49 p49 n49 vd dd ss) dlcell
+Xd50 (r49 r50 p50 n50 vd dd ss) dlcell
+Xd51 (r50 r51 p51 n51 vd dd ss) dlcell
+Xd52 (r51 r52 p52 n52 vd dd ss) dlcell
+Xd53 (r52 r53 p53 n53 vd dd ss) dlcell
+Xd54 (r53 r54 p54 n54 vd dd ss) dlcell
+Xd55 (r54 r55 p55 n55 vd dd ss) dlcell
+Xd56 (r55 r56 p56 n56 vd dd ss) dlcell
+Xd57 (r56 r57 p57 n57 vd dd ss) dlcell
+Xd58 (r57 r58 p58 n58 vd dd ss) dlcell
+Xd59 (r58 r59 p59 n59 vd dd ss) dlcell
+Xd60 (r59 r60 p60 n60 vd dd ss) dlcell
+Xd61 (r60 r61 p61 n61 vd dd ss) dlcell
+Xd62 (r61 r62 p62 n62 vd dd ss) dlcell
+Xd63 (r62 r63 p63 n63 vd dd ss) dlcell
+Xterm1 (r63 end1 vd ss) iv k=2
+Ct1 (end1 ss) capacitor c=1f
+ends phase64
+subckt holdbit (d en eb q dd ss)
+Ch (h ss) capacitor c=700a
+Mwi (h en d ss) nch_ulvt_mac l=30n w=400n nf=2
+Mwp (h eb d dd) pch_ulvt_mac l=30n w=600n nf=2
+Mri (h eb fb ss) nch_ulvt_mac l=30n w=200n nf=2
+Mrp (h en fb dd) pch_ulvt_mac l=30n w=300n nf=2
+Xw (h q dd ss) iv k=2
+Xf (q fb dd ss) iv k=1
+ends holdbit
+subckt qualify (a b ok dd ss)
+Mna (ok a x ss) nch_ulvt_mac l=30n w=1200n nf=4
+Mnb (x b ss ss) nch_ulvt_mac l=30n w=1200n nf=4
+Mpa (ok a dd dd) pch_ulvt_mac l=30n w=1080n nf=4
+Mpb (ok b dd dd) pch_ulvt_mac l=30n w=1080n nf=4
+Cok (ok ss) capacitor c=1f
+ends qualify
+subckt timer1 (urst vrst usamp vsamp urun vrun uread vread uc0 vc0 ust0 vst0 uumb0 vumb0 uc1 vc1 ust1 vst1 uumb1 vumb1 uc2 vc2 ust2 vst2 uumb2 vumb2 uc3 vc3 ust3 vst3 uumb3 vumb3 dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 clk clkb)
+Xprst (urst vrst rstx0 dd ss) nd2 k=16
+Xrst1 (rstx0 rstx1 dd ss) iv k=56
+Xrst2 (rstx1 rb dd ss) iv k=156
+Xrst3 (rb rst dd ss) iv k=240
+Xpsamp (usamp vsamp sampx0 dd ss) nd2 k=6
+Xsamp1 (sampx0 sampx1 dd ss) iv k=56
+Xsamp2 (sampx1 sb dd ss) iv k=290
+Xsamp3 (sb samp dd ss) iv k=720
+Xprun (urun vrun negrun dd ss) nd2 k=2
+Xsrun (negrun runx0 dd ss) iv k=4
+Xrun1 (runx0 runx1 dd ss) iv k=5
+Xrun2 (runx1 runb dd ss) iv k=12
+Xrun3 (runb run dd ss) iv k=24
+Xpread (uread vread readx0 dd ss) nd2 k=2
+Xread1 (readx0 readx1 dd ss) iv k=4
+Xread2 (readx1 readb dd ss) iv k=8
+Xread3 (readb read dd ss) iv k=14
+Cy0 (y0 ss) capacitor c=7f
+Xpc0 (uc0 vc0 y0 dd ss) nd2 k=6
+Xpst0 (ust0 vst0 st0x0 dd ss) nd2 k=2
+Xst01 (st0x0 st0x1 dd ss) iv k=4
+Xst02 (st0x1 stb0 dd ss) iv k=6
+Xst03 (stb0 st0 dd ss) iv k=9
+Xpumb0 (uumb0 vumb0 umb0x0 dd ss) nd2 k=2
+Xumb01 (umb0x0 umb0x1 dd ss) iv k=4
+Xumb02 (umb0x1 umb0 dd ss) iv k=7
+Cy1 (y1 ss) capacitor c=7f
+Xpc1 (uc1 vc1 y1 dd ss) nd2 k=6
+Xpst1 (ust1 vst1 st1x0 dd ss) nd2 k=2
+Xst11 (st1x0 st1x1 dd ss) iv k=4
+Xst12 (st1x1 stb1 dd ss) iv k=6
+Xst13 (stb1 st1 dd ss) iv k=9
+Xpumb1 (uumb1 vumb1 umb1x0 dd ss) nd2 k=2
+Xumb11 (umb1x0 umb1x1 dd ss) iv k=4
+Xumb12 (umb1x1 umb1 dd ss) iv k=7
+Cy2 (y2 ss) capacitor c=7f
+Xpc2 (uc2 vc2 y2 dd ss) nd2 k=6
+Xpst2 (ust2 vst2 st2x0 dd ss) nd2 k=2
+Xst21 (st2x0 st2x1 dd ss) iv k=4
+Xst22 (st2x1 stb2 dd ss) iv k=6
+Xst23 (stb2 st2 dd ss) iv k=9
+Xpumb2 (uumb2 vumb2 umb2x0 dd ss) nd2 k=2
+Xumb21 (umb2x0 umb2x1 dd ss) iv k=4
+Xumb22 (umb2x1 umb2 dd ss) iv k=7
+Cy3 (y3 ss) capacitor c=7f
+Xpc3 (uc3 vc3 y3 dd ss) nd2 k=6
+Xpst3 (ust3 vst3 st3x0 dd ss) nd2 k=2
+Xst31 (st3x0 st3x1 dd ss) iv k=4
+Xst32 (st3x1 stb3 dd ss) iv k=6
+Xst33 (stb3 st3 dd ss) iv k=9
+Xpumb3 (uumb3 vumb3 umb3x0 dd ss) nd2 k=2
+Xumb31 (umb3x0 umb3x1 dd ss) iv k=4
+Xumb32 (umb3x1 umb3 dd ss) iv k=7
+Cg0 (g0 ss) capacitor c=24f
+Xh0 (y0 y1 g0 dd ss) nx2 k=8
+Cg1 (g1 ss) capacitor c=24f
+Xh1 (y2 y3 g1 dd ss) nx2 k=8
+Xmix (g0 g1 clkb dd ss) nr2 k=9
+Xclk (clkb clk dd ss) iv k=17
+ends timer1
+subckt timer2 (urst vrst usamp vsamp urun vrun uread vread uc0 vc0 ust0 vst0 uumb0 vumb0 uc1 vc1 ust1 vst1 uumb1 vumb1 uc2 vc2 ust2 vst2 uumb2 vumb2 uc3 vc3 ust3 vst3 uumb3 vumb3 dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 clk clkb)
+Xprst (urst vrst rstx0 dd ss) nd2 k=2
+Xrst1 (rstx0 rstx1 dd ss) iv k=5
+Xrst2 (rstx1 rb dd ss) iv k=12
+Xrst3 (rb rst dd ss) iv k=25
+Xpsamp (usamp vsamp sampx0 dd ss) nd2 k=2
+Xsamp1 (sampx0 sampx1 dd ss) iv k=6
+Xsamp2 (sampx1 sb dd ss) iv k=18
+Xsamp3 (sb samp dd ss) iv k=42
+Xprun (urun vrun negrun dd ss) nd2 k=2
+Xsrun (negrun runx0 dd ss) iv k=4
+Xrun1 (runx0 runx1 dd ss) iv k=5
+Xrun2 (runx1 runb dd ss) iv k=12
+Xrun3 (runb run dd ss) iv k=24
+Xpread (uread vread readx0 dd ss) nd2 k=2
+Xread1 (readx0 readx1 dd ss) iv k=4
+Xread2 (readx1 readb dd ss) iv k=8
+Xread3 (readb read dd ss) iv k=14
+Cy0 (y0 ss) capacitor c=7f
+Xpc0 (uc0 vc0 y0 dd ss) nd2 k=6
+Xpst0 (ust0 vst0 st0x0 dd ss) nd2 k=2
+Xst01 (st0x0 st0x1 dd ss) iv k=4
+Xst02 (st0x1 stb0 dd ss) iv k=6
+Xst03 (stb0 st0 dd ss) iv k=9
+Xpumb0 (uumb0 vumb0 umb0x0 dd ss) nd2 k=2
+Xumb01 (umb0x0 umb0x1 dd ss) iv k=4
+Xumb02 (umb0x1 umb0 dd ss) iv k=7
+Cy1 (y1 ss) capacitor c=7f
+Xpc1 (uc1 vc1 y1 dd ss) nd2 k=6
+Xpst1 (ust1 vst1 st1x0 dd ss) nd2 k=2
+Xst11 (st1x0 st1x1 dd ss) iv k=4
+Xst12 (st1x1 stb1 dd ss) iv k=6
+Xst13 (stb1 st1 dd ss) iv k=9
+Xpumb1 (uumb1 vumb1 umb1x0 dd ss) nd2 k=2
+Xumb11 (umb1x0 umb1x1 dd ss) iv k=4
+Xumb12 (umb1x1 umb1 dd ss) iv k=7
+Cy2 (y2 ss) capacitor c=7f
+Xpc2 (uc2 vc2 y2 dd ss) nd2 k=6
+Xpst2 (ust2 vst2 st2x0 dd ss) nd2 k=2
+Xst21 (st2x0 st2x1 dd ss) iv k=4
+Xst22 (st2x1 stb2 dd ss) iv k=6
+Xst23 (stb2 st2 dd ss) iv k=9
+Xpumb2 (uumb2 vumb2 umb2x0 dd ss) nd2 k=2
+Xumb21 (umb2x0 umb2x1 dd ss) iv k=4
+Xumb22 (umb2x1 umb2 dd ss) iv k=7
+Cy3 (y3 ss) capacitor c=7f
+Xpc3 (uc3 vc3 y3 dd ss) nd2 k=6
+Xpst3 (ust3 vst3 st3x0 dd ss) nd2 k=2
+Xst31 (st3x0 st3x1 dd ss) iv k=4
+Xst32 (st3x1 stb3 dd ss) iv k=6
+Xst33 (stb3 st3 dd ss) iv k=9
+Xpumb3 (uumb3 vumb3 umb3x0 dd ss) nd2 k=2
+Xumb31 (umb3x0 umb3x1 dd ss) iv k=4
+Xumb32 (umb3x1 umb3 dd ss) iv k=7
+Cg0 (g0 ss) capacitor c=24f
+Xh0 (y0 y1 g0 dd ss) nx2 k=8
+Cg1 (g1 ss) capacitor c=24f
+Xh1 (y2 y3 g1 dd ss) nx2 k=8
+Xmix (g0 g1 clkb dd ss) nr2 k=9
+Xclk (clkb clk dd ss) iv k=17
+ends timer2
+subckt timer3 (urst vrst usamp vsamp urun vrun uread vread uc0 vc0 ust0 vst0 uumb0 vumb0 uc1 vc1 ust1 vst1 uumb1 vumb1 uc2 vc2 ust2 vst2 uumb2 vumb2 uc3 vc3 ust3 vst3 uumb3 vumb3 uc4 vc4 ust4 vst4 uumb4 vumb4 uc5 vc5 ust5 vst5 uumb5 vumb5 dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 st4 stb4 umb4 st5 stb5 umb5 clk clkb)
+Xprst (urst vrst rstx0 dd ss) nd2 k=2
+Xrst1 (rstx0 rstx1 dd ss) iv k=5
+Xrst2 (rstx1 rb dd ss) iv k=12
+Xrst3 (rb rst dd ss) iv k=24
+Xpsamp (usamp vsamp sampx0 dd ss) nd2 k=3
+Xsamp1 (sampx0 sampx1 dd ss) iv k=10
+Xsamp2 (sampx1 sb dd ss) iv k=26
+Xsamp3 (sb samp dd ss) iv k=60
+Xprun (urun vrun negrun dd ss) nd2 k=2
+Xsrun (negrun runx0 dd ss) iv k=4
+Xrun1 (runx0 runx1 dd ss) iv k=5
+Xrun2 (runx1 runb dd ss) iv k=12
+Xrun3 (runb run dd ss) iv k=24
+Xpread (uread vread readx0 dd ss) nd2 k=2
+Xread1 (readx0 readx1 dd ss) iv k=4
+Xread2 (readx1 readb dd ss) iv k=8
+Xread3 (readb read dd ss) iv k=14
+Cy0 (y0 ss) capacitor c=7f
+Xpc0 (uc0 vc0 y0 dd ss) nd2 k=6
+Xpst0 (ust0 vst0 st0x0 dd ss) nd2 k=2
+Xst01 (st0x0 st0x1 dd ss) iv k=4
+Xst02 (st0x1 stb0 dd ss) iv k=6
+Xst03 (stb0 st0 dd ss) iv k=9
+Xpumb0 (uumb0 vumb0 umb0x0 dd ss) nd2 k=2
+Xumb01 (umb0x0 umb0x1 dd ss) iv k=4
+Xumb02 (umb0x1 umb0 dd ss) iv k=7
+Cy1 (y1 ss) capacitor c=7f
+Xpc1 (uc1 vc1 y1 dd ss) nd2 k=6
+Xpst1 (ust1 vst1 st1x0 dd ss) nd2 k=2
+Xst11 (st1x0 st1x1 dd ss) iv k=4
+Xst12 (st1x1 stb1 dd ss) iv k=6
+Xst13 (stb1 st1 dd ss) iv k=9
+Xpumb1 (uumb1 vumb1 umb1x0 dd ss) nd2 k=2
+Xumb11 (umb1x0 umb1x1 dd ss) iv k=4
+Xumb12 (umb1x1 umb1 dd ss) iv k=7
+Cy2 (y2 ss) capacitor c=7f
+Xpc2 (uc2 vc2 y2 dd ss) nd2 k=6
+Xpst2 (ust2 vst2 st2x0 dd ss) nd2 k=2
+Xst21 (st2x0 st2x1 dd ss) iv k=4
+Xst22 (st2x1 stb2 dd ss) iv k=6
+Xst23 (stb2 st2 dd ss) iv k=9
+Xpumb2 (uumb2 vumb2 umb2x0 dd ss) nd2 k=2
+Xumb21 (umb2x0 umb2x1 dd ss) iv k=4
+Xumb22 (umb2x1 umb2 dd ss) iv k=7
+Cy3 (y3 ss) capacitor c=7f
+Xpc3 (uc3 vc3 y3 dd ss) nd2 k=6
+Xpst3 (ust3 vst3 st3x0 dd ss) nd2 k=2
+Xst31 (st3x0 st3x1 dd ss) iv k=4
+Xst32 (st3x1 stb3 dd ss) iv k=6
+Xst33 (stb3 st3 dd ss) iv k=9
+Xpumb3 (uumb3 vumb3 umb3x0 dd ss) nd2 k=2
+Xumb31 (umb3x0 umb3x1 dd ss) iv k=4
+Xumb32 (umb3x1 umb3 dd ss) iv k=7
+Cy4 (y4 ss) capacitor c=7f
+Xpc4 (uc4 vc4 y4 dd ss) nd2 k=6
+Xpst4 (ust4 vst4 st4x0 dd ss) nd2 k=2
+Xst41 (st4x0 st4x1 dd ss) iv k=4
+Xst42 (st4x1 stb4 dd ss) iv k=6
+Xst43 (stb4 st4 dd ss) iv k=9
+Xpumb4 (uumb4 vumb4 negumb4 dd ss) nd2 k=2
+Xsumb4 (negumb4 umb4x0 dd ss) iv k=4
+Xumb41 (umb4x0 umb4x1 dd ss) iv k=4
+Xumb42 (umb4x1 umb4 dd ss) iv k=7
+Cy5 (y5 ss) capacitor c=7f
+Xpc5 (uc5 vc5 y5 dd ss) nd2 k=6
+Xpst5 (ust5 vst5 st5x0 dd ss) nd2 k=2
+Xst51 (st5x0 st5x1 dd ss) iv k=4
+Xst52 (st5x1 stb5 dd ss) iv k=6
+Xst53 (stb5 st5 dd ss) iv k=9
+Xpumb5 (uumb5 vumb5 negumb5 dd ss) nd2 k=2
+Xsumb5 (negumb5 umb5x0 dd ss) iv k=4
+Xumb51 (umb5x0 umb5x1 dd ss) iv k=4
+Xumb52 (umb5x1 umb5 dd ss) iv k=7
+Cg0 (g0 ss) capacitor c=16f
+Xh0 (y0 y1 y2 g0 dd ss) nx3 k=8
+Cg1 (g1 ss) capacitor c=16f
+Xh1 (y3 y4 y5 g1 dd ss) nx3 k=8
+Xmix (g0 g1 clkb dd ss) nr2 k=9
+Xclk (clkb clk dd ss) iv k=17
+ends timer3

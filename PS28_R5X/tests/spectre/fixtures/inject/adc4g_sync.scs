@@ -1,0 +1,41 @@
+include "adc4g_ip.scs"
+subckt align12 (ck dd ss i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11 o0 o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11)
+Xt0 (ck d1 dd ss) iv k=2
+Cd1 (d1 ss) capacitor c=5f
+Xt1 (d1 d2 dd ss) iv k=2
+Cd2 (d2 ss) capacitor c=5f
+Xt2 (d2 d3 dd ss) iv k=2
+Cd3 (d3 ss) capacitor c=5f
+Xt3 (d3 d4 dd ss) iv k=2
+Cd4 (d4 ss) capacitor c=5f
+Xt4 (d4 eb dd ss) iv k=5
+Xt5 (eb en dd ss) iv k=12
+Xd0 (i0 h0 dd ss) iv k=1
+Xr0 (h0 en eb o0 dd ss) holdbit
+Xd1 (i1 h1 dd ss) iv k=1
+Xr1 (h1 en eb o1 dd ss) holdbit
+Xd2 (i2 h2 dd ss) iv k=1
+Xr2 (h2 en eb o2 dd ss) holdbit
+Xd3 (i3 h3 dd ss) iv k=1
+Xr3 (h3 en eb o3 dd ss) holdbit
+Xd4 (i4 h4 dd ss) iv k=1
+Xr4 (h4 en eb o4 dd ss) holdbit
+Xd5 (i5 h5 dd ss) iv k=1
+Xr5 (h5 en eb o5 dd ss) holdbit
+Xd6 (i6 h6 dd ss) iv k=1
+Xr6 (h6 en eb o6 dd ss) holdbit
+Xd7 (i7 h7 dd ss) iv k=1
+Xr7 (h7 en eb o7 dd ss) holdbit
+Xd8 (i8 h8 dd ss) iv k=1
+Xr8 (h8 en eb o8 dd ss) holdbit
+Xd9 (i9 h9 dd ss) iv k=1
+Xr9 (h9 en eb o9 dd ss) holdbit
+Xd10 (i10 h10 dd ss) iv k=1
+Xr10 (h10 en eb o10 dd ss) holdbit
+Xd11 (i11 h11 dd ss) iv k=1
+Xr11 (h11 en eb o11 dd ss) holdbit
+ends align12
+subckt adc4g_sync (ip in bp bn ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd ss vb a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e)
+Xcore (ip in bp bn ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd ss vb a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e ib2q0 ib2q1 ib2q2 ib2q3 ib2e ib3q0 ib3q1 ib3q2 ib3q3 ib3q4 ib3q5 ib3e) adc4g_ip
+Xbank (ck dd ss ib2q0 ib2q1 ib2q2 ib2q3 ib2e ib3q0 ib3q1 ib3q2 ib3q3 ib3q4 ib3q5 ib3e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e) align12
+ends adc4g_sync

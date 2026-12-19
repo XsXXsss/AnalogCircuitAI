@@ -1,0 +1,79 @@
+simulator lang=spectre
+global 0
+include "models/tt.scs"
+opt options temp=27 reltol=5e-5 vabstol=1e-7 iabstol=1e-12 digits=11
+include "fixtures/inject/adc4g_sync.scs"
+Vdd (dd 0) vsource dc=0.9
+Vd (vd 0) vsource dc=0.7588
+Vck (ck 0) vsource type=pulse val0=0 val1=0.9 delay=89.5p rise=4p fall=4p width=246p period=500p
+Vckb (ckb 0) vsource type=pulse val0=0.9 val1=0 delay=90.85000000000002p rise=4p fall=4p width=246p period=500p
+Egp (gp cm ip cm) vcvs gain=1.0025
+Egn (gn cm in cm) vcvs gain=1.0025
+Vop (bp gp) vsource dc=400u
+Von (bn gn) vsource dc=-400u
+Vcm (cm 0) vsource dc=0.45
+Vh1 (vh1 0) vsource dc=0.65
+Vl1 (vl1 0) vsource dc=0.25
+Vh2 (vh2 0) vsource dc=0.615
+Vl2 (vl2 0) vsource dc=0.28500000000000003
+Vh3 (vh3 0) vsource dc=0.5475
+Vl3 (vl3 0) vsource dc=0.35250000000000004
+Vip (ip 0) vsource type=sine sinedc=0.45 ampl=0.17825018762674913 freq=1843750000.0 sinephase=23
+Vin (in 0) vsource type=sine sinedc=0.45 ampl=-0.17825018762674913 freq=1843750000.0 sinephase=23
+X (ip in bp bn ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd 0 vb a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e) adc4g_sync
+Couta1q0 (a1q0 0) capacitor c=2f
+Couta1q1 (a1q1 0) capacitor c=2f
+Couta1q2 (a1q2 0) capacitor c=2f
+Couta1q3 (a1q3 0) capacitor c=2f
+Couta1e (a1e 0) capacitor c=2f
+Couta2q0 (a2q0 0) capacitor c=2f
+Couta2q1 (a2q1 0) capacitor c=2f
+Couta2q2 (a2q2 0) capacitor c=2f
+Couta2q3 (a2q3 0) capacitor c=2f
+Couta2e (a2e 0) capacitor c=2f
+Couta3q0 (a3q0 0) capacitor c=2f
+Couta3q1 (a3q1 0) capacitor c=2f
+Couta3q2 (a3q2 0) capacitor c=2f
+Couta3q3 (a3q3 0) capacitor c=2f
+Couta3q4 (a3q4 0) capacitor c=2f
+Couta3q5 (a3q5 0) capacitor c=2f
+Couta3e (a3e 0) capacitor c=2f
+Coutb1q0 (b1q0 0) capacitor c=2f
+Coutb1q1 (b1q1 0) capacitor c=2f
+Coutb1q2 (b1q2 0) capacitor c=2f
+Coutb1q3 (b1q3 0) capacitor c=2f
+Coutb1e (b1e 0) capacitor c=2f
+Coutb2q0 (b2q0 0) capacitor c=2f
+Coutb2q1 (b2q1 0) capacitor c=2f
+Coutb2q2 (b2q2 0) capacitor c=2f
+Coutb2q3 (b2q3 0) capacitor c=2f
+Coutb2e (b2e 0) capacitor c=2f
+Coutb3q0 (b3q0 0) capacitor c=2f
+Coutb3q1 (b3q1 0) capacitor c=2f
+Coutb3q2 (b3q2 0) capacitor c=2f
+Coutb3q3 (b3q3 0) capacitor c=2f
+Coutb3q4 (b3q4 0) capacitor c=2f
+Coutb3q5 (b3q5 0) capacitor c=2f
+Coutb3e (b3e 0) capacitor c=2f
+Iref (dd vb) isource dc=175u
+save a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1
+save a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3
+save a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3
+save b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0
+save b3q1 b3q2 b3q3 b3q4 b3q5 b3e X.ib2q0
+save X.ib2q1 X.ib2q2 X.ib2q3 X.ib2e X.ib3q0 X.ib3q1 X.ib3q2
+save X.ib3q3 X.ib3q4 X.ib3q5 X.ib3e ck ckb X.Xbank.eb
+save X.Xbank.en Vdd:p Vd:p vb X.Xcore.a3_rst X.Xcore.a3_clk X.Xcore.a3_read
+save X.Xcore.a3_run X.Xcore.Xa3.qp X.Xcore.Xa3.qn X.Xcore.Xa3.uab0 X.Xcore.Xa3.uab1 X.Xcore.Xa3.uab2 X.Xcore.Xa3.uab3
+save X.Xcore.Xa3.uab4 X.Xcore.Xa3.uab5 X.Xcore.Xa3.ubb0 X.Xcore.Xa3.ubb1 X.Xcore.Xa3.ubb2 X.Xcore.Xa3.ubb3 X.Xcore.Xa3.ubb4
+save X.Xcore.Xa3.ubb5 X.Xcore.b3_rst X.Xcore.b3_clk X.Xcore.b3_read X.Xcore.b3_run X.Xcore.Xb3.qp X.Xcore.Xb3.qn
+save X.Xcore.Xb3.uab0 X.Xcore.Xb3.uab1 X.Xcore.Xb3.uab2 X.Xcore.Xb3.uab3 X.Xcore.Xb3.uab4 X.Xcore.Xb3.uab5 X.Xcore.Xb3.ubb0
+save X.Xcore.Xb3.ubb1 X.Xcore.Xb3.ubb2 X.Xcore.Xb3.ubb3 X.Xcore.Xb3.ubb4 X.Xcore.Xb3.ubb5 X.Xcore.a1_samp X.Xcore.a1_rst
+save X.Xcore.a1_run X.Xcore.Xa1.tp X.Xcore.Xa1.tn X.Xcore.Xa1.hp X.Xcore.Xa1.hn X.Xcore.a2_samp X.Xcore.a2_rst
+save X.Xcore.a2_run X.Xcore.Xa2.tp X.Xcore.Xa2.tn X.Xcore.Xa2.hp X.Xcore.Xa2.hn X.Xcore.a3_samp X.Xcore.Xa3.tp
+save X.Xcore.Xa3.tn X.Xcore.Xa3.hp X.Xcore.Xa3.hn X.Xcore.b1_samp X.Xcore.b1_rst X.Xcore.b1_run X.Xcore.Xb1.tp
+save X.Xcore.Xb1.tn X.Xcore.Xb1.hp X.Xcore.Xb1.hn X.Xcore.b2_samp X.Xcore.b2_rst X.Xcore.b2_run X.Xcore.Xb2.tp
+save X.Xcore.Xb2.tn X.Xcore.Xb2.hp X.Xcore.Xb2.hn X.Xcore.b3_samp X.Xcore.Xb3.tp X.Xcore.Xb3.tn X.Xcore.Xb3.hp
+save X.Xcore.Xb3.hn X.Xcore.arp X.Xcore.arn X.Xcore.axp X.Xcore.axn X.Xcore.brp X.Xcore.brn
+save X.Xcore.bxp X.Xcore.bxn ip in
+tr tran stop=37000p maxstep=4p errpreset=moderate  strobeperiod=2p

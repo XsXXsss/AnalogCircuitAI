@@ -1,0 +1,63 @@
+simulator lang=spectre
+global 0
+include "models/ff.scs"
+opt options temp=-40 reltol=1e-4 vabstol=1e-7 iabstol=1e-12 digits=11
+include "../../circuit/adc4g_sync.scs"
+Vdd (dd 0) vsource dc=0.945
+Vd (vd 0) vsource dc=0.6485
+Vref (ck 0) vsource type=pulse val0=0 val1=0.945 delay=82p rise=4p fall=4p width=246p period=500p
+Vrefb (ckb 0) vsource type=pulse val0=0.945 val1=0 delay=82p rise=4p fall=4p width=246p period=500p
+Vcm (cm 0) vsource dc=0.4725
+Vh1 (vh1 0) vsource dc=0.6725
+Vl1 (vl1 0) vsource dc=0.27249999999999996
+Vh2 (vh2 0) vsource dc=0.6375
+Vl2 (vl2 0) vsource dc=0.3075
+Vh3 (vh3 0) vsource dc=0.57
+Vl3 (vl3 0) vsource dc=0.375
+Vip (ip 0) vsource type=sine sinedc=0.4725 ampl=0.17825018762674913 freq=1843750000.0 sinephase=23
+Vin (in 0) vsource type=sine sinedc=0.4725 ampl=-0.17825018762674913 freq=1843750000.0 sinephase=23
+X (ip in ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd 0 vb a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e) adc4g_sync
+Couta1q0 (a1q0 0) capacitor c=2f
+Couta1q1 (a1q1 0) capacitor c=2f
+Couta1q2 (a1q2 0) capacitor c=2f
+Couta1q3 (a1q3 0) capacitor c=2f
+Couta1e (a1e 0) capacitor c=2f
+Couta2q0 (a2q0 0) capacitor c=2f
+Couta2q1 (a2q1 0) capacitor c=2f
+Couta2q2 (a2q2 0) capacitor c=2f
+Couta2q3 (a2q3 0) capacitor c=2f
+Couta2e (a2e 0) capacitor c=2f
+Couta3q0 (a3q0 0) capacitor c=2f
+Couta3q1 (a3q1 0) capacitor c=2f
+Couta3q2 (a3q2 0) capacitor c=2f
+Couta3q3 (a3q3 0) capacitor c=2f
+Couta3q4 (a3q4 0) capacitor c=2f
+Couta3q5 (a3q5 0) capacitor c=2f
+Couta3e (a3e 0) capacitor c=2f
+Coutb1q0 (b1q0 0) capacitor c=2f
+Coutb1q1 (b1q1 0) capacitor c=2f
+Coutb1q2 (b1q2 0) capacitor c=2f
+Coutb1q3 (b1q3 0) capacitor c=2f
+Coutb1e (b1e 0) capacitor c=2f
+Coutb2q0 (b2q0 0) capacitor c=2f
+Coutb2q1 (b2q1 0) capacitor c=2f
+Coutb2q2 (b2q2 0) capacitor c=2f
+Coutb2q3 (b2q3 0) capacitor c=2f
+Coutb2e (b2e 0) capacitor c=2f
+Coutb3q0 (b3q0 0) capacitor c=2f
+Coutb3q1 (b3q1 0) capacitor c=2f
+Coutb3q2 (b3q2 0) capacitor c=2f
+Coutb3q3 (b3q3 0) capacitor c=2f
+Coutb3q4 (b3q4 0) capacitor c=2f
+Coutb3q5 (b3q5 0) capacitor c=2f
+Coutb3e (b3e 0) capacitor c=2f
+Iref (dd vb) isource dc=175u
+save a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1
+save a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3
+save a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3
+save b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0
+save b3q1 b3q2 b3q3 b3q4 b3q5 b3e X.ib2q0
+save X.ib2q1 X.ib2q2 X.ib2q3 X.ib2e X.ib3q0 X.ib3q1 X.ib3q2
+save X.ib3q3 X.ib3q4 X.ib3q5 X.ib3e ck ckb X.Xbank.eb
+save X.Xbank.en Vdd:p Vd:p
+tr tran stop=3500p maxstep=3p strobeperiod=1p

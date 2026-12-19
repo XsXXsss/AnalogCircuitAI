@@ -1,0 +1,400 @@
+include "../../../../circuit/drive.scs"
+// Two lanes offset by 250ps. Each lane runs at 2 GHz.
+include "../../../../circuit/switch.scs"
+include "../../../../circuit/latch.scs"
+include "amp.scs"
+include "../../../../circuit/timing.scs"
+include "../../../../circuit/std.scs"
+subckt s1_bit3 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=8
+Xsp (up in samp sb dd ss) tgs sc=160
+Xmp (up cm m mb dd ss) tg sc=32
+Xap (up vl a ab dd ss) tg sc=32
+Xbp (up vh b bb dd ss) tg sc=32
+Cn (tn un) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=8
+Xsn (un ip samp sb dd ss) tgs sc=160
+Xmn (un cm m mb dd ss) tg sc=32
+Xan (un vh a ab dd ss) tg sc=32
+Xbn (un vl b bb dd ss) tg sc=32
+ends s1_bit3
+
+subckt s1_bit2 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=4
+Xsp (up in samp sb dd ss) tgs sc=80
+Xmp (up cm m mb dd ss) tg sc=16
+Xap (up vl a ab dd ss) tg sc=16
+Xbp (up vh b bb dd ss) tg sc=16
+Cn (tn un) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=4
+Xsn (un ip samp sb dd ss) tgs sc=80
+Xmn (un cm m mb dd ss) tg sc=16
+Xan (un vh a ab dd ss) tg sc=16
+Xbn (un vl b bb dd ss) tg sc=16
+ends s1_bit2
+
+subckt s1_bit1 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=2
+Xsp (up in samp sb dd ss) tgs sc=40
+Xmp (up cm m mb dd ss) tg sc=8
+Xap (up vl a ab dd ss) tg sc=8
+Xbp (up vh b bb dd ss) tg sc=8
+Cn (tn un) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=2
+Xsn (un ip samp sb dd ss) tgs sc=40
+Xmn (un cm m mb dd ss) tg sc=8
+Xan (un vh a ab dd ss) tg sc=8
+Xbn (un vl b bb dd ss) tg sc=8
+ends s1_bit1
+
+subckt s1_bit0 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=1
+Xsp (up in samp sb dd ss) tgs sc=20
+Xmp (up cm m mb dd ss) tg sc=4
+Xap (up vl a ab dd ss) tg sc=4
+Xbp (up vh b bb dd ss) tg sc=4
+Cn (tn un) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=1
+Xsn (un ip samp sb dd ss) tgs sc=20
+Xmn (un cm m mb dd ss) tg sc=4
+Xan (un vh a ab dd ss) tg sc=4
+Xbn (un vl b bb dd ss) tg sc=4
+ends s1_bit0
+
+subckt s1_dummy (ip in tp tn cm dd ss samp sb)
+Cp (tp up) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=1
+Xsp (up in samp sb dd ss) tgs sc=20
+Xdp (up cm sb samp dd ss) tg sc=4
+Cn (tn un) cfmom_2t nr=32 lr=7.5u w=50n s=50n stm=1 spm=5 multi=1
+Xsn (un ip samp sb dd ss) tgs sc=20
+Xdn (un cm sb samp dd ss) tg sc=4
+ends s1_dummy
+
+subckt stage1 (ip in op on vh vl cm vb dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 clk clkb q0 q1 q2 q3 late)
+Xrp (tp cm rst rb dd ss) tg sc=160
+Xrn (tn cm rst rb dd ss) tg sc=160
+Xbit0 (ip in tp tn cm dd ss samp sb vh vl m0 mb0 a0 ab0 b0 bb0) s1_bit3
+Xbit1 (ip in tp tn cm dd ss samp sb vh vl m1 mb1 a1 ab1 b1 bb1) s1_bit2
+Xbit2 (ip in tp tn cm dd ss samp sb vh vl m2 mb2 a2 ab2 b2 bb2) s1_bit1
+Xbit3 (ip in tp tn cm dd ss samp sb vh vl m3 mb3 a3 ab3 b3 bb3) s1_bit0
+Xbit4 (ip in tp tn cm dd ss samp sb) s1_dummy
+Xg1 (tp tn hp hn vb dd ss) pair wpair=72u nfp=96 rl=79 nt=96
+Xg2 (hp hn op on vb dd ss) pair wpair=108u nfp=144 rl=42.667 nt=180
+Xcmp (hp hn clk clkb qp qn dd ss) latch
+Xmem0 (qp qn st0 stb0 run runb uab0 ubb0 dd ss) bitmem13
+Xdm0 (umb0 m0 mb0 dd ss) splitbuf k=13
+Xda0 (uab0 a0 ab0 dd ss) splitbuf k=13
+Xdb0 (ubb0 b0 bb0 dd ss) splitbuf k=13
+Xmem1 (qp qn st1 stb1 run runb uab1 ubb1 dd ss) bitmem6
+Xdm1 (umb1 m1 mb1 dd ss) splitbuf k=6
+Xda1 (uab1 a1 ab1 dd ss) splitbuf k=6
+Xdb1 (ubb1 b1 bb1 dd ss) splitbuf k=6
+Xmem2 (qp qn st2 stb2 run runb uab2 ubb2 dd ss) bitmem3
+Xdm2 (umb2 m2 mb2 dd ss) splitbuf k=3
+Xda2 (uab2 a2 ab2 dd ss) splitbuf k=3
+Xdb2 (ubb2 b2 bb2 dd ss) splitbuf k=3
+Xmem3 (qp qn st3 stb3 run runb uab3 ubb3 dd ss) bitmem2
+Xdm3 (umb3 m3 mb3 dd ss) splitbuf k=2
+Xda3 (uab3 a3 ab3 dd ss) splitbuf k=2
+Xdb3 (ubb3 b3 bb3 dd ss) splitbuf k=2
+Xiso0 (ubb0 iso0 dd ss) iv k=1
+Xo0 (iso0 read readb q0 dd ss) holdbit
+Xv0 (uab0 ubb0 ok0 dd ss) qualify
+Xiso1 (ubb1 iso1 dd ss) iv k=1
+Xo1 (iso1 read readb q1 dd ss) holdbit
+Xv1 (uab1 ubb1 ok1 dd ss) qualify
+Xiso2 (ubb2 iso2 dd ss) iv k=1
+Xo2 (iso2 read readb q2 dd ss) holdbit
+Xv2 (uab2 ubb2 ok2 dd ss) qualify
+Xiso3 (ubb3 iso3 dd ss) iv k=1
+Xo3 (iso3 read readb q3 dd ss) holdbit
+Xv3 (uab3 ubb3 ok3 dd ss) qualify
+Xval0 (ok1 ok0 f0 dd ss) nx2 k=6
+Xval1 (ok3 ok2 f1 dd ss) nx2 k=6
+Cf0 (f0 ss) capacitor c=7f
+Cf1 (f1 ss) capacitor c=7f
+Cerr (late ss) capacitor c=4f
+Xfa (f0 read readb g0 dd ss) holdbit
+Xfb (f1 read readb g1 dd ss) holdbit
+Xflag (g0 g1 late dd ss) nx2 k=2
+ends stage1
+
+
+subckt s2_bit3 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=8
+Xsp (up in samp sb dd ss) tg sc=16
+Xmp (up cm m mb dd ss) tg sc=8
+Xap (up vl a ab dd ss) tg sc=8
+Xbp (up vh b bb dd ss) tg sc=8
+Cn (tn un) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=8
+Xsn (un ip samp sb dd ss) tg sc=16
+Xmn (un cm m mb dd ss) tg sc=8
+Xan (un vh a ab dd ss) tg sc=8
+Xbn (un vl b bb dd ss) tg sc=8
+ends s2_bit3
+
+subckt s2_bit2 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=4
+Xsp (up in samp sb dd ss) tg sc=8
+Xmp (up cm m mb dd ss) tg sc=4
+Xap (up vl a ab dd ss) tg sc=4
+Xbp (up vh b bb dd ss) tg sc=4
+Cn (tn un) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=4
+Xsn (un ip samp sb dd ss) tg sc=8
+Xmn (un cm m mb dd ss) tg sc=4
+Xan (un vh a ab dd ss) tg sc=4
+Xbn (un vl b bb dd ss) tg sc=4
+ends s2_bit2
+
+subckt s2_bit1 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=2
+Xsp (up in samp sb dd ss) tg sc=4
+Xmp (up cm m mb dd ss) tg sc=2
+Xap (up vl a ab dd ss) tg sc=2
+Xbp (up vh b bb dd ss) tg sc=2
+Cn (tn un) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=2
+Xsn (un ip samp sb dd ss) tg sc=4
+Xmn (un cm m mb dd ss) tg sc=2
+Xan (un vh a ab dd ss) tg sc=2
+Xbn (un vl b bb dd ss) tg sc=2
+ends s2_bit1
+
+subckt s2_bit0 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=1
+Xsp (up in samp sb dd ss) tg sc=2
+Xmp (up cm m mb dd ss) tg sc=1
+Xap (up vl a ab dd ss) tg sc=1
+Xbp (up vh b bb dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=1
+Xsn (un ip samp sb dd ss) tg sc=2
+Xmn (un cm m mb dd ss) tg sc=1
+Xan (un vh a ab dd ss) tg sc=1
+Xbn (un vl b bb dd ss) tg sc=1
+ends s2_bit0
+
+subckt s2_dummy (ip in tp tn cm dd ss samp sb)
+Cp (tp up) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=1
+Xsp (up in samp sb dd ss) tg sc=2
+Xdp (up cm sb samp dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=8 lr=3u w=50n s=50n stm=1 spm=5 multi=1
+Xsn (un ip samp sb dd ss) tg sc=2
+Xdn (un cm sb samp dd ss) tg sc=1
+ends s2_dummy
+
+subckt stage2 (ip in op on vh vl cm vb dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 clk clkb q0 q1 q2 q3 late)
+Xrp (tp cm rst rb dd ss) tg sc=36
+Xrn (tn cm rst rb dd ss) tg sc=36
+Xbit0 (ip in tp tn cm dd ss samp sb vh vl m0 mb0 a0 ab0 b0 bb0) s2_bit3
+Xbit1 (ip in tp tn cm dd ss samp sb vh vl m1 mb1 a1 ab1 b1 bb1) s2_bit2
+Xbit2 (ip in tp tn cm dd ss samp sb vh vl m2 mb2 a2 ab2 b2 bb2) s2_bit1
+Xbit3 (ip in tp tn cm dd ss samp sb vh vl m3 mb3 a3 ab3 b3 bb3) s2_bit0
+Xbit4 (ip in tp tn cm dd ss samp sb) s2_dummy
+Xg1 (tp tn hp hn vb dd ss) pair wpair=27u nfp=36 rl=210.67 nt=36
+Xg2 (hp hn op on vb dd ss) pair wpair=48u nfp=64 rl=96 nt=80
+Xcmp (hp hn clk clkb qp qn dd ss) latch
+Xmem0 (qp qn st0 stb0 run runb uab0 ubb0 dd ss) bitmem3
+Xdm0 (umb0 m0 mb0 dd ss) splitbuf k=3
+Xda0 (uab0 a0 ab0 dd ss) splitbuf k=3
+Xdb0 (ubb0 b0 bb0 dd ss) splitbuf k=3
+Xmem1 (qp qn st1 stb1 run runb uab1 ubb1 dd ss) bitmem2
+Xdm1 (umb1 m1 mb1 dd ss) splitbuf k=2
+Xda1 (uab1 a1 ab1 dd ss) splitbuf k=2
+Xdb1 (ubb1 b1 bb1 dd ss) splitbuf k=2
+Xmem2 (qp qn st2 stb2 run runb uab2 ubb2 dd ss) bitmem1
+Xdm2 (umb2 m2 mb2 dd ss) splitbuf k=1
+Xda2 (uab2 a2 ab2 dd ss) splitbuf k=1
+Xdb2 (ubb2 b2 bb2 dd ss) splitbuf k=1
+Xmem3 (qp qn st3 stb3 run runb uab3 ubb3 dd ss) bitmem1
+Xdm3 (umb3 m3 mb3 dd ss) splitbuf k=1
+Xda3 (uab3 a3 ab3 dd ss) splitbuf k=1
+Xdb3 (ubb3 b3 bb3 dd ss) splitbuf k=1
+Xiso0 (ubb0 iso0 dd ss) iv k=1
+Xo0 (iso0 read readb q0 dd ss) holdbit
+Xv0 (uab0 ubb0 ok0 dd ss) qualify
+Xiso1 (ubb1 iso1 dd ss) iv k=1
+Xo1 (iso1 read readb q1 dd ss) holdbit
+Xv1 (uab1 ubb1 ok1 dd ss) qualify
+Xiso2 (ubb2 iso2 dd ss) iv k=1
+Xo2 (iso2 read readb q2 dd ss) holdbit
+Xv2 (uab2 ubb2 ok2 dd ss) qualify
+Xiso3 (ubb3 iso3 dd ss) iv k=1
+Xo3 (iso3 read readb q3 dd ss) holdbit
+Xv3 (uab3 ubb3 ok3 dd ss) qualify
+Xval0 (ok1 ok0 f0 dd ss) nx2 k=6
+Xval1 (ok3 ok2 f1 dd ss) nx2 k=6
+Cf0 (f0 ss) capacitor c=7f
+Cf1 (f1 ss) capacitor c=7f
+Cerr (late ss) capacitor c=4f
+Xfa (f0 read readb g0 dd ss) holdbit
+Xfb (f1 read readb g1 dd ss) holdbit
+Xflag (g0 g1 late dd ss) nx2 k=2
+ends stage2
+
+
+subckt s3_bit5 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=32
+Xsp (up in samp sb dd ss) tg sc=9
+Xmp (up cm m mb dd ss) tg sc=9
+Xap (up vl a ab dd ss) tg sc=9
+Xbp (up vh b bb dd ss) tg sc=9
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=32
+Xsn (un ip samp sb dd ss) tg sc=9
+Xmn (un cm m mb dd ss) tg sc=9
+Xan (un vh a ab dd ss) tg sc=9
+Xbn (un vl b bb dd ss) tg sc=9
+ends s3_bit5
+
+subckt s3_bit4 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=16
+Xsp (up in samp sb dd ss) tg sc=4
+Xmp (up cm m mb dd ss) tg sc=4
+Xap (up vl a ab dd ss) tg sc=4
+Xbp (up vh b bb dd ss) tg sc=4
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=16
+Xsn (un ip samp sb dd ss) tg sc=4
+Xmn (un cm m mb dd ss) tg sc=4
+Xan (un vh a ab dd ss) tg sc=4
+Xbn (un vl b bb dd ss) tg sc=4
+ends s3_bit4
+
+subckt s3_bit3 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=8
+Xsp (up in samp sb dd ss) tg sc=2
+Xmp (up cm m mb dd ss) tg sc=2
+Xap (up vl a ab dd ss) tg sc=2
+Xbp (up vh b bb dd ss) tg sc=2
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=8
+Xsn (un ip samp sb dd ss) tg sc=2
+Xmn (un cm m mb dd ss) tg sc=2
+Xan (un vh a ab dd ss) tg sc=2
+Xbn (un vl b bb dd ss) tg sc=2
+ends s3_bit3
+
+subckt s3_bit2 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=4
+Xsp (up in samp sb dd ss) tg sc=1
+Xmp (up cm m mb dd ss) tg sc=1
+Xap (up vl a ab dd ss) tg sc=1
+Xbp (up vh b bb dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=4
+Xsn (un ip samp sb dd ss) tg sc=1
+Xmn (un cm m mb dd ss) tg sc=1
+Xan (un vh a ab dd ss) tg sc=1
+Xbn (un vl b bb dd ss) tg sc=1
+ends s3_bit2
+
+subckt s3_bit1 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=2
+Xsp (up in samp sb dd ss) tg sc=1
+Xmp (up cm m mb dd ss) tg sc=1
+Xap (up vl a ab dd ss) tg sc=1
+Xbp (up vh b bb dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=2
+Xsn (un ip samp sb dd ss) tg sc=1
+Xmn (un cm m mb dd ss) tg sc=1
+Xan (un vh a ab dd ss) tg sc=1
+Xbn (un vl b bb dd ss) tg sc=1
+ends s3_bit1
+
+subckt s3_bit0 (ip in tp tn cm dd ss samp sb vh vl m mb a ab b bb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=1
+Xsp (up in samp sb dd ss) tg sc=1
+Xmp (up cm m mb dd ss) tg sc=1
+Xap (up vl a ab dd ss) tg sc=1
+Xbp (up vh b bb dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=1
+Xsn (un ip samp sb dd ss) tg sc=1
+Xmn (un cm m mb dd ss) tg sc=1
+Xan (un vh a ab dd ss) tg sc=1
+Xbn (un vl b bb dd ss) tg sc=1
+ends s3_bit0
+
+subckt s3_dummy (ip in tp tn cm dd ss samp sb)
+Cp (tp up) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=1
+Xsp (up in samp sb dd ss) tg sc=1
+Xdp (up cm sb samp dd ss) tg sc=1
+Cn (tn un) cfmom_2t nr=6 lr=0.8u w=50n s=50n stm=1 spm=3 multi=1
+Xsn (un ip samp sb dd ss) tg sc=1
+Xdn (un cm sb samp dd ss) tg sc=1
+ends s3_dummy
+
+subckt stage3 (ip in vh vl cm vb dd ss rst rb samp sb run runb read readb st0 stb0 umb0 st1 stb1 umb1 st2 stb2 umb2 st3 stb3 umb3 st4 stb4 umb4 st5 stb5 umb5 clk clkb q0 q1 q2 q3 q4 q5 late)
+Xrp (tp cm rst rb dd ss) tg sc=16
+Xrn (tn cm rst rb dd ss) tg sc=16
+Xbit0 (ip in tp tn cm dd ss samp sb vh vl m0 mb0 a0 ab0 b0 bb0) s3_bit5
+Xbit1 (ip in tp tn cm dd ss samp sb vh vl m1 mb1 a1 ab1 b1 bb1) s3_bit4
+Xbit2 (ip in tp tn cm dd ss samp sb vh vl m2 mb2 a2 ab2 b2 bb2) s3_bit3
+Xbit3 (ip in tp tn cm dd ss samp sb vh vl m3 mb3 a3 ab3 b3 bb3) s3_bit2
+Xbit4 (ip in tp tn cm dd ss samp sb vh vl m4 mb4 a4 ab4 b4 bb4) s3_bit1
+Xbit5 (ip in tp tn cm dd ss samp sb vh vl m5 mb5 ss dd ss dd) s3_bit0
+Xbit6 (ip in tp tn cm dd ss samp sb) s3_dummy
+Xg1 (tp tn hp hn vb dd ss) pair wpair=6u nfp=8 rl=950 nt=8
+Chp (hp ss) capacitor c=9f
+Chn (hn ss) capacitor c=9f
+Xcmp (hp hn clk clkb qp qn dd ss) latch
+Xmem0 (qp qn st0 stb0 run runb uab0 ubb0 dd ss) bitmem5
+Xdm0 (umb0 m0 mb0 dd ss) splitbuf k=5
+Xda0 (uab0 a0 ab0 dd ss) splitbuf k=5
+Xdb0 (ubb0 b0 bb0 dd ss) splitbuf k=5
+Xmem1 (qp qn st1 stb1 run runb uab1 ubb1 dd ss) bitmem2
+Xdm1 (umb1 m1 mb1 dd ss) splitbuf k=2
+Xda1 (uab1 a1 ab1 dd ss) splitbuf k=2
+Xdb1 (ubb1 b1 bb1 dd ss) splitbuf k=2
+Xmem2 (qp qn st2 stb2 run runb uab2 ubb2 dd ss) bitmem1
+Xdm2 (umb2 m2 mb2 dd ss) splitbuf k=1
+Xda2 (uab2 a2 ab2 dd ss) splitbuf k=1
+Xdb2 (ubb2 b2 bb2 dd ss) splitbuf k=1
+Xmem3 (qp qn st3 stb3 run runb uab3 ubb3 dd ss) bitmem1
+Xdm3 (umb3 m3 mb3 dd ss) splitbuf k=1
+Xda3 (uab3 a3 ab3 dd ss) splitbuf k=1
+Xdb3 (ubb3 b3 bb3 dd ss) splitbuf k=1
+Xmem4 (qp qn st4 stb4 run runb uab4 ubb4 dd ss) bitmem1
+Xdm4 (umb4 m4 mb4 dd ss) splitbuf k=1
+Xda4 (uab4 a4 ab4 dd ss) splitbuf k=1
+Xdb4 (ubb4 b4 bb4 dd ss) splitbuf k=1
+Xmem5 (qp qn st5 stb5 run runb uab5 ubb5 dd ss) bitmem9
+Xdm5 (umb5 m5 mb5 dd ss) splitbuf k=1
+Mguardp (vh vh hp dd) pch_lvt_mac w=1000n l=30n nf=2
+Mguardn (vh vh hn dd) pch_lvt_mac w=1000n l=30n nf=2
+Xiso0 (ubb0 iso0 dd ss) iv k=1
+Xo0 (iso0 read readb q0 dd ss) holdbit
+Xv0 (uab0 ubb0 ok0 dd ss) qualify
+Xiso1 (ubb1 iso1 dd ss) iv k=1
+Xo1 (iso1 read readb q1 dd ss) holdbit
+Xv1 (uab1 ubb1 ok1 dd ss) qualify
+Xiso2 (ubb2 iso2 dd ss) iv k=1
+Xo2 (iso2 read readb q2 dd ss) holdbit
+Xv2 (uab2 ubb2 ok2 dd ss) qualify
+Xiso3 (ubb3 iso3 dd ss) iv k=1
+Xo3 (iso3 read readb q3 dd ss) holdbit
+Xv3 (uab3 ubb3 ok3 dd ss) qualify
+Xiso4 (ubb4 iso4 dd ss) iv k=1
+Xo4 (iso4 read readb q4 dd ss) holdbit
+Xv4 (uab4 ubb4 ok4 dd ss) qualify
+Xiso5 (ubb5 iso5 dd ss) iv k=1
+Xo5 (iso5 read readb q5 dd ss) holdbit
+Xv5 (uab5 ubb5 ok5 dd ss) qualify
+Xval0 (ok2 ok1 ok0 f0 dd ss) nx3 k=6
+Xval1 (ok5 ok4 ok3 f1 dd ss) nx3 k=6
+Cok1 (ok1 ss) capacitor c=12f
+Cf0 (f0 ss) capacitor c=7f
+Cf1 (f1 ss) capacitor c=3f
+Cerr (late ss) capacitor c=4f
+Xfa (f0 read readb g0 dd ss) holdbit
+Xfb (f1 read readb g1 dd ss) holdbit
+Xflag (g0 g1 late dd ss) nx2 k=2
+ends stage3
+
+
+subckt adc4g (ip in bp bn ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd ss a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e)
+Xdll (ck ckb vd dd ss p0 n0 p1 n1 p2 n2 p3 n3 p4 n4 p5 n5 p6 n6 p7 n7 p8 n8 p9 n9 p10 n10 p11 n11 p12 n12 p13 n13 p14 n14 p15 n15 p16 n16 p17 n17 p18 n18 p19 n19 p20 n20 p21 n21 p22 n22 p23 n23 p24 n24 p25 n25 p26 n26 p27 n27 p28 n28 p29 n29 p30 n30 p31 n31 p32 n32 p33 n33 p34 n34 p35 n35 p36 n36 p37 n37 p38 n38 p39 n39 p40 n40 p41 n41 p42 n42 p43 n43 p44 n44 p45 n45 p46 n46 p47 n47 p48 n48 p49 n49 p50 n50 p51 n51 p52 n52 p53 n53 p54 n54 p55 n55 p56 n56 p57 n57 p58 n58 p59 n59 p60 n60 p61 n61 p62 n62 p63 n63) phase64
+Xbias (vb dd ss) bias ir=175u
+Xta1 (p54 n1 p56 n1 p52 n3 p34 n45 p8 n13 p11 n15 p4 n9 p16 n21 p19 n23 p4 n17 p24 n29 p27 n31 p4 n25 p32 n37 p35 n39 p4 n33 dd ss a1_rst a1_rb a1_samp a1_sb a1_run a1_runb a1_read a1_readb a1_st0 a1_stb0 a1_umb0 a1_st1 a1_stb1 a1_umb1 a1_st2 a1_stb2 a1_umb2 a1_st3 a1_stb3 a1_umb3 a1_clk a1_clkb) timer1
+Xa1 (ip in arp arn vh1 vl1 cm vb dd ss a1_rst a1_rb a1_samp a1_sb a1_run a1_runb a1_read a1_readb a1_st0 a1_stb0 a1_umb0 a1_st1 a1_stb1 a1_umb1 a1_st2 a1_stb2 a1_umb2 a1_st3 a1_stb3 a1_umb3 a1_clk a1_clkb a1q0 a1q1 a1q2 a1q3 a1e) stage1
+Xta2 (p38 n50 p39 n51 p35 n51 p18 n29 p56 n61 p59 n63 p53 n57 p0 n5 p3 n7 p53 n1 p8 n13 p11 n15 p53 n9 p16 n21 p19 n23 p53 n17 dd ss a2_rst a2_rb a2_samp a2_sb a2_run a2_runb a2_read a2_readb a2_st0 a2_stb0 a2_umb0 a2_st1 a2_stb1 a2_umb1 a2_st2 a2_stb2 a2_umb2 a2_st3 a2_stb3 a2_umb3 a2_clk a2_clkb) timer2
+Xa2 (arp arn axp axn vh2 vl2 cm vb dd ss a2_rst a2_rb a2_samp a2_sb a2_run a2_runb a2_read a2_readb a2_st0 a2_stb0 a2_umb0 a2_st1 a2_stb1 a2_umb1 a2_st2 a2_stb2 a2_umb2 a2_st3 a2_stb3 a2_umb3 a2_clk a2_clkb a2q0 a2q1 a2q2 a2q3 a2e) stage2
+Xta3 (p25 n33 p26 n34 p22 n34 p14 n21 p36 n41 p39 n43 p35 n38 p44 n49 p47 n51 p35 n46 p52 n57 p55 n59 p35 n54 p60 n1 p63 n3 p35 n62 p4 n9 p7 n11 p6 n35 p12 n18 p15 n19 p14 n35 dd ss a3_rst a3_rb a3_samp a3_sb a3_run a3_runb a3_read a3_readb a3_st0 a3_stb0 a3_umb0 a3_st1 a3_stb1 a3_umb1 a3_st2 a3_stb2 a3_umb2 a3_st3 a3_stb3 a3_umb3 a3_st4 a3_stb4 a3_umb4 a3_st5 a3_stb5 a3_umb5 a3_clk a3_clkb) timer3
+Xa3 (axp axn vh3 vl3 cm vb dd ss a3_rst a3_rb a3_samp a3_sb a3_run a3_runb a3_read a3_readb a3_st0 a3_stb0 a3_umb0 a3_st1 a3_stb1 a3_umb1 a3_st2 a3_stb2 a3_umb2 a3_st3 a3_stb3 a3_umb3 a3_st4 a3_stb4 a3_umb4 a3_st5 a3_stb5 a3_umb5 a3_clk a3_clkb a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e) stage3
+Xtb1 (p22 n33 p24 n33 p20 n35 p2 n13 p40 n45 p43 n47 p36 n41 p48 n53 p51 n55 p36 n49 p56 n61 p59 n63 p36 n57 p0 n5 p3 n7 p36 n1 dd ss b1_rst b1_rb b1_samp b1_sb b1_run b1_runb b1_read b1_readb b1_st0 b1_stb0 b1_umb0 b1_st1 b1_stb1 b1_umb1 b1_st2 b1_stb2 b1_umb2 b1_st3 b1_stb3 b1_umb3 b1_clk b1_clkb) timer1
+Xb1 (bp bn brp brn vh1 vl1 cm vb dd ss b1_rst b1_rb b1_samp b1_sb b1_run b1_runb b1_read b1_readb b1_st0 b1_stb0 b1_umb0 b1_st1 b1_stb1 b1_umb1 b1_st2 b1_stb2 b1_umb2 b1_st3 b1_stb3 b1_umb3 b1_clk b1_clkb b1q0 b1q1 b1q2 b1q3 b1e) stage1
+Xtb2 (p6 n18 p7 n19 p3 n19 p50 n61 p24 n29 p27 n31 p21 n25 p32 n37 p35 n39 p21 n33 p40 n45 p43 n47 p21 n41 p48 n53 p51 n55 p21 n49 dd ss b2_rst b2_rb b2_samp b2_sb b2_run b2_runb b2_read b2_readb b2_st0 b2_stb0 b2_umb0 b2_st1 b2_stb1 b2_umb1 b2_st2 b2_stb2 b2_umb2 b2_st3 b2_stb3 b2_umb3 b2_clk b2_clkb) timer2
+Xb2 (brp brn bxp bxn vh2 vl2 cm vb dd ss b2_rst b2_rb b2_samp b2_sb b2_run b2_runb b2_read b2_readb b2_st0 b2_stb0 b2_umb0 b2_st1 b2_stb1 b2_umb1 b2_st2 b2_stb2 b2_umb2 b2_st3 b2_stb3 b2_umb3 b2_clk b2_clkb b2q0 b2q1 b2q2 b2q3 b2e) stage2
+Xtb3 (p57 n1 p58 n2 p54 n2 p46 n53 p4 n9 p7 n11 p3 n6 p12 n17 p15 n19 p3 n14 p20 n25 p23 n27 p3 n22 p28 n33 p31 n35 p3 n30 p36 n41 p39 n43 p38 n3 p44 n50 p47 n51 p46 n3 dd ss b3_rst b3_rb b3_samp b3_sb b3_run b3_runb b3_read b3_readb b3_st0 b3_stb0 b3_umb0 b3_st1 b3_stb1 b3_umb1 b3_st2 b3_stb2 b3_umb2 b3_st3 b3_stb3 b3_umb3 b3_st4 b3_stb4 b3_umb4 b3_st5 b3_stb5 b3_umb5 b3_clk b3_clkb) timer3
+Xb3 (bxp bxn vh3 vl3 cm vb dd ss b3_rst b3_rb b3_samp b3_sb b3_run b3_runb b3_read b3_readb b3_st0 b3_stb0 b3_umb0 b3_st1 b3_stb1 b3_umb1 b3_st2 b3_stb2 b3_umb2 b3_st3 b3_stb3 b3_umb3 b3_st4 b3_stb4 b3_umb4 b3_st5 b3_stb5 b3_umb5 b3_clk b3_clkb b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e) stage3
+ends adc4g

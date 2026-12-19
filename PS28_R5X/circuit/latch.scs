@@ -1,0 +1,23 @@
+// Clock-high StrongARM. qp goes HIGH when ip > in, both outputs low in reset.
+subckt latch (ip in ck ckb qp qn dd ss)
+Mt (tail ck ss ss) nch_ulvt_mac w=6u l=30n nf=12
+M1 (ap ip tail ss) nch_ulvt_mac w=4u l=30n nf=8
+M2 (an in tail ss) nch_ulvt_mac w=4u l=30n nf=8
+M3 (xp xn ap ss) nch_ulvt_mac w=1600n l=30n nf=4
+M4 (xn xp an ss) nch_ulvt_mac w=1600n l=30n nf=4
+M5 (xp xn dd dd) pch_lvt_mac w=1.2u l=30n nf=4
+M6 (xn xp dd dd) pch_lvt_mac w=1.2u l=30n nf=4
+M7 (ap ck dd dd) pch_ulvt_mac w=380n l=30n nf=2
+M8 (an ck dd dd) pch_ulvt_mac w=380n l=30n nf=2
+M9 (xp ck dd dd) pch_ulvt_mac w=740n l=30n nf=2
+M10 (xn ck dd dd) pch_ulvt_mac w=740n l=30n nf=2
+M11 (qp xp dd dd) pch_lvt_mac w=1200n l=30n nf=4
+M12 (qp xp ss ss) nch_lvt_mac w=600n l=30n nf=4
+M13 (qn xn dd dd) pch_lvt_mac w=1200n l=30n nf=4
+M14 (qn xn ss ss) nch_lvt_mac w=600n l=30n nf=4
+Meq (xp ck xn dd) pch_ulvt_mac w=440n l=30n nf=2
+Mdxp (xp ckb xp dd) pch_lvt_mac w=430n l=30n nf=2
+Mdxn (xn ckb xn dd) pch_lvt_mac w=430n l=30n nf=2
+Cqp (qp ss) capacitor c=500a
+Cqn (qn ss) capacitor c=500a
+ends latch

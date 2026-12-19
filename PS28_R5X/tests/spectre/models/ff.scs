@@ -1,0 +1,4 @@
+simulator lang=spectre
+include "$T28_MODELS/crn28hpcp_lct_1d8_elk_v1d0_2p2_shrink0d9_embedded_usage.scs" section=ffmacro_mos_moscap
+include "$T28_MODELS/crn28hpcp_lct_1d8_elk_v1d0_2p2_shrink0d9_embedded_usage.scs" section=ff_mom
+simulator lang=spectre

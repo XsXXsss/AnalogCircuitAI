@@ -1,0 +1,15 @@
+// Differential pair with a scaled tail mirror. Iref is external.
+subckt pair (ip in op on vb dd ss)
+parameters wpair=8u nfp=8 rl=1k nt=8
+Mp (on ip s ss) nch_lvt_mac w=wpair l=30n nf=nfp
+Mn (op in s ss) nch_lvt_mac w=wpair l=30n nf=nfp
+Mt (s vb ss ss) nch_lvt_mac w=nt*1u l=60n nf=nt
+Rp (dd op) resistor r=rl
+Rn (dd on) resistor r=rl
+ends pair
+
+subckt bias (vb dd ss)
+parameters ir=100u
+Iref (dd vb) isource dc=ir
+Mb (vb vb ss ss) nch_lvt_mac w=1u l=60n nf=2
+ends bias

@@ -1,0 +1,138 @@
+simulator lang=spectre
+global 0
+include "models/tt.scs"
+opt options temp=27 reltol=1e-4 vabstol=1e-7 iabstol=1e-12 digits=11
+include "fixtures/stage/adc4g.scs"
+Vdd (dd 0) vsource dc=0.9
+Vd (vd 0) vsource dc=0.7588
+Vref (ck 0) vsource type=pulse val0=0 val1=0.9 delay=82p rise=4p fall=4p width=246p period=500p
+Vrefb (ckb 0) vsource type=pulse val0=0.9 val1=0 delay=82p rise=4p fall=4p width=246p period=500p
+Egp (gp cm ip cm) vcvs gain=1.0025
+Egn (gn cm in cm) vcvs gain=1.0025
+Vop (bp gp) vsource dc=400u
+Von (bn gn) vsource dc=-400u
+Vcm (cm 0) vsource dc=0.45
+Vh1 (vh1 0) vsource dc=0.65
+Vl1 (vl1 0) vsource dc=0.25
+Vh2 (vh2 0) vsource dc=0.615
+Vl2 (vl2 0) vsource dc=0.28500000000000003
+Vh3 (vh3 0) vsource dc=0.5475
+Vl3 (vl3 0) vsource dc=0.35250000000000004
+Vip (ip 0) vsource type=sine sinedc=0.45 ampl=0.17825018762674913 freq=1843750000.0 sinephase=23
+Vin (in 0) vsource type=sine sinedc=0.45 ampl=-0.17825018762674913 freq=1843750000.0 sinephase=23
+X (ip in bp bn ck ckb vd vh1 vl1 vh2 vl2 vh3 vl3 cm dd 0 a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1 a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3 a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3 b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0 b3q1 b3q2 b3q3 b3q4 b3q5 b3e) adc4g
+Couta1q0 (a1q0 0) capacitor c=2f
+Couta1q1 (a1q1 0) capacitor c=2f
+Couta1q2 (a1q2 0) capacitor c=2f
+Couta1q3 (a1q3 0) capacitor c=2f
+Couta1e (a1e 0) capacitor c=2f
+Couta2q0 (a2q0 0) capacitor c=2f
+Couta2q1 (a2q1 0) capacitor c=2f
+Couta2q2 (a2q2 0) capacitor c=2f
+Couta2q3 (a2q3 0) capacitor c=2f
+Couta2e (a2e 0) capacitor c=2f
+Couta3q0 (a3q0 0) capacitor c=2f
+Couta3q1 (a3q1 0) capacitor c=2f
+Couta3q2 (a3q2 0) capacitor c=2f
+Couta3q3 (a3q3 0) capacitor c=2f
+Couta3q4 (a3q4 0) capacitor c=2f
+Couta3q5 (a3q5 0) capacitor c=2f
+Couta3e (a3e 0) capacitor c=2f
+Coutb1q0 (b1q0 0) capacitor c=2f
+Coutb1q1 (b1q1 0) capacitor c=2f
+Coutb1q2 (b1q2 0) capacitor c=2f
+Coutb1q3 (b1q3 0) capacitor c=2f
+Coutb1e (b1e 0) capacitor c=2f
+Coutb2q0 (b2q0 0) capacitor c=2f
+Coutb2q1 (b2q1 0) capacitor c=2f
+Coutb2q2 (b2q2 0) capacitor c=2f
+Coutb2q3 (b2q3 0) capacitor c=2f
+Coutb2e (b2e 0) capacitor c=2f
+Coutb3q0 (b3q0 0) capacitor c=2f
+Coutb3q1 (b3q1 0) capacitor c=2f
+Coutb3q2 (b3q2 0) capacitor c=2f
+Coutb3q3 (b3q3 0) capacitor c=2f
+Coutb3q4 (b3q4 0) capacitor c=2f
+Coutb3q5 (b3q5 0) capacitor c=2f
+Coutb3e (b3e 0) capacitor c=2f
+save a1q0 a1q1 a1q2 a1q3 a1e a2q0 a2q1
+save a2q2 a2q3 a2e a3q0 a3q1 a3q2 a3q3
+save a3q4 a3q5 a3e b1q0 b1q1 b1q2 b1q3
+save b1e b2q0 b2q1 b2q2 b2q3 b2e b3q0
+save b3q1 b3q2 b3q3 b3q4 b3q5 b3e Vdd:p
+save Vd:p Vcm:p ck ckb X.arp X.arn X.axp
+save X.axn X.p0 X.p1 X.p2 X.p3 X.p4 X.p5
+save X.p6 X.p7 X.p8 X.p9 X.p10 X.p11 X.p12
+save X.p13 X.p14 X.p15 X.p16 X.p17 X.p18 X.p19
+save X.p20 X.p21 X.p22 X.p23 X.p24 X.p25 X.p26
+save X.p27 X.p28 X.p29 X.p30 X.p31 X.p32 X.p33
+save X.p34 X.p35 X.p36 X.p37 X.p38 X.p39 X.p40
+save X.p41 X.p42 X.p43 X.p44 X.p45 X.p46 X.p47
+save X.p48 X.p49 X.p50 X.p51 X.p52 X.p53 X.p54
+save X.p55 X.p56 X.p57 X.p58 X.p59 X.p60 X.p61
+save X.p62 X.p63 X.a1_rst X.a1_rb X.a1_samp X.a1_sb X.a1_run
+save X.a1_runb X.a1_read X.a1_readb X.a1_st0 X.a1_stb0 X.a1_umb0 X.a1_st1
+save X.a1_stb1 X.a1_umb1 X.a1_st2 X.a1_stb2 X.a1_umb2 X.a1_st3 X.a1_stb3
+save X.a1_umb3 X.a1_clk X.a1_clkb X.Xa1.hp X.Xa1.hn X.Xa1.tp X.Xa1.tn
+save X.Xa1.qp X.Xa1.qn X.Xa1.g0 X.Xa1.g1 X.Xa1.f0 X.Xa1.f1 X.Xa1.uab0
+save X.Xa1.ubb0 X.Xa1.ok0 X.Xa1.m0 X.Xa1.mb0 X.Xa1.a0 X.Xa1.ab0 X.Xa1.b0
+save X.Xa1.bb0 X.Xa1.uab1 X.Xa1.ubb1 X.Xa1.ok1 X.Xa1.m1 X.Xa1.mb1 X.Xa1.a1
+save X.Xa1.ab1 X.Xa1.b1 X.Xa1.bb1 X.Xa1.uab2 X.Xa1.ubb2 X.Xa1.ok2 X.Xa1.m2
+save X.Xa1.mb2 X.Xa1.a2 X.Xa1.ab2 X.Xa1.b2 X.Xa1.bb2 X.Xa1.uab3 X.Xa1.ubb3
+save X.Xa1.ok3 X.Xa1.m3 X.Xa1.mb3 X.Xa1.a3 X.Xa1.ab3 X.Xa1.b3 X.Xa1.bb3
+save X.a2_rst X.a2_rb X.a2_samp X.a2_sb X.a2_run X.a2_runb X.a2_read
+save X.a2_readb X.a2_st0 X.a2_stb0 X.a2_umb0 X.a2_st1 X.a2_stb1 X.a2_umb1
+save X.a2_st2 X.a2_stb2 X.a2_umb2 X.a2_st3 X.a2_stb3 X.a2_umb3 X.a2_clk
+save X.a2_clkb X.Xa2.hp X.Xa2.hn X.Xa2.tp X.Xa2.tn X.Xa2.qp X.Xa2.qn
+save X.Xa2.g0 X.Xa2.g1 X.Xa2.f0 X.Xa2.f1 X.Xa2.uab0 X.Xa2.ubb0 X.Xa2.ok0
+save X.Xa2.m0 X.Xa2.mb0 X.Xa2.a0 X.Xa2.ab0 X.Xa2.b0 X.Xa2.bb0 X.Xa2.uab1
+save X.Xa2.ubb1 X.Xa2.ok1 X.Xa2.m1 X.Xa2.mb1 X.Xa2.a1 X.Xa2.ab1 X.Xa2.b1
+save X.Xa2.bb1 X.Xa2.uab2 X.Xa2.ubb2 X.Xa2.ok2 X.Xa2.m2 X.Xa2.mb2 X.Xa2.a2
+save X.Xa2.ab2 X.Xa2.b2 X.Xa2.bb2 X.Xa2.uab3 X.Xa2.ubb3 X.Xa2.ok3 X.Xa2.m3
+save X.Xa2.mb3 X.Xa2.a3 X.Xa2.ab3 X.Xa2.b3 X.Xa2.bb3 X.a3_rst X.a3_rb
+save X.a3_samp X.a3_sb X.a3_run X.a3_runb X.a3_read X.a3_readb X.a3_st0
+save X.a3_stb0 X.a3_umb0 X.a3_st1 X.a3_stb1 X.a3_umb1 X.a3_st2 X.a3_stb2
+save X.a3_umb2 X.a3_st3 X.a3_stb3 X.a3_umb3 X.a3_st4 X.a3_stb4 X.a3_umb4
+save X.a3_st5 X.a3_stb5 X.a3_umb5 X.a3_clk X.a3_clkb X.Xa3.hp X.Xa3.hn
+save X.Xa3.tp X.Xa3.tn X.Xa3.qp X.Xa3.qn X.Xa3.g0 X.Xa3.g1 X.Xa3.f0
+save X.Xa3.f1 X.Xa3.uab0 X.Xa3.ubb0 X.Xa3.ok0 X.Xa3.m0 X.Xa3.mb0 X.Xa3.a0
+save X.Xa3.ab0 X.Xa3.b0 X.Xa3.bb0 X.Xa3.uab1 X.Xa3.ubb1 X.Xa3.ok1 X.Xa3.m1
+save X.Xa3.mb1 X.Xa3.a1 X.Xa3.ab1 X.Xa3.b1 X.Xa3.bb1 X.Xa3.uab2 X.Xa3.ubb2
+save X.Xa3.ok2 X.Xa3.m2 X.Xa3.mb2 X.Xa3.a2 X.Xa3.ab2 X.Xa3.b2 X.Xa3.bb2
+save X.Xa3.uab3 X.Xa3.ubb3 X.Xa3.ok3 X.Xa3.m3 X.Xa3.mb3 X.Xa3.a3 X.Xa3.ab3
+save X.Xa3.b3 X.Xa3.bb3 X.Xa3.uab4 X.Xa3.ubb4 X.Xa3.ok4 X.Xa3.m4 X.Xa3.mb4
+save X.Xa3.a4 X.Xa3.ab4 X.Xa3.b4 X.Xa3.bb4 X.Xa3.uab5 X.Xa3.ubb5 X.Xa3.ok5
+save X.Xa3.m5 X.Xa3.mb5 X.b1_rst X.b1_rb X.b1_samp X.b1_sb X.b1_run
+save X.b1_runb X.b1_read X.b1_readb X.b1_st0 X.b1_stb0 X.b1_umb0 X.b1_st1
+save X.b1_stb1 X.b1_umb1 X.b1_st2 X.b1_stb2 X.b1_umb2 X.b1_st3 X.b1_stb3
+save X.b1_umb3 X.b1_clk X.b1_clkb X.Xb1.hp X.Xb1.hn X.Xb1.tp X.Xb1.tn
+save X.Xb1.qp X.Xb1.qn X.Xb1.g0 X.Xb1.g1 X.Xb1.f0 X.Xb1.f1 X.Xb1.uab0
+save X.Xb1.ubb0 X.Xb1.ok0 X.Xb1.m0 X.Xb1.mb0 X.Xb1.a0 X.Xb1.ab0 X.Xb1.b0
+save X.Xb1.bb0 X.Xb1.uab1 X.Xb1.ubb1 X.Xb1.ok1 X.Xb1.m1 X.Xb1.mb1 X.Xb1.a1
+save X.Xb1.ab1 X.Xb1.b1 X.Xb1.bb1 X.Xb1.uab2 X.Xb1.ubb2 X.Xb1.ok2 X.Xb1.m2
+save X.Xb1.mb2 X.Xb1.a2 X.Xb1.ab2 X.Xb1.b2 X.Xb1.bb2 X.Xb1.uab3 X.Xb1.ubb3
+save X.Xb1.ok3 X.Xb1.m3 X.Xb1.mb3 X.Xb1.a3 X.Xb1.ab3 X.Xb1.b3 X.Xb1.bb3
+save X.b2_rst X.b2_rb X.b2_samp X.b2_sb X.b2_run X.b2_runb X.b2_read
+save X.b2_readb X.b2_st0 X.b2_stb0 X.b2_umb0 X.b2_st1 X.b2_stb1 X.b2_umb1
+save X.b2_st2 X.b2_stb2 X.b2_umb2 X.b2_st3 X.b2_stb3 X.b2_umb3 X.b2_clk
+save X.b2_clkb X.Xb2.hp X.Xb2.hn X.Xb2.tp X.Xb2.tn X.Xb2.qp X.Xb2.qn
+save X.Xb2.g0 X.Xb2.g1 X.Xb2.f0 X.Xb2.f1 X.Xb2.uab0 X.Xb2.ubb0 X.Xb2.ok0
+save X.Xb2.m0 X.Xb2.mb0 X.Xb2.a0 X.Xb2.ab0 X.Xb2.b0 X.Xb2.bb0 X.Xb2.uab1
+save X.Xb2.ubb1 X.Xb2.ok1 X.Xb2.m1 X.Xb2.mb1 X.Xb2.a1 X.Xb2.ab1 X.Xb2.b1
+save X.Xb2.bb1 X.Xb2.uab2 X.Xb2.ubb2 X.Xb2.ok2 X.Xb2.m2 X.Xb2.mb2 X.Xb2.a2
+save X.Xb2.ab2 X.Xb2.b2 X.Xb2.bb2 X.Xb2.uab3 X.Xb2.ubb3 X.Xb2.ok3 X.Xb2.m3
+save X.Xb2.mb3 X.Xb2.a3 X.Xb2.ab3 X.Xb2.b3 X.Xb2.bb3 X.b3_rst X.b3_rb
+save X.b3_samp X.b3_sb X.b3_run X.b3_runb X.b3_read X.b3_readb X.b3_st0
+save X.b3_stb0 X.b3_umb0 X.b3_st1 X.b3_stb1 X.b3_umb1 X.b3_st2 X.b3_stb2
+save X.b3_umb2 X.b3_st3 X.b3_stb3 X.b3_umb3 X.b3_st4 X.b3_stb4 X.b3_umb4
+save X.b3_st5 X.b3_stb5 X.b3_umb5 X.b3_clk X.b3_clkb X.Xb3.hp X.Xb3.hn
+save X.Xb3.tp X.Xb3.tn X.Xb3.qp X.Xb3.qn X.Xb3.g0 X.Xb3.g1 X.Xb3.f0
+save X.Xb3.f1 X.Xb3.uab0 X.Xb3.ubb0 X.Xb3.ok0 X.Xb3.m0 X.Xb3.mb0 X.Xb3.a0
+save X.Xb3.ab0 X.Xb3.b0 X.Xb3.bb0 X.Xb3.uab1 X.Xb3.ubb1 X.Xb3.ok1 X.Xb3.m1
+save X.Xb3.mb1 X.Xb3.a1 X.Xb3.ab1 X.Xb3.b1 X.Xb3.bb1 X.Xb3.uab2 X.Xb3.ubb2
+save X.Xb3.ok2 X.Xb3.m2 X.Xb3.mb2 X.Xb3.a2 X.Xb3.ab2 X.Xb3.b2 X.Xb3.bb2
+save X.Xb3.uab3 X.Xb3.ubb3 X.Xb3.ok3 X.Xb3.m3 X.Xb3.mb3 X.Xb3.a3 X.Xb3.ab3
+save X.Xb3.b3 X.Xb3.bb3 X.Xb3.uab4 X.Xb3.ubb4 X.Xb3.ok4 X.Xb3.m4 X.Xb3.mb4
+save X.Xb3.a4 X.Xb3.ab4 X.Xb3.b4 X.Xb3.bb4 X.Xb3.uab5 X.Xb3.ubb5 X.Xb3.ok5
+save X.Xb3.m5 X.Xb3.mb5
+tr tran stop=2500p maxstep=3p strobeperiod=1p
