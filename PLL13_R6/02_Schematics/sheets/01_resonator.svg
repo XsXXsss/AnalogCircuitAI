@@ -1,0 +1,577 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1655" viewBox="0 0 1450 1655" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Quadrature series-resonant oscillator</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="46" fill="#005f9e" font-size="28" font-weight="700" text-anchor="start">01</text>
+<text x="93" y="46" fill="#122334" font-size="29" font-weight="700" text-anchor="start">Quadrature series-resonant oscillator</text>
+<text x="1418" y="45" fill="#475f72" font-size="18" font-weight="700" text-anchor="end">P13R6_SR</text>
+<polyline points="32,67 1418,67" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="32" y="1632" fill="#475f72" font-size="17" font-weight="400" text-anchor="start">Both NMOS bodies follow their sources.  D and F connect to sheet 02.  The three proportional varactors are on sheet 03.</text>
+<text x="1418" y="1632" fill="#005f9e" font-size="17" font-weight="700" text-anchor="end">PLL13   /   R6</text>
+<polyline points="32,1607 1418,1607" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="105" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">I+     /     ip</text>
+<text x="1418" y="105" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">A  ·  common drain                         B  ·  common source                         E  ·  RF output</text>
+<text x="38" y="226" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">qn</text>
+<g id="Caip"><title>Caip (qn aip) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="76,220 137,220" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,220 416,220" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,205 137,235" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,205 147,235" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="197" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Caip</text>
+</g>
+<text x="308" y="209" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">aip</text>
+<circle cx="223" cy="220" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Raip"><title>Raip (aip vdd) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,141 223,158 231,163 215,169 231,175 215,181 231,187 215,193 231,199 223,204 223,220" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="187" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Raip</text>
+</g>
+<polyline points="206,141 240,141" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="223" y="132" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Cgip"><title>Cgip (aip vss) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="290,220 290,257" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,267 290,304" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="275,257 305,257" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="275,267 305,267" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="315" y="268" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cgip</text>
+</g>
+<polyline points="277,304 303,304" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="281,309 299,309" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="285,314 295,314" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="290" cy="220" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="38" y="366" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">qp</text>
+<g id="Cbip"><title>Cbip (qp bip) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="76,360 137,360" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,360 416,360" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,345 137,375" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,345 147,375" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="337" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Cbip</text>
+</g>
+<text x="308" y="349" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">bip</text>
+<circle cx="223" cy="360" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rbip"><title>Rbip (bip vb) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,360 223,373 231,378 215,384 231,390 215,396 231,402 215,408 231,414 223,419 223,430" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="402" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rbip</text>
+</g>
+<text x="223" y="452" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vb</text>
+<g id="Muip"><title>Muip (vdd aip oip oip) nch_mac w=2u l=30n nf=1 multi=45</title>
+<polyline points="462,194 462,203 442,203 442,237 462,237 462,246" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,201 442,239" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,198 434,242" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,220 434,220" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="226" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Muip</text>
+</g>
+<g id="Mlip"><title>Mlip (oip bip vss vss) nch_mac w=1.98u l=30n nf=1 multi=50</title>
+<polyline points="462,334 462,343 442,343 442,377 462,377 462,386" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,341 442,379" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,338 434,382" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,360 434,360" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="366" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mlip</text>
+</g>
+<polyline points="462,146 462,194" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="445,146 479,146" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="462" y="137" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="462,246 462,334" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="462,386 462,420" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="449,420 475,420" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="453,425 471,425" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="457,430 467,430" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="462" cy="299" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="503" y="288" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">oip</text>
+<g id="Rpip"><title>Rpip (jip oip) rnodl w=2u l=3.11u multi=6</title>
+<polyline points="462,299 560,299 565,307 571,291 577,307 583,291 589,307 595,291 601,307 606,299 659,299" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="583" y="276" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rpip</text>
+</g>
+<text x="669" y="288" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">jip</text>
+<g id="Lip"><title>Lip (jip dip) inductor l=380.115p</title>
+<polyline points="659,299 731,299" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 299 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 299 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 299 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 299 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,299 989,299" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="284" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="347" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lip   380.115 pH</text>
+</g>
+<g id="Lsip"><title>Lsip (ip fip) inductor l=642.0000000p</title>
+<polyline points="645,182 731,182" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 182 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 182 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 182 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 182 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,182 1341,182" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="197" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="143" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lsip   642 pH</text>
+</g>
+<text x="632" y="188" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">ip</text>
+<g id="Kip"><title>Kip mutual_inductor ind1=Lip ind2=Lsip coupling=0.430000</title>
+<polyline points="732,237 890,237" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="732,243 890,243" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="910" y="246" fill="#122334" font-size="17" font-weight="400" text-anchor="start">k = 0.43</text>
+</g>
+<text x="963" y="288" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">dip</text>
+<g id="Cdip"><title>Cdip (dip vss) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="989,299 989,347" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="989,357 989,406" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="974,347 1004,347" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="974,357 1004,357" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1014" y="358" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cdip</text>
+</g>
+<polyline points="976,406 1002,406" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="980,411 998,411" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="984,416 994,416" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="992" y="170" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fip</text>
+<circle cx="1077" cy="182" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rfip"><title>Rfip (fip vc) rupolym w=2u l=7.48u multi=1</title>
+<polyline points="1077,182 1077,229 1085,234 1069,240 1085,246 1069,252 1085,258 1069,264 1085,270 1077,275 1077,322" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1102" y="258" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rfip</text>
+</g>
+<text x="1077" y="344" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="1209" cy="182" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Cfip"><title>Cfip (fip vss) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="1209,182 1209,247" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1209,257 1209,322" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1194,247 1224,247" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1194,257 1224,257" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1234" y="258" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cfip</text>
+</g>
+<polyline points="1196,322 1222,322" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1200,327 1218,327" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1204,332 1214,332" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="VAriip"><title>VAriip (fip vt) nmoscap wr=1u lr=400n multi=22</title>
+<polyline points="1341,182 1341,247" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1341,257 1341,322" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1326,247 1356,247" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1326,257 1356,257" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1322,274 1360,230 1357,242" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1360,230 1349,235" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1366" y="258" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VAriip</text>
+</g>
+<text x="1341" y="344" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vt</text>
+<text x="1077" y="396" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Bias</text>
+<text x="1209" y="396" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Fixed C</text>
+<text x="1341" y="396" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Integral CV</text>
+<polyline points="32,457 1418,457" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="481" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Q+     /     qp</text>
+<text x="1418" y="481" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">A  ·  common drain                         B  ·  common source                         E  ·  RF output</text>
+<text x="38" y="602" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">ip</text>
+<g id="Caqp"><title>Caqp (ip aqp) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="76,596 137,596" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,596 416,596" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,581 137,611" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,581 147,611" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="573" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Caqp</text>
+</g>
+<text x="308" y="585" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">aqp</text>
+<circle cx="223" cy="596" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Raqp"><title>Raqp (aqp vdd) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,517 223,534 231,539 215,545 231,551 215,557 231,563 215,569 231,575 223,580 223,596" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="563" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Raqp</text>
+</g>
+<polyline points="206,517 240,517" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="223" y="508" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Cgqp"><title>Cgqp (aqp vss) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="290,596 290,633" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,643 290,680" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="275,633 305,633" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="275,643 305,643" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="315" y="644" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cgqp</text>
+</g>
+<polyline points="277,680 303,680" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="281,685 299,685" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="285,690 295,690" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="290" cy="596" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="38" y="742" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">in</text>
+<g id="Cbqp"><title>Cbqp (in bqp) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="76,736 137,736" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,736 416,736" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,721 137,751" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,721 147,751" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="713" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Cbqp</text>
+</g>
+<text x="308" y="725" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">bqp</text>
+<circle cx="223" cy="736" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rbqp"><title>Rbqp (bqp vb) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,736 223,749 231,754 215,760 231,766 215,772 231,778 215,784 231,790 223,795 223,806" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="778" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rbqp</text>
+</g>
+<text x="223" y="828" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vb</text>
+<g id="Muqp"><title>Muqp (vdd aqp oqp oqp) nch_mac w=2u l=30n nf=1 multi=45</title>
+<polyline points="462,570 462,579 442,579 442,613 462,613 462,622" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,577 442,615" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,574 434,618" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,596 434,596" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="602" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Muqp</text>
+</g>
+<g id="Mlqp"><title>Mlqp (oqp bqp vss vss) nch_mac w=1.98u l=30n nf=1 multi=50</title>
+<polyline points="462,710 462,719 442,719 442,753 462,753 462,762" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,717 442,755" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,714 434,758" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,736 434,736" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="742" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mlqp</text>
+</g>
+<polyline points="462,522 462,570" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="445,522 479,522" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="462" y="513" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="462,622 462,710" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="462,762 462,796" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="449,796 475,796" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="453,801 471,801" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="457,806 467,806" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="462" cy="675" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="503" y="664" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">oqp</text>
+<g id="Rpqp"><title>Rpqp (jqp oqp) rnodl w=2u l=3.11u multi=6</title>
+<polyline points="462,675 560,675 565,683 571,667 577,683 583,667 589,683 595,667 601,683 606,675 659,675" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="583" y="652" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rpqp</text>
+</g>
+<text x="669" y="664" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">jqp</text>
+<g id="Lqp"><title>Lqp (jqp dqp) inductor l=380.115p</title>
+<polyline points="659,675 731,675" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 675 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 675 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 675 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 675 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,675 989,675" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="660" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="723" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lqp   380.115 pH</text>
+</g>
+<g id="Lsqp"><title>Lsqp (qp fqp) inductor l=642.0000000p</title>
+<polyline points="645,558 731,558" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 558 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 558 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 558 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 558 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,558 1341,558" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="573" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="519" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lsqp   642 pH</text>
+</g>
+<text x="632" y="564" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">qp</text>
+<g id="Kqp"><title>Kqp mutual_inductor ind1=Lqp ind2=Lsqp coupling=0.430000</title>
+<polyline points="732,613 890,613" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="732,619 890,619" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="910" y="622" fill="#122334" font-size="17" font-weight="400" text-anchor="start">k = 0.43</text>
+</g>
+<text x="963" y="664" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">dqp</text>
+<g id="Cdqp"><title>Cdqp (dqp vss) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="989,675 989,723" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="989,733 989,782" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="974,723 1004,723" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="974,733 1004,733" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1014" y="734" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cdqp</text>
+</g>
+<polyline points="976,782 1002,782" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="980,787 998,787" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="984,792 994,792" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="992" y="546" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqp</text>
+<circle cx="1077" cy="558" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rfqp"><title>Rfqp (fqp vc) rupolym w=2u l=7.48u multi=1</title>
+<polyline points="1077,558 1077,605 1085,610 1069,616 1085,622 1069,628 1085,634 1069,640 1085,646 1077,651 1077,698" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1102" y="634" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rfqp</text>
+</g>
+<text x="1077" y="720" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="1209" cy="558" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Cfqp"><title>Cfqp (fqp vss) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="1209,558 1209,623" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1209,633 1209,698" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1194,623 1224,623" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1194,633 1224,633" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1234" y="634" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cfqp</text>
+</g>
+<polyline points="1196,698 1222,698" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1200,703 1218,703" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1204,708 1214,708" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="VAriqp"><title>VAriqp (fqp vt) nmoscap wr=1u lr=400n multi=22</title>
+<polyline points="1341,558 1341,623" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1341,633 1341,698" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1326,623 1356,623" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1326,633 1356,633" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1322,650 1360,606 1357,618" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1360,606 1349,611" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1366" y="634" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VAriqp</text>
+</g>
+<text x="1341" y="720" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vt</text>
+<text x="1077" y="772" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Bias</text>
+<text x="1209" y="772" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Fixed C</text>
+<text x="1341" y="772" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Integral CV</text>
+<polyline points="32,833 1418,833" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="857" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">I−     /     in</text>
+<text x="1418" y="857" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">A  ·  common drain                         B  ·  common source                         E  ·  RF output</text>
+<text x="38" y="978" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">qp</text>
+<g id="Cain"><title>Cain (qp ain) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="76,972 137,972" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,972 416,972" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,957 137,987" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,957 147,987" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="949" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Cain</text>
+</g>
+<text x="308" y="961" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">ain</text>
+<circle cx="223" cy="972" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rain"><title>Rain (ain vdd) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,893 223,910 231,915 215,921 231,927 215,933 231,939 215,945 231,951 223,956 223,972" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="939" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rain</text>
+</g>
+<polyline points="206,893 240,893" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="223" y="884" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Cgin"><title>Cgin (ain vss) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="290,972 290,1009" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,1019 290,1056" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="275,1009 305,1009" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="275,1019 305,1019" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="315" y="1020" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cgin</text>
+</g>
+<polyline points="277,1056 303,1056" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="281,1061 299,1061" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="285,1066 295,1066" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="290" cy="972" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="38" y="1118" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">qn</text>
+<g id="Cbin"><title>Cbin (qn bin) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="76,1112 137,1112" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,1112 416,1112" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,1097 137,1127" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,1097 147,1127" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="1089" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Cbin</text>
+</g>
+<text x="308" y="1101" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">bin</text>
+<circle cx="223" cy="1112" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rbin"><title>Rbin (bin vb) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,1112 223,1125 231,1130 215,1136 231,1142 215,1148 231,1154 215,1160 231,1166 223,1171 223,1182" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="1154" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rbin</text>
+</g>
+<text x="223" y="1204" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vb</text>
+<g id="Muin"><title>Muin (vdd ain oin oin) nch_mac w=2u l=30n nf=1 multi=45</title>
+<polyline points="462,946 462,955 442,955 442,989 462,989 462,998" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,953 442,991" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,950 434,994" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,972 434,972" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="978" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Muin</text>
+</g>
+<g id="Mlin"><title>Mlin (oin bin vss vss) nch_mac w=1.98u l=30n nf=1 multi=50</title>
+<polyline points="462,1086 462,1095 442,1095 442,1129 462,1129 462,1138" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,1093 442,1131" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,1090 434,1134" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,1112 434,1112" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="1118" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mlin</text>
+</g>
+<polyline points="462,898 462,946" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="445,898 479,898" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="462" y="889" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="462,998 462,1086" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="462,1138 462,1172" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="449,1172 475,1172" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="453,1177 471,1177" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="457,1182 467,1182" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="462" cy="1051" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="503" y="1040" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">oin</text>
+<g id="Rpin"><title>Rpin (jin oin) rnodl w=2u l=3.11u multi=6</title>
+<polyline points="462,1051 560,1051 565,1059 571,1043 577,1059 583,1043 589,1059 595,1043 601,1059 606,1051 659,1051" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="583" y="1028" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rpin</text>
+</g>
+<text x="669" y="1040" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">jin</text>
+<g id="Lin"><title>Lin (jin din) inductor l=380.115p</title>
+<polyline points="659,1051 731,1051" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 1051 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 1051 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 1051 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 1051 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,1051 989,1051" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="1036" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="1099" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lin   380.115 pH</text>
+</g>
+<g id="Lsin"><title>Lsin (in fin) inductor l=642.0000000p</title>
+<polyline points="645,934 731,934" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 934 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 934 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 934 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 934 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,934 1341,934" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="949" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="895" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lsin   642 pH</text>
+</g>
+<text x="632" y="940" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">in</text>
+<g id="Kin"><title>Kin mutual_inductor ind1=Lin ind2=Lsin coupling=0.430000</title>
+<polyline points="732,989 890,989" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="732,995 890,995" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="910" y="998" fill="#122334" font-size="17" font-weight="400" text-anchor="start">k = 0.43</text>
+</g>
+<text x="963" y="1040" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">din</text>
+<g id="Cdin"><title>Cdin (din vss) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="989,1051 989,1099" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="989,1109 989,1158" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="974,1099 1004,1099" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="974,1109 1004,1109" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1014" y="1110" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cdin</text>
+</g>
+<polyline points="976,1158 1002,1158" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="980,1163 998,1163" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="984,1168 994,1168" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="992" y="922" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fin</text>
+<circle cx="1077" cy="934" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rfin"><title>Rfin (fin vc) rupolym w=2u l=7.48u multi=1</title>
+<polyline points="1077,934 1077,981 1085,986 1069,992 1085,998 1069,1004 1085,1010 1069,1016 1085,1022 1077,1027 1077,1074" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1102" y="1010" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rfin</text>
+</g>
+<text x="1077" y="1096" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="1209" cy="934" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Cfin"><title>Cfin (fin vss) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="1209,934 1209,999" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1209,1009 1209,1074" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1194,999 1224,999" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1194,1009 1224,1009" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1234" y="1010" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cfin</text>
+</g>
+<polyline points="1196,1074 1222,1074" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1200,1079 1218,1079" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1204,1084 1214,1084" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="VAriin"><title>VAriin (fin vt) nmoscap wr=1u lr=400n multi=22</title>
+<polyline points="1341,934 1341,999" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1341,1009 1341,1074" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1326,999 1356,999" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1326,1009 1356,1009" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1322,1026 1360,982 1357,994" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1360,982 1349,987" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1366" y="1010" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VAriin</text>
+</g>
+<text x="1341" y="1096" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vt</text>
+<text x="1077" y="1148" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Bias</text>
+<text x="1209" y="1148" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Fixed C</text>
+<text x="1341" y="1148" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Integral CV</text>
+<polyline points="32,1209 1418,1209" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="1233" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Q−     /     qn</text>
+<text x="1418" y="1233" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">A  ·  common drain                         B  ·  common source                         E  ·  RF output</text>
+<text x="38" y="1354" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">in</text>
+<g id="Caqn"><title>Caqn (in aqn) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="76,1348 137,1348" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,1348 416,1348" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,1333 137,1363" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,1333 147,1363" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="1325" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Caqn</text>
+</g>
+<text x="308" y="1337" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">aqn</text>
+<circle cx="223" cy="1348" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Raqn"><title>Raqn (aqn vdd) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,1269 223,1286 231,1291 215,1297 231,1303 215,1309 231,1315 215,1321 231,1327 223,1332 223,1348" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="1315" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Raqn</text>
+</g>
+<polyline points="206,1269 240,1269" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="223" y="1260" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Cgqn"><title>Cgqn (aqn vss) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="290,1348 290,1385" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,1395 290,1432" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="275,1385 305,1385" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="275,1395 305,1395" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="315" y="1396" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cgqn</text>
+</g>
+<polyline points="277,1432 303,1432" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="281,1437 299,1437" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="285,1442 295,1442" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="290" cy="1348" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="38" y="1494" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">ip</text>
+<g id="Cbqn"><title>Cbqn (ip bqn) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="76,1488 137,1488" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="147,1488 416,1488" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="137,1473 137,1503" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="147,1473 147,1503" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="142" y="1465" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Cbqn</text>
+</g>
+<text x="308" y="1477" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">bqn</text>
+<circle cx="223" cy="1488" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rbqn"><title>Rbqn (bqn vb) rupolym w=2u l=42.265u multi=1</title>
+<polyline points="223,1488 223,1501 231,1506 215,1512 231,1518 215,1524 231,1530 215,1536 231,1542 223,1547 223,1558" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="248" y="1530" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rbqn</text>
+</g>
+<text x="223" y="1580" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vb</text>
+<g id="Muqn"><title>Muqn (vdd aqn oqn oqn) nch_mac w=2u l=30n nf=1 multi=45</title>
+<polyline points="462,1322 462,1331 442,1331 442,1365 462,1365 462,1374" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,1329 442,1367" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,1326 434,1370" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,1348 434,1348" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="1354" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Muqn</text>
+</g>
+<g id="Mlqn"><title>Mlqn (oqn bqn vss vss) nch_mac w=1.98u l=30n nf=1 multi=50</title>
+<polyline points="462,1462 462,1471 442,1471 442,1505 462,1505 462,1514" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="442,1469 442,1507" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="434,1466 434,1510" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="416,1488 434,1488" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="473" y="1494" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mlqn</text>
+</g>
+<polyline points="462,1274 462,1322" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="445,1274 479,1274" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="462" y="1265" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="462,1374 462,1462" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="462,1514 462,1548" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="449,1548 475,1548" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="453,1553 471,1553" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="457,1558 467,1558" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="462" cy="1427" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="503" y="1416" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">oqn</text>
+<g id="Rpqn"><title>Rpqn (jqn oqn) rnodl w=2u l=3.11u multi=6</title>
+<polyline points="462,1427 560,1427 565,1435 571,1419 577,1435 583,1419 589,1435 595,1419 601,1435 606,1427 659,1427" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="583" y="1404" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rpqn</text>
+</g>
+<text x="669" y="1416" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">jqn</text>
+<g id="Lqn"><title>Lqn (jqn dqn) inductor l=380.115p</title>
+<polyline points="659,1427 731,1427" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 1427 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 1427 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 1427 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 1427 a 20 20 0 0 1 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,1427 989,1427" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="1412" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="1475" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lqn   380.115 pH</text>
+</g>
+<g id="Lsqn"><title>Lsqn (qn fqn) inductor l=642.0000000p</title>
+<polyline points="645,1310 731,1310" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 731 1310 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 771 1310 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 811 1310 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<path d="M 851 1310 a 20 20 0 0 0 40 0" stroke="#122334" stroke-width="3" fill="none"/>
+<polyline points="891,1310 1341,1310" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="721" cy="1325" r="4" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="811" y="1271" fill="#122334" font-size="18" font-weight="700" text-anchor="middle">Lsqn   642 pH</text>
+</g>
+<text x="632" y="1316" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">qn</text>
+<g id="Kqn"><title>Kqn mutual_inductor ind1=Lqn ind2=Lsqn coupling=0.430000</title>
+<polyline points="732,1365 890,1365" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="732,1371 890,1371" fill="none" stroke="#122334" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="910" y="1374" fill="#122334" font-size="17" font-weight="400" text-anchor="start">k = 0.43</text>
+</g>
+<text x="963" y="1416" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">dqn</text>
+<g id="Cdqn"><title>Cdqn (dqn vss) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="989,1427 989,1475" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="989,1485 989,1534" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="974,1475 1004,1475" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="974,1485 1004,1485" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1014" y="1486" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cdqn</text>
+</g>
+<polyline points="976,1534 1002,1534" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="980,1539 998,1539" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="984,1544 994,1544" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="992" y="1298" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqn</text>
+<circle cx="1077" cy="1310" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rfqn"><title>Rfqn (fqn vc) rupolym w=2u l=7.48u multi=1</title>
+<polyline points="1077,1310 1077,1357 1085,1362 1069,1368 1085,1374 1069,1380 1085,1386 1069,1392 1085,1398 1077,1403 1077,1450" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1102" y="1386" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rfqn</text>
+</g>
+<text x="1077" y="1472" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="1209" cy="1310" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Cfqn"><title>Cfqn (fqn vss) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="1209,1310 1209,1375" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1209,1385 1209,1450" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1194,1375 1224,1375" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1194,1385 1224,1385" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1234" y="1386" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cfqn</text>
+</g>
+<polyline points="1196,1450 1222,1450" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1200,1455 1218,1455" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1204,1460 1214,1460" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="VAriqn"><title>VAriqn (fqn vt) nmoscap wr=1u lr=400n multi=22</title>
+<polyline points="1341,1310 1341,1375" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1341,1385 1341,1450" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1326,1375 1356,1375" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1326,1385 1356,1385" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1322,1402 1360,1358 1357,1370" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1360,1358 1349,1363" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1366" y="1386" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VAriqn</text>
+</g>
+<text x="1341" y="1472" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vt</text>
+<text x="1077" y="1524" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Bias</text>
+<text x="1209" y="1524" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Fixed C</text>
+<text x="1341" y="1524" fill="#475f72" font-size="16" font-weight="400" text-anchor="middle">Integral CV</text>
+</svg>

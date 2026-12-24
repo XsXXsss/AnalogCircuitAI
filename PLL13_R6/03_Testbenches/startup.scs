@@ -1,0 +1,20 @@
+simulator lang=spectre
+global 0
+include "toplevel.scs" section=top_tt
+options0 options temp=27 reltol=6e-5 vabstol=1e-7 iabstol=1e-12 maxnotes=8 maxwarns=15
+saveOptions options save=selected
+VDD (vdd 0) vsource dc=.9
+VREF (ref 0) vsource type=pulse val0=0 val1=.9 delay=1.042000000n rise=12p fall=12p width=1988p period=4n edgetype=halfsine
+Vc0 (c0 0) vsource dc=0
+Vc1 (c1 0) vsource dc=0.9
+Vc2 (c2 0) vsource dc=0.9
+Vc3 (c3 0) vsource dc=0
+Vp0 (p0 0) vsource dc=0
+Vp1 (p1 0) vsource dc=0.9
+Vp2 (p2 0) vsource dc=0
+include "pll13_flat.scs"
+ic vt=0.45 ci=0.45 vp=0.45 v2=0.45 v1=.45 ld=0 ub=.9 db=.9 ux=.9 dx=.9 vb=.45 vc=.45 cm=.45
+ic dv2=0 dv4=0 fbb=.9 z0=0.9 z1=0 z2=0.9 z3=0 z4=0.9 z5=0.9 z6=0
+ic ip=.45005 in=.44995
+save ip in ref fb vt vp acq
+tran tran stop=780n maxstep=0.48p method=traponly errpreset=moderate strobeperiod=5p lteratio=30

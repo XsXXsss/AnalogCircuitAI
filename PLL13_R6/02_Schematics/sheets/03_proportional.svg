@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1140" viewBox="0 0 1740 1140" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Proportional varactor selection</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="46" fill="#005f9e" font-size="28" font-weight="700" text-anchor="start">03</text>
+<text x="93" y="46" fill="#122334" font-size="29" font-weight="700" text-anchor="start">Proportional varactor selection</text>
+<text x="1708" y="45" fill="#475f72" font-size="18" font-weight="700" text-anchor="end">P13R6_SR</text>
+<polyline points="32,67 1708,67" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="32" y="1117" fill="#475f72" font-size="17" font-weight="400" text-anchor="start">Each transmission gate uses one NMOS and one PMOS. Msel* denotes a CMOS inverter. NMOS bodies use vss and PMOS bodies use vdd.</text>
+<text x="1708" y="1117" fill="#005f9e" font-size="17" font-weight="700" text-anchor="end">PLL13   /   R6</text>
+<polyline points="32,1092 1708,1092" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="103" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">p0     /     1×  MOS capacitance</text>
+<text x="1708" y="103" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">vp0 = vp when p0 = 1       ·       vp0 = vc when p0 = 0</text>
+<g id="Msel0p"><title>Msel0p (pe0 p0 vdd vdd) pch_mac w=525.000n l=30n nf=1 multi=1</title>
+</g>
+<g id="Msel0n"><title>Msel0n (pe0 p0 vss vss) nch_mac w=350.00n l=30n nf=1 multi=1</title>
+</g>
+<polyline points="126,221 168,244 126,267 126,221" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="174" cy="244" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="97,244 126,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="180,244 203,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150" y="209" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msel0*</text>
+<text x="89" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p0</text>
+<text x="211" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe0</text>
+<g id="Mvpa0"><title>Mvpa0 (vp0 p0 vp vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="430,218 430,227 410,227 410,261 430,261 430,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="410,225 410,263" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="402,222 402,266" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="384,244 402,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="384,244 369,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="362" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p0</text>
+<text x="441" y="250" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvpa0</text>
+</g>
+<g id="Mvpb0"><title>Mvpb0 (vp0 pe0 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="572,218 572,227 592,227 592,261 572,261 572,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="592,225 592,263" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="600,222 600,266" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="618,244 600,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="606" cy="244" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="618,244 633,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe0</text>
+<text x="561" y="250" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvpb0</text>
+</g>
+<polyline points="430,218 430,186 572,186 572,218" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,186 501,163" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="186" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="430,270 430,302 572,302 572,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,302 501,325" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="302" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="501" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp0</text>
+<text x="501" y="347" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp</text>
+<g id="Mvca0"><title>Mvca0 (vp0 pe0 vc vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="807,218 807,227 787,227 787,261 807,261 807,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="787,225 787,263" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="779,222 779,266" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="761,244 779,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="761,244 746,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="739" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">pe0</text>
+<text x="818" y="250" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvca0</text>
+</g>
+<g id="Mvcb0"><title>Mvcb0 (vp0 p0 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="949,218 949,227 969,227 969,261 949,261 949,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="969,225 969,263" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="977,222 977,266" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="995,244 977,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="983" cy="244" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="995,244 1010,244" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1017" y="250" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">p0</text>
+<text x="938" y="250" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvcb0</text>
+</g>
+<polyline points="807,218 807,186 949,186 949,218" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,186 878,163" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="186" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="807,270 807,302 949,302 949,270" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,302 878,325" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="302" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="878" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp0</text>
+<text x="878" y="347" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<polyline points="1077,144 1077,362" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1140" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fip</text>
+<g id="VArv0ip"><title>VArv0ip (fip vp0) nmoscap wr=1u lr=400n multi=1</title>
+<polyline points="1140,163 1140,239" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1140,249 1140,311" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1125,239 1155,239" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1125,249 1155,249" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1121,266 1159,222 1156,234" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1159,222 1148,227" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1165" y="250" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv0ip</text>
+</g>
+<text x="1290" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqp</text>
+<g id="VArv0qp"><title>VArv0qp (fqp vp0) nmoscap wr=1u lr=400n multi=1</title>
+<polyline points="1290,163 1290,239" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1290,249 1290,311" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1275,239 1305,239" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1275,249 1305,249" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1271,266 1309,222 1306,234" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1309,222 1298,227" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1315" y="250" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv0qp</text>
+</g>
+<circle cx="1290" cy="311" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1440" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fin</text>
+<g id="VArv0in"><title>VArv0in (fin vp0) nmoscap wr=1u lr=400n multi=1</title>
+<polyline points="1440,163 1440,239" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1440,249 1440,311" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1425,239 1455,239" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1425,249 1455,249" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1421,266 1459,222 1456,234" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1459,222 1448,227" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1465" y="250" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv0in</text>
+</g>
+<circle cx="1440" cy="311" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1590" y="154" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqn</text>
+<g id="VArv0qn"><title>VArv0qn (fqn vp0) nmoscap wr=1u lr=400n multi=1</title>
+<polyline points="1590,163 1590,239" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1590,249 1590,311" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1575,239 1605,239" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1575,249 1605,249" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1571,266 1609,222 1606,234" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1609,222 1598,227" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1615" y="250" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv0qn</text>
+</g>
+<polyline points="1140,311 1590,311" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1365" y="339" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp0</text>
+<polyline points="32,408 1708,408" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="432" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">p1     /     2×  MOS capacitance</text>
+<text x="1708" y="432" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">vp1 = vp when p1 = 1       ·       vp1 = vc when p1 = 0</text>
+<g id="Msel1p"><title>Msel1p (pe1 p1 vdd vdd) pch_mac w=525.000n l=30n nf=1 multi=1</title>
+</g>
+<g id="Msel1n"><title>Msel1n (pe1 p1 vss vss) nch_mac w=350.00n l=30n nf=1 multi=1</title>
+</g>
+<polyline points="126,550 168,573 126,596 126,550" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="174" cy="573" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="97,573 126,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="180,573 203,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150" y="538" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msel1*</text>
+<text x="89" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p1</text>
+<text x="211" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe1</text>
+<g id="Mvpa1"><title>Mvpa1 (vp1 p1 vp vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="430,547 430,556 410,556 410,590 430,590 430,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="410,554 410,592" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="402,551 402,595" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="384,573 402,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="384,573 369,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="362" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p1</text>
+<text x="441" y="579" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvpa1</text>
+</g>
+<g id="Mvpb1"><title>Mvpb1 (vp1 pe1 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="572,547 572,556 592,556 592,590 572,590 572,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="592,554 592,592" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="600,551 600,595" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="618,573 600,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="606" cy="573" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="618,573 633,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe1</text>
+<text x="561" y="579" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvpb1</text>
+</g>
+<polyline points="430,547 430,515 572,515 572,547" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,515 501,492" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="515" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="430,599 430,631 572,631 572,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,631 501,654" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="631" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="501" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp1</text>
+<text x="501" y="676" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp</text>
+<g id="Mvca1"><title>Mvca1 (vp1 pe1 vc vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="807,547 807,556 787,556 787,590 807,590 807,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="787,554 787,592" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="779,551 779,595" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="761,573 779,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="761,573 746,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="739" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">pe1</text>
+<text x="818" y="579" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvca1</text>
+</g>
+<g id="Mvcb1"><title>Mvcb1 (vp1 p1 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="949,547 949,556 969,556 969,590 949,590 949,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="969,554 969,592" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="977,551 977,595" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="995,573 977,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="983" cy="573" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="995,573 1010,573" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1017" y="579" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">p1</text>
+<text x="938" y="579" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvcb1</text>
+</g>
+<polyline points="807,547 807,515 949,515 949,547" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,515 878,492" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="515" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="807,599 807,631 949,631 949,599" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,631 878,654" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="631" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="878" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp1</text>
+<text x="878" y="676" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<polyline points="1077,473 1077,691" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1140" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fip</text>
+<g id="VArv1ip"><title>VArv1ip (fip vp1) nmoscap wr=1u lr=400n multi=2</title>
+<polyline points="1140,492 1140,568" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1140,578 1140,640" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1125,568 1155,568" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1125,578 1155,578" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1121,595 1159,551 1156,563" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1159,551 1148,556" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1165" y="579" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv1ip</text>
+</g>
+<text x="1290" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqp</text>
+<g id="VArv1qp"><title>VArv1qp (fqp vp1) nmoscap wr=1u lr=400n multi=2</title>
+<polyline points="1290,492 1290,568" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1290,578 1290,640" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1275,568 1305,568" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1275,578 1305,578" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1271,595 1309,551 1306,563" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1309,551 1298,556" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1315" y="579" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv1qp</text>
+</g>
+<circle cx="1290" cy="640" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1440" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fin</text>
+<g id="VArv1in"><title>VArv1in (fin vp1) nmoscap wr=1u lr=400n multi=2</title>
+<polyline points="1440,492 1440,568" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1440,578 1440,640" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1425,568 1455,568" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1425,578 1455,578" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1421,595 1459,551 1456,563" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1459,551 1448,556" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1465" y="579" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv1in</text>
+</g>
+<circle cx="1440" cy="640" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1590" y="483" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqn</text>
+<g id="VArv1qn"><title>VArv1qn (fqn vp1) nmoscap wr=1u lr=400n multi=2</title>
+<polyline points="1590,492 1590,568" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1590,578 1590,640" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1575,568 1605,568" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1575,578 1605,578" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1571,595 1609,551 1606,563" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1609,551 1598,556" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1615" y="579" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv1qn</text>
+</g>
+<polyline points="1140,640 1590,640" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1365" y="668" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp1</text>
+<polyline points="32,737 1708,737" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="761" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">p2     /     4×  MOS capacitance</text>
+<text x="1708" y="761" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">vp2 = vp when p2 = 1       ·       vp2 = vc when p2 = 0</text>
+<g id="Msel2p"><title>Msel2p (pe2 p2 vdd vdd) pch_mac w=525.000n l=30n nf=1 multi=1</title>
+</g>
+<g id="Msel2n"><title>Msel2n (pe2 p2 vss vss) nch_mac w=350.00n l=30n nf=1 multi=1</title>
+</g>
+<polyline points="126,879 168,902 126,925 126,879" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="174" cy="902" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="97,902 126,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="180,902 203,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150" y="867" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msel2*</text>
+<text x="89" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p2</text>
+<text x="211" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe2</text>
+<g id="Mvpa2"><title>Mvpa2 (vp2 p2 vp vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="430,876 430,885 410,885 410,919 430,919 430,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="410,883 410,921" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="402,880 402,924" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="384,902 402,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="384,902 369,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="362" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">p2</text>
+<text x="441" y="908" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvpa2</text>
+</g>
+<g id="Mvpb2"><title>Mvpb2 (vp2 pe2 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="572,876 572,885 592,885 592,919 572,919 572,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="592,883 592,921" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="600,880 600,924" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="618,902 600,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="606" cy="902" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="618,902 633,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">pe2</text>
+<text x="561" y="908" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvpb2</text>
+</g>
+<polyline points="430,876 430,844 572,844 572,876" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,844 501,821" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="844" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="430,928 430,960 572,960 572,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="501,960 501,983" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="501" cy="960" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="501" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp2</text>
+<text x="501" y="1005" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp</text>
+<g id="Mvca2"><title>Mvca2 (vp2 pe2 vc vss) nch_mac w=1.6u l=30n nf=1 multi=1</title>
+<polyline points="807,876 807,885 787,885 787,919 807,919 807,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="787,883 787,921" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="779,880 779,924" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="761,902 779,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="761,902 746,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="739" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">pe2</text>
+<text x="818" y="908" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mvca2</text>
+</g>
+<g id="Mvcb2"><title>Mvcb2 (vp2 p2 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2</title>
+<polyline points="949,876 949,885 969,885 969,919 949,919 949,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="969,883 969,921" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="977,880 977,924" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="995,902 977,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="983" cy="902" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="995,902 1010,902" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1017" y="908" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">p2</text>
+<text x="938" y="908" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mvcb2</text>
+</g>
+<polyline points="807,876 807,844 949,844 949,876" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,844 878,821" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="844" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="807,928 807,960 949,960 949,928" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="878,960 878,983" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="878" cy="960" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="878" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp2</text>
+<text x="878" y="1005" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<polyline points="1077,802 1077,1020" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1140" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fip</text>
+<g id="VArv2ip"><title>VArv2ip (fip vp2) nmoscap wr=1u lr=400n multi=4</title>
+<polyline points="1140,821 1140,897" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1140,907 1140,969" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1125,897 1155,897" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1125,907 1155,907" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1121,924 1159,880 1156,892" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1159,880 1148,885" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1165" y="908" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv2ip</text>
+</g>
+<text x="1290" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqp</text>
+<g id="VArv2qp"><title>VArv2qp (fqp vp2) nmoscap wr=1u lr=400n multi=4</title>
+<polyline points="1290,821 1290,897" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1290,907 1290,969" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1275,897 1305,897" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1275,907 1305,907" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1271,924 1309,880 1306,892" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1309,880 1298,885" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1315" y="908" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv2qp</text>
+</g>
+<circle cx="1290" cy="969" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1440" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fin</text>
+<g id="VArv2in"><title>VArv2in (fin vp2) nmoscap wr=1u lr=400n multi=4</title>
+<polyline points="1440,821 1440,897" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1440,907 1440,969" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1425,897 1455,897" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1425,907 1455,907" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1421,924 1459,880 1456,892" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1459,880 1448,885" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1465" y="908" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv2in</text>
+</g>
+<circle cx="1440" cy="969" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1590" y="812" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">fqn</text>
+<g id="VArv2qn"><title>VArv2qn (fqn vp2) nmoscap wr=1u lr=400n multi=4</title>
+<polyline points="1590,821 1590,897" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1590,907 1590,969" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1575,897 1605,897" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1575,907 1605,907" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1571,924 1609,880 1606,892" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1609,880 1598,885" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1615" y="908" fill="#122334" font-size="16" font-weight="400" text-anchor="start">VArv2qn</text>
+</g>
+<polyline points="1140,969 1590,969" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1365" y="997" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp2</text>
+</svg>

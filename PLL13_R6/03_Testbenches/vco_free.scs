@@ -1,0 +1,252 @@
+simulator lang=spectre
+global 0
+include "toplevel.scs" section=top_tt
+options0 options temp=27 reltol=5e-5 vabstol=1e-7 iabstol=1e-12 maxnotes=8 maxwarns=15
+saveOptions options save=selected
+VDD (vdd 0) vsource dc=.9
+VT (vt 0) vsource dc=0.45
+VP (vp 0) vsource dc=0.45
+Vc0 (c0 0) vsource dc=0
+Vc1 (c1 0) vsource dc=0.9
+Vc2 (c2 0) vsource dc=0.9
+Vc3 (c3 0) vsource dc=0
+Vp0 (p0 0) vsource dc=0
+Vp1 (p1 0) vsource dc=0.9
+Vp2 (p2 0) vsource dc=0
+Muip (vdd aip oip oip) nch_mac w=2u l=30n nf=1 multi=45
+Mlip (oip bip 0 0) nch_mac w=1.98u l=30n nf=1 multi=50
+Caip (qn aip) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1
+Raip (aip vdd) rupolym w=2u l=42.265u multi=1
+Cgip (aip 0) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1
+Cbip (qp bip) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1
+Rbip (bip vb) rupolym w=2u l=42.265u multi=1
+Rpip (jip oip) rnodl w=2u l=3.11u multi=6
+Lip (jip dip) inductor l=380.1150000p
+Cdip (dip 0) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1
+Lsip (ip fip) inductor l=642.0000000p
+Kip mutual_inductor coupling=0.430000 ind1=Lip ind2=Lsip
+Rfip (fip vc) rupolym w=2u l=7.48u multi=1
+Cfip (fip 0) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1
+VAriip (fip vt) nmoscap wr=1u lr=400n multi=22
+Muqp (vdd aqp oqp oqp) nch_mac w=2u l=30n nf=1 multi=45
+Mlqp (oqp bqp 0 0) nch_mac w=1.98u l=30n nf=1 multi=50
+Caqp (ip aqp) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1
+Raqp (aqp vdd) rupolym w=2u l=42.265u multi=1
+Cgqp (aqp 0) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1
+Cbqp (in bqp) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1
+Rbqp (bqp vb) rupolym w=2u l=42.265u multi=1
+Rpqp (jqp oqp) rnodl w=2u l=3.11u multi=6
+Lqp (jqp dqp) inductor l=380.1150000p
+Cdqp (dqp 0) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1
+Lsqp (qp fqp) inductor l=642.0000000p
+Kqp mutual_inductor coupling=0.430000 ind1=Lqp ind2=Lsqp
+Rfqp (fqp vc) rupolym w=2u l=7.48u multi=1
+Cfqp (fqp 0) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1
+VAriqp (fqp vt) nmoscap wr=1u lr=400n multi=22
+Muin (vdd ain oin oin) nch_mac w=2u l=30n nf=1 multi=45
+Mlin (oin bin 0 0) nch_mac w=1.98u l=30n nf=1 multi=50
+Cain (qp ain) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1
+Rain (ain vdd) rupolym w=2u l=42.265u multi=1
+Cgin (ain 0) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1
+Cbin (qn bin) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1
+Rbin (bin vb) rupolym w=2u l=42.265u multi=1
+Rpin (jin oin) rnodl w=2u l=3.11u multi=6
+Lin (jin din) inductor l=380.1150000p
+Cdin (din 0) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1
+Lsin (in fin) inductor l=642.0000000p
+Kin mutual_inductor coupling=0.430000 ind1=Lin ind2=Lsin
+Rfin (fin vc) rupolym w=2u l=7.48u multi=1
+Cfin (fin 0) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1
+VAriin (fin vt) nmoscap wr=1u lr=400n multi=22
+Muqn (vdd aqn oqn oqn) nch_mac w=2u l=30n nf=1 multi=45
+Mlqn (oqn bqn 0 0) nch_mac w=1.98u l=30n nf=1 multi=50
+Caqn (in aqn) cfmom_2t nr=48 lr=10.925u w=50n s=50n stm=1 spm=5 multi=1
+Raqn (aqn vdd) rupolym w=2u l=42.265u multi=1
+Cgqn (aqn 0) cfmom_2t nr=120 lr=15.405u w=50n s=50n stm=1 spm=5 multi=1
+Cbqn (ip bqn) cfmom_2t nr=16 lr=2.545u w=50n s=50n stm=1 spm=3 multi=1
+Rbqn (bqn vb) rupolym w=2u l=42.265u multi=1
+Rpqn (jqn oqn) rnodl w=2u l=3.11u multi=6
+Lqn (jqn dqn) inductor l=380.1150000p
+Cdqn (dqn 0) cfmom_2t nr=24 lr=4.515u w=50n s=50n stm=1 spm=5 multi=1
+Lsqn (qn fqn) inductor l=642.0000000p
+Kqn mutual_inductor coupling=0.430000 ind1=Lqn ind2=Lsqn
+Rfqn (fqn vc) rupolym w=2u l=7.48u multi=1
+Cfqn (fqn 0) cfmom_2t nr=48 lr=11.02u w=50n s=50n stm=1 spm=5 multi=1
+VAriqn (fqn vt) nmoscap wr=1u lr=400n multi=22
+Csi0p (fip mi0p) cfmom_2t nr=48 lr=4.92u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi0p (dip mi0p) cfmom_2t nr=24 lr=1.35u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi0p (mi0p 0) cfmom_2t nr=48 lr=4.275u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi0p (mi0p vc) rupolym w=1u l=27.44u multi=1
+Msi0p (mi0p c0 0 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Csi0n (fin mi0n) cfmom_2t nr=48 lr=4.92u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi0n (din mi0n) cfmom_2t nr=24 lr=1.35u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi0n (mi0n 0) cfmom_2t nr=48 lr=4.275u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi0n (mi0n vc) rupolym w=1u l=27.44u multi=1
+Msi0n (mi0n c0 0 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Mbri0 (mi0p c0 mi0n 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Csq0p (fqp mq0p) cfmom_2t nr=48 lr=4.92u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq0p (dqp mq0p) cfmom_2t nr=24 lr=1.35u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq0p (mq0p 0) cfmom_2t nr=48 lr=4.275u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq0p (mq0p vc) rupolym w=1u l=27.44u multi=1
+Msq0p (mq0p c0 0 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Csq0n (fqn mq0n) cfmom_2t nr=48 lr=4.92u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq0n (dqn mq0n) cfmom_2t nr=24 lr=1.35u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq0n (mq0n 0) cfmom_2t nr=48 lr=4.275u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq0n (mq0n vc) rupolym w=1u l=27.44u multi=1
+Msq0n (mq0n c0 0 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Mbrq0 (mq0p c0 mq0n 0) nch_mac w=1.96u l=30n nf=1 multi=16
+Csi1p (fip mi1p) cfmom_2t nr=48 lr=9.91u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi1p (dip mi1p) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi1p (mi1p 0) cfmom_2t nr=48 lr=8.615u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi1p (mi1p vc) rupolym w=1u l=27.44u multi=1
+Msi1p (mi1p c1 0 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Csi1n (fin mi1n) cfmom_2t nr=48 lr=9.91u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi1n (din mi1n) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi1n (mi1n 0) cfmom_2t nr=48 lr=8.615u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi1n (mi1n vc) rupolym w=1u l=27.44u multi=1
+Msi1n (mi1n c1 0 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Mbri1 (mi1p c1 mi1n 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Csq1p (fqp mq1p) cfmom_2t nr=48 lr=9.91u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq1p (dqp mq1p) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq1p (mq1p 0) cfmom_2t nr=48 lr=8.615u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq1p (mq1p vc) rupolym w=1u l=27.44u multi=1
+Msq1p (mq1p c1 0 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Csq1n (fqn mq1n) cfmom_2t nr=48 lr=9.91u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq1n (dqn mq1n) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq1n (mq1n 0) cfmom_2t nr=48 lr=8.615u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq1n (mq1n vc) rupolym w=1u l=27.44u multi=1
+Msq1n (mq1n c1 0 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Mbrq1 (mq1p c1 mq1n 0) nch_mac w=1.96u l=30n nf=1 multi=32
+Csi2p (fip mi2p) cfmom_2t nr=80 lr=11.785u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi2p (dip mi2p) cfmom_2t nr=24 lr=5.615u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi2p (mi2p 0) cfmom_2t nr=80 lr=10.25u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi2p (mi2p vc) rupolym w=1u l=27.44u multi=1
+Msi2p (mi2p c2 0 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Csi2n (fin mi2n) cfmom_2t nr=80 lr=11.785u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi2n (din mi2n) cfmom_2t nr=24 lr=5.615u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi2n (mi2n 0) cfmom_2t nr=80 lr=10.25u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi2n (mi2n vc) rupolym w=1u l=27.44u multi=1
+Msi2n (mi2n c2 0 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Mbri2 (mi2p c2 mi2n 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Csq2p (fqp mq2p) cfmom_2t nr=80 lr=11.785u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq2p (dqp mq2p) cfmom_2t nr=24 lr=5.615u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq2p (mq2p 0) cfmom_2t nr=80 lr=10.25u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq2p (mq2p vc) rupolym w=1u l=27.44u multi=1
+Msq2p (mq2p c2 0 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Csq2n (fqn mq2n) cfmom_2t nr=80 lr=11.785u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq2n (dqn mq2n) cfmom_2t nr=24 lr=5.615u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq2n (mq2n 0) cfmom_2t nr=80 lr=10.25u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq2n (mq2n vc) rupolym w=1u l=27.44u multi=1
+Msq2n (mq2n c2 0 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Mbrq2 (mq2p c2 mq2n 0) nch_mac w=1.99u l=30n nf=1 multi=63
+Csi3p (fip mi3p) cfmom_2t nr=120 lr=15.66u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi3p (dip mi3p) cfmom_2t nr=48 lr=5.475u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi3p (mi3p 0) cfmom_2t nr=120 lr=13.625u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi3p (mi3p vc) rupolym w=1u l=27.44u multi=1
+Msi3p (mi3p c3 0 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Csi3n (fin mi3n) cfmom_2t nr=120 lr=15.66u w=50n s=50n stm=1 spm=5 multi=1
+Ctdi3n (din mi3n) cfmom_2t nr=48 lr=5.475u w=50n s=50n stm=1 spm=5 multi=1
+Ctmi3n (mi3n 0) cfmom_2t nr=120 lr=13.625u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedi3n (mi3n vc) rupolym w=1u l=27.44u multi=1
+Msi3n (mi3n c3 0 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Mbri3 (mi3p c3 mi3n 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Csq3p (fqp mq3p) cfmom_2t nr=120 lr=15.66u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq3p (dqp mq3p) cfmom_2t nr=48 lr=5.475u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq3p (mq3p 0) cfmom_2t nr=120 lr=13.625u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq3p (mq3p vc) rupolym w=1u l=27.44u multi=1
+Msq3p (mq3p c3 0 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Csq3n (fqn mq3n) cfmom_2t nr=120 lr=15.66u w=50n s=50n stm=1 spm=5 multi=1
+Ctdq3n (dqn mq3n) cfmom_2t nr=48 lr=5.475u w=50n s=50n stm=1 spm=5 multi=1
+Ctmq3n (mq3n 0) cfmom_2t nr=120 lr=13.625u w=50n s=50n stm=1 spm=5 multi=1
+Rbleedq3n (mq3n vc) rupolym w=1u l=27.44u multi=1
+Msq3n (mq3n c3 0 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Mbrq3 (mq3p c3 mq3n 0) nch_mac w=1.99u l=30n nf=1 multi=126
+Msel0n (pe0 p0 0 0) nch_mac w=0.35u l=30n nf=1 multi=1
+Msel0p (pe0 p0 vdd vdd) pch_mac w=0.525u l=30n nf=1 multi=1
+Mvpa0 (vp0 p0 vp 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvpb0 (vp0 pe0 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+Mvca0 (vp0 pe0 vc 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvcb0 (vp0 p0 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+VArv0ip (fip vp0) nmoscap wr=1u lr=400n multi=1
+VArv0qp (fqp vp0) nmoscap wr=1u lr=400n multi=1
+VArv0in (fin vp0) nmoscap wr=1u lr=400n multi=1
+VArv0qn (fqn vp0) nmoscap wr=1u lr=400n multi=1
+Msel1n (pe1 p1 0 0) nch_mac w=0.35u l=30n nf=1 multi=1
+Msel1p (pe1 p1 vdd vdd) pch_mac w=0.525u l=30n nf=1 multi=1
+Mvpa1 (vp1 p1 vp 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvpb1 (vp1 pe1 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+Mvca1 (vp1 pe1 vc 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvcb1 (vp1 p1 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+VArv1ip (fip vp1) nmoscap wr=1u lr=400n multi=2
+VArv1qp (fqp vp1) nmoscap wr=1u lr=400n multi=2
+VArv1in (fin vp1) nmoscap wr=1u lr=400n multi=2
+VArv1qn (fqn vp1) nmoscap wr=1u lr=400n multi=2
+Msel2n (pe2 p2 0 0) nch_mac w=0.35u l=30n nf=1 multi=1
+Msel2p (pe2 p2 vdd vdd) pch_mac w=0.525u l=30n nf=1 multi=1
+Mvpa2 (vp2 p2 vp 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvpb2 (vp2 pe2 vp vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+Mvca2 (vp2 pe2 vc 0) nch_mac w=1.6u l=30n nf=1 multi=1
+Mvcb2 (vp2 p2 vc vdd) pch_mac w=1.2u l=30n nf=1 multi=2
+VArv2ip (fip vp2) nmoscap wr=1u lr=400n multi=4
+VArv2qp (fqp vp2) nmoscap wr=1u lr=400n multi=4
+VArv2in (fin vp2) nmoscap wr=1u lr=400n multi=4
+VArv2qn (fqn vp2) nmoscap wr=1u lr=400n multi=4
+Csn (ip sn) cfmom_2t nr=16 lr=1.695u w=50n s=50n stm=1 spm=3 multi=1
+Csh (sn 0) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1
+Rsn (sn vc) rupolym w=2u l=3.69u multi=1
+Csnqp (qp 0) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1
+Csnin (in 0) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1
+Csnqn (qn 0) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1
+Msnn (b0 sn 0 0) nch_mac w=1.665u l=30n nf=1 multi=3
+Msnp (b0 sn vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=4
+Msn1n (b1 b0 0 0) nch_mac w=1.75u l=30n nf=1 multi=4
+Msn1p (b1 b0 vdd vdd) pch_mac w=1.75u l=30n nf=1 multi=6
+Msn2n (b2 b1 0 0) nch_mac w=1.875u l=30n nf=1 multi=4
+Msn2p (b2 b1 vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=6
+Msn3n (ck b2 0 0) nch_mac w=1.9u l=30n nf=1 multi=5
+Msn3p (ck b2 vdd vdd) pch_mac w=1.78u l=30n nf=1 multi=8
+Rvcv (vdd vc) rupolym w=2u l=2.38u multi=2
+Rvcg (vc 0) rupolym w=2u l=2.38u multi=2
+Cvc (vc 0) cfmom_2t nr=160 lr=20.365u w=50n s=50n stm=1 spm=5 multi=8
+Rvbv (vdd vb) rupolym w=2u l=2.38u multi=2
+Rvbg (vb 0) rupolym w=2u l=2.38u multi=2
+Cvb (vb 0) cfmom_2t nr=160 lr=20.365u w=50n s=50n stm=1 spm=5 multi=10
+ic qn=1.565471341
+ic oip=0.5495168369
+ic oqp=0.2475918387
+ic oin=0.2470807254
+ic oqn=0.6071678373
+ic dip=2.312838882
+ic dqp=1.289748664
+ic din=-1.459901338
+ic dqn=-0.4952277722
+ic fip=0.8035105612
+ic fqp=0.6122451945
+ic fin=0.04387878404
+ic fqn=0.2606935699
+ic aip=1.142731637
+ic aqp=0.4155037301
+ic ain=0.6554262575
+ic aqn=1.390415596
+ic bip=0.3227058135
+ic bqp=0.7837264014
+ic bin=0.6240762485
+ic bqn=0.06959719662
+ic sn=0.05762780321
+ic ck=0.1437790142
+ic b0=0.8936889127
+ic in=2.750732841
+ic qp=-0.7206816737
+ic ip=-1.851911066
+ic Lip:1=0.0184205038
+ic Lsip:1=0.01870520275
+ic Lqp:1=-0.03962319065
+ic Lsqp:1=-0.03756321173
+ic Lin:1=-0.01802246281
+ic Lsin:1=-0.01890169535
+ic Lqn:1=0.03903123708
+ic Lsqn:1=0.03782480547
+save ip qp in qn oip oqp oin oqn dip dqp din dqn fip fqp fin fqn aip aqp ain aqn bip bqp bin bqn Lip:1 Lsip:1 VDD:p
+save vc vb sn ck mi0p mi0n mq0p mq0n mi1p mi1n mq1p mq1n mi2p mi2n mq2p mq2n mi3p mi3n mq3p mq3n
+pss (ip in) pss fund=13G harms=24 tstab=10n maxstep=0.25p errpreset=conservative maxperiods=45
+pn (ip in) pnoise start=10k stop=100M dec=6 sweeptype=relative relharmnum=1 maxsideband=42 noisetype=timeaverage noiseout=[pm]

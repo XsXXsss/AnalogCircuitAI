@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="960" viewBox="0 0 1430 960" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>RF tap, limiter and bias generators</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="46" fill="#005f9e" font-size="28" font-weight="700" text-anchor="start">08</text>
+<text x="93" y="46" fill="#122334" font-size="29" font-weight="700" text-anchor="start">RF tap, limiter and bias generators</text>
+<text x="1398" y="45" fill="#475f72" font-size="18" font-weight="700" text-anchor="end">P13R6_BUF   /   P13R6_BIAS</text>
+<polyline points="32,67 1398,67" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="32" y="937" fill="#475f72" font-size="17" font-weight="400" text-anchor="start">The three balancing capacitors terminate the other phases. Inverter pairs use complementary NMOS and PMOS devices with rail-tied bodies.</text>
+<text x="1398" y="937" fill="#005f9e" font-size="17" font-weight="700" text-anchor="end">PLL13   /   R6</text>
+<polyline points="32,912 1398,912" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="106" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Capacitive pickup and four-stage limiter</text>
+<text x="1398" y="106" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">ip    /    high-impedance observation                         ck    /    divider input</text>
+<text x="58" y="280" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">ip</text>
+<g id="Csn"><title>Csn (ip sn) cfmom_2t nr=16 lr=1.695u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="58,292 171,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="181,292 509,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="171,277 171,307" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="181,277 181,307" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="176" y="269" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Csn</text>
+</g>
+<circle cx="303" cy="292" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Rsn"><title>Rsn (sn vc) rupolym w=2u l=3.69u multi=1</title>
+<polyline points="303,167 303,206 311,211 295,217 311,223 295,229 311,235 295,241 311,247 303,252 303,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="328" y="235" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rsn</text>
+</g>
+<text x="303" y="158" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="414" cy="292" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Csh"><title>Csh (sn vss) cfmom_2t nr=24 lr=2.77u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="414,292 414,344" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="414,354 414,406" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="399,344 429,344" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="399,354 429,354" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="439" y="355" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Csh</text>
+</g>
+<polyline points="401,406 427,406" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="405,411 423,411" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="409,416 419,416" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="357" y="280" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">sn</text>
+<g id="Msnp"><title>Msnp (b0 sn vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=4</title>
+</g>
+<g id="Msnn"><title>Msnn (b0 sn vss vss) nch_mac w=1.665u l=30n nf=1 multi=3</title>
+</g>
+<polyline points="538,269 580,292 538,315 538,269" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="586" cy="292" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="509,292 538,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="592,292 615,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="562" y="257" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msn*</text>
+<polyline points="615,292 736,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="675.5" y="315" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">b0</text>
+<g id="Msn1p"><title>Msn1p (b1 b0 vdd vdd) pch_mac w=1.75u l=30n nf=1 multi=6</title>
+</g>
+<g id="Msn1n"><title>Msn1n (b1 b0 vss vss) nch_mac w=1.75u l=30n nf=1 multi=4</title>
+</g>
+<polyline points="765,269 807,292 765,315 765,269" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="813" cy="292" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="736,292 765,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="819,292 842,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="789" y="257" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msn1*</text>
+<polyline points="842,292 963,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="902.5" y="315" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">b1</text>
+<g id="Msn2p"><title>Msn2p (b2 b1 vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=6</title>
+</g>
+<g id="Msn2n"><title>Msn2n (b2 b1 vss vss) nch_mac w=1.875u l=30n nf=1 multi=4</title>
+</g>
+<polyline points="992,269 1034,292 992,315 992,269" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1040" cy="292" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="963,292 992,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1046,292 1069,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1016" y="257" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msn2*</text>
+<polyline points="1069,292 1190,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1129.5" y="315" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">b2</text>
+<g id="Msn3p"><title>Msn3p (ck b2 vdd vdd) pch_mac w=1.78u l=30n nf=1 multi=8</title>
+</g>
+<g id="Msn3n"><title>Msn3n (ck b2 vss vss) nch_mac w=1.9u l=30n nf=1 multi=5</title>
+</g>
+<polyline points="1219,269 1261,292 1219,315 1219,269" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1267" cy="292" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="1190,292 1219,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1273,292 1296,292" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1243" y="257" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Msn3*</text>
+<text x="1304" y="298" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">ck</text>
+<text x="677" y="359" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">in</text>
+<g id="Csnin"><title>Csnin (in vss) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="677,368 677,411" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="677,421 677,464" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="662,411 692,411" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="662,421 692,421" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="702" y="422" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Csnin</text>
+</g>
+<polyline points="664,464 690,464" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="668,469 686,469" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="672,474 682,474" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="904" y="359" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">qp</text>
+<g id="Csnqp"><title>Csnqp (qp vss) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="904,368 904,411" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="904,421 904,464" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="889,411 919,411" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="889,421 919,421" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="929" y="422" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Csnqp</text>
+</g>
+<polyline points="891,464 917,464" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="895,469 913,469" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="899,474 909,474" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="1131" y="359" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">qn</text>
+<g id="Csnqn"><title>Csnqn (qn vss) cfmom_2t nr=16 lr=1.475u w=50n s=50n stm=1 spm=3 multi=1</title>
+<polyline points="1131,368 1131,411" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1131,421 1131,464" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1116,411 1146,411" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1116,421 1146,421" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1156" y="422" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Csnqn</text>
+</g>
+<polyline points="1118,464 1144,464" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1122,469 1140,469" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1126,474 1136,474" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,541 1398,541" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="565" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Supply-derived bias references</text>
+<text x="1398" y="565" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">vc    /    RF return                          vb    /    gate bias                          cm    /    sampler and integrator</text>
+<polyline points="141,650 175,650" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="158" y="641" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Rvcv"><title>Rvcv (vdd vc) rupolym w=2u l=2.38u multi=2</title>
+<polyline points="158,650 158,683 166,688 150,694 166,700 150,706 166,712 150,718 166,724 158,729 158,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="183" y="712" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rvcv</text>
+</g>
+<polyline points="158,759 322,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="158" cy="759" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="239" y="747" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vc</text>
+<g id="Rvcg"><title>Rvcg (vc vss) rupolym w=2u l=2.38u multi=2</title>
+<polyline points="158,759 158,791 166,796 150,802 166,808 150,814 166,820 150,826 166,832 158,837 158,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="183" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rvcg</text>
+</g>
+<polyline points="145,869 171,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="149,874 167,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="153,879 163,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Cvc"><title>Cvc (vc vss) cfmom_2t nr=160 lr=20.365u w=50n s=50n stm=1 spm=5 multi=8</title>
+<polyline points="322,759 322,809" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="322,819 322,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="307,809 337,809" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="307,819 337,819" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="347" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cvc</text>
+</g>
+<polyline points="309,869 335,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="313,874 331,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="317,879 327,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="600,650 634,650" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="617" y="641" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Rvbv"><title>Rvbv (vdd vb) rupolym w=2u l=2.38u multi=2</title>
+<polyline points="617,650 617,683 625,688 609,694 625,700 609,706 625,712 609,718 625,724 617,729 617,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="642" y="712" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rvbv</text>
+</g>
+<polyline points="617,759 781,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="617" cy="759" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="698" y="747" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vb</text>
+<g id="Rvbg"><title>Rvbg (vb vss) rupolym w=2u l=2.38u multi=2</title>
+<polyline points="617,759 617,791 625,796 609,802 625,808 609,814 625,820 609,826 625,832 617,837 617,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="642" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rvbg</text>
+</g>
+<polyline points="604,869 630,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="608,874 626,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="612,879 622,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Cvb"><title>Cvb (vb vss) cfmom_2t nr=160 lr=20.365u w=50n s=50n stm=1 spm=5 multi=10</title>
+<polyline points="781,759 781,809" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="781,819 781,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="766,809 796,809" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="766,819 796,819" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="806" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cvb</text>
+</g>
+<polyline points="768,869 794,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="772,874 790,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="776,879 786,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1059,650 1093,650" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="1076" y="641" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<g id="Rcmv"><title>Rcmv (vdd cm) rupolym w=2u l=3.21u multi=3</title>
+<polyline points="1076,650 1076,683 1084,688 1068,694 1084,700 1068,706 1084,712 1068,718 1084,724 1076,729 1076,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1101" y="712" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rcmv</text>
+</g>
+<polyline points="1076,759 1240,759" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1076" cy="759" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1157" y="747" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">cm</text>
+<g id="Rcmg"><title>Rcmg (cm vss) rupolym w=2u l=3.21u multi=3</title>
+<polyline points="1076,759 1076,791 1084,796 1068,802 1084,808 1068,814 1084,820 1068,826 1084,832 1076,837 1076,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1101" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Rcmg</text>
+</g>
+<polyline points="1063,869 1089,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1067,874 1085,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1071,879 1081,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Ccm"><title>Ccm (cm vss) cfmom_2t nr=160 lr=20.725u w=50n s=50n stm=1 spm=5 multi=19</title>
+<polyline points="1240,759 1240,809" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1240,819 1240,869" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1225,809 1255,809" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1225,819 1255,819" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1265" y="820" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Ccm</text>
+</g>
+<polyline points="1227,869 1253,869" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1231,874 1249,874" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1235,879 1245,879" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,74 @@
+simulator lang=spectre
+global 0
+include "toplevel.scs" section=top_tt
+options0 options temp=27 reltol=2e-5 vabstol=1e-7 iabstol=1e-12 maxnotes=8 maxwarns=15
+saveOptions options save=selected
+VDD (vdd 0) vsource dc=.9
+VREF (ref 0) vsource type=pulse val0=0 val1=.9 delay=0.699200000n rise=12p fall=12p width=1988p period=4n edgetype=halfsine
+Vc0 (c0 0) vsource dc=0
+Vc1 (c1 0) vsource dc=0.9
+Vc2 (c2 0) vsource dc=0.9
+Vc3 (c3 0) vsource dc=0
+Vp0 (p0 0) vsource dc=0
+Vp1 (p1 0) vsource dc=0.9
+Vp2 (p2 0) vsource dc=0
+include "pll13_flat.scs"
+ic vt=0.4422 ci=0.4422 vp=0.45 v2=0.45 v1=.45 ld=0.9 ub=.9 db=.9 ux=.9 dx=.9 cm=.45
+ic dv2=0 dv4=0 fbb=.9 z0=0.9 z1=0 z2=0.9 z3=0 z4=0.9 z5=0.9 z6=0
+ic qn=1.367699583
+ic oip=0.5336422625
+ic oqp=0.2524524947
+ic oin=0.2772686444
+ic oqn=0.5843070237
+ic dip=2.007967637
+ic dqp=1.159316823
+ic din=-1.177465892
+ic dqn=-0.3414756087
+ic fip=0.7326546572
+ic fqp=0.565684006
+ic fin=0.0833179304
+ic fqn=0.2645119238
+ic aip=1.104351566
+ic aqp=0.4948290937
+ic ain=0.6958123914
+ic aqn=1.308170009
+ic bip=0.3406665608
+ic bqp=0.7259122331
+ic bin=0.5990936241
+ic bqn=0.1351230925
+ic vc=0.4122915024
+ic vb=0.44999876
+ic sn=0.1030530966
+ic ck=0.1246223976
+ic mi0p=0.6482100277
+ic mi0n=0.1710910165
+ic mq0p=0.5220619819
+ic mq0n=0.3009370562
+ic mi1p=0.008953902276
+ic mi1n=-0.009970162011
+ic mq1p=-0.01626836328
+ic mq1n=0.01798280675
+ic mi2p=0.008899289337
+ic mi2n=-0.01005983356
+ic mq2p=-0.01636629497
+ic mq2n=0.01794179089
+ic mi3p=0.6393010219
+ic mi3n=0.1628067917
+ic mq3p=0.5140924838
+ic mq3n=0.2916899279
+ic in=2.339554986
+ic qp=-0.5481071506
+ic ip=-1.494699821
+ic Lip:1=0.01566414156
+ic Lsip:1=0.01578698211
+ic Lqp:1=-0.03356079489
+ic Lsqp:1=-0.03136534084
+ic Lin:1=-0.01561150526
+ic Lsin:1=-0.01582862309
+ic Lqn:1=0.03326884041
+ic Lsqn:1=0.03149215102
+save ip in qp qn ref fb vt vp v1 v2 ci acq VDD:p
+save oip oqp oin oqn dip dqp din dqn fip fqp fin fqn aip aqp ain aqn bip bqp bin bqn Lip:1 Lsip:1
+save sn ck dv2 ck4 z3 z5 z6 div13 uq dq uout dout ux dx rst uob dop sample wide res ressb cm vb vc ld gs gd
+pss pss fund=250M harms=160 tstab=8n errpreset=moderate method=traponly tstabmethod=traponly maxstep=0.2p lteminstep=0p maxperiods=32 lteratio=8 steadyratio=.002
+pn (qp qn) pnoise start=10k stop=100M dec=5 sweeptype=relative relharmnum=52 maxsideband=104 noisetype=timeaverage noiseout=[pm] pnoisemethod=fullspectrum

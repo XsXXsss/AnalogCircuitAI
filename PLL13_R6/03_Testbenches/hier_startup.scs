@@ -1,0 +1,44 @@
+simulator lang=spectre
+global 0
+include "toplevel.scs" section=top_tt
+options0 options temp=27 reltol=6e-5 vabstol=1e-7 iabstol=1e-12 maxnotes=8 maxwarns=15
+saveOptions options save=selected
+rack options try_fast_op=no dc_pivot_check=yes
+include "PLL13_SR_TT_R6.scs"
+VDD (vdd 0) vsource dc=.9
+VREF (ref 0) vsource type=pulse val0=0 val1=.9 delay=1.042000000n rise=12p fall=12p width=1988p period=4n edgetype=halfsine
+Vc0 (c0 0) vsource dc=0
+Vc1 (c1 0) vsource dc=0.9
+Vc2 (c2 0) vsource dc=0.9
+Vc3 (c3 0) vsource dc=0
+Vp0 (p0 0) vsource dc=0
+Vp1 (p1 0) vsource dc=0.9
+Vp2 (p2 0) vsource dc=0
+DUT (vdd 0 ref ip in qp qn fb vt c0 c1 c2 c3 p0 p1 p2) PLL13_SR_TT_R6
+ic vt=0.45
+ic DUT.XLF.ci=0.45
+ic DUT.vp=0.45
+ic DUT.XLF.v2=0.45
+ic DUT.XLF.v1=.45
+ic DUT.XDET.ld=0
+ic DUT.XPD.ub=.9
+ic DUT.XPD.db=.9
+ic DUT.XPD.ux=.9
+ic DUT.XPD.dx=.9
+ic DUT.vb=.45
+ic DUT.vc=.45
+ic DUT.cm=.45
+ic DUT.XDIV.dv2=0
+ic DUT.XDIV.dv4=0
+ic DUT.XDIV.fbb=.9
+ic DUT.XDIV.z0=0.9
+ic DUT.XDIV.z1=0
+ic DUT.XDIV.z2=0.9
+ic DUT.z3=0
+ic DUT.XDIV.z4=0.9
+ic DUT.z5=0.9
+ic DUT.XDIV.z6=0
+ic ip=.45005
+ic in=.44995
+save ip in qp qn ref fb vt DUT.vp DUT.ck DUT.XDIV.dv2 DUT.XDIV.ck4 DUT.uout DUT.dout DUT.XDET.acq VDD:p
+tran tran stop=76n maxstep=0.48p strobeperiod=5p method=traponly errpreset=moderate lteratio=30

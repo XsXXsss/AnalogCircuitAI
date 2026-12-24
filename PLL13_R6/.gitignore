@@ -1,0 +1,9 @@
+work/
+*.raw/
+*.log
+*.fc
+*.pss
+toplevel.scs
+*.env
+__pycache__/
+*.py[cod]

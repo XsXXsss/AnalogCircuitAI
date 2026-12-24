@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1590" height="1130" viewBox="0 0 1590 1130" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Charge pump and dual-path loop filter</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="46" fill="#005f9e" font-size="28" font-weight="700" text-anchor="start">05</text>
+<text x="93" y="46" fill="#122334" font-size="29" font-weight="700" text-anchor="start">Charge pump and dual-path loop filter</text>
+<text x="1558" y="45" fill="#475f72" font-size="18" font-weight="700" text-anchor="end">P13R6_LF</text>
+<polyline points="32,67 1558,67" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="32" y="1107" fill="#475f72" font-size="17" font-weight="400" text-anchor="start">Blue vt is the integral control VI in the report. PMOS bodies connect to vdd and NMOS bodies to vss. Asterisks denote CMOS gates.</text>
+<text x="1558" y="1107" fill="#005f9e" font-size="17" font-weight="700" text-anchor="end">PLL13   /   R6</text>
+<polyline points="32,1082 1558,1082" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="104" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Charge steering and sampling</text>
+<text x="1558" y="104" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">S1    /    tracking and acquisition                           S2    /    common-mode reset</text>
+<g id="Mubop"><title>Mubop (uob uout vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=6</title>
+</g>
+<g id="Mubon"><title>Mubon (uob uout vss vss) nch_mac w=1.875u l=30n nf=1 multi=4</title>
+</g>
+<polyline points="117,202 159,225 117,248 117,202" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="165" cy="225" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="88,225 117,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="171,225 194,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="141" y="190" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Mubo*</text>
+<text x="80" y="231" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">uout</text>
+<polyline points="194,225 264,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="229.0" y="248" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">uob</text>
+<g id="Mubdp"><title>Mubdp (uop uob vdd vdd) pch_mac w=1.93u l=30n nf=1 multi=7</title>
+</g>
+<g id="Mubdn"><title>Mubdn (uop uob vss vss) nch_mac w=1.8u l=30n nf=1 multi=5</title>
+</g>
+<polyline points="293,202 335,225 293,248 293,202" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="341" cy="225" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="264,225 293,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="347,225 370,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="317" y="190" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Mubd*</text>
+<text x="378" y="231" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">uop</text>
+<g id="Mdbop"><title>Mdbop (dob dout vdd vdd) pch_mac w=1.875u l=30n nf=1 multi=6</title>
+</g>
+<g id="Mdbon"><title>Mdbon (dob dout vss vss) nch_mac w=1.875u l=30n nf=1 multi=4</title>
+</g>
+<polyline points="117,367 159,390 117,413 117,367" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="165" cy="390" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="88,390 117,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="171,390 194,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="141" y="355" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Mdbo*</text>
+<text x="80" y="396" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">dout</text>
+<polyline points="194,390 264,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="229.0" y="413" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">dob</text>
+<g id="Mdbdp"><title>Mdbdp (dop dob vdd vdd) pch_mac w=1.93u l=30n nf=1 multi=7</title>
+</g>
+<g id="Mdbdn"><title>Mdbdn (dop dob vss vss) nch_mac w=1.8u l=30n nf=1 multi=5</title>
+</g>
+<polyline points="293,367 335,390 293,413 293,367" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="341" cy="390" r="5.8" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="264,390 293,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="347,390 370,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="317" y="355" fill="#475f72" font-size="15" font-weight="400" text-anchor="middle">Mdbd*</text>
+<text x="378" y="396" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">dop</text>
+<g id="Mpump"><title>Mpump (v1 uob vdd vdd) pch_mac w=1.74u l=100n nf=1 multi=6</title>
+<polyline points="570,199 570,208 550,208 550,242 570,242 570,251" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="550,206 550,244" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="542,203 542,247" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="524,225 542,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="536" cy="225" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="524,225 509,225" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="502" y="231" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">uob</text>
+<text x="581" y="231" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mpump</text>
+</g>
+<g id="Mdrain"><title>Mdrain (v1 dop vss vss) nch_mac w=1.875u l=100n nf=1 multi=4</title>
+<polyline points="570,364 570,373 550,373 550,407 570,407 570,416" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="550,371 550,409" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="542,368 542,412" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="524,390 542,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="524,390 509,390" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="502" y="396" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">dop</text>
+<text x="581" y="396" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mdrain</text>
+</g>
+<polyline points="570,162 570,199" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="553,162 587,162" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="570" y="153" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="570,251 570,364" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="570,416 570,457" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="557,457 583,457" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="561,462 579,462" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="565,467 575,467" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="570,303 700,303" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="570" cy="303" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="641" y="291" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v1</text>
+<g id="Cone"><title>Cone (v1 vss) cfmom_2t nr=160 lr=11.035u w=50n s=50n stm=1 spm=5 multi=2</title>
+<polyline points="700,303 700,375" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="700,385 700,457" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="685,375 715,375" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="685,385 715,385" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="725" y="386" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cone</text>
+</g>
+<polyline points="687,457 713,457" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="691,462 709,462" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="695,467 705,467" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Msmalln"><title>Msmalln (v1 sample v2 vss) nch_mac w=1.1u l=30n nf=1 multi=1</title>
+<polyline points="839,200 839,209 819,209 819,243 839,243 839,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="819,207 819,245" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="811,204 811,248" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="793,226 811,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="793,226 778,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="771" y="232" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">sample</text>
+<text x="850" y="232" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Msmalln</text>
+</g>
+<g id="Msmallp"><title>Msmallp (v1 sampleb v2 vdd) pch_mac w=1.705u l=30n nf=1 multi=1</title>
+<polyline points="1011,200 1011,209 1031,209 1031,243 1011,243 1011,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1031,207 1031,245" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1039,204 1039,248" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1057,226 1039,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1045" cy="226" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="1057,226 1072,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1079" y="232" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">sampleb</text>
+<text x="1000" y="232" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Msmallp</text>
+</g>
+<polyline points="839,200 839,168 1011,168 1011,200" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="925,168 925,145" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="925" cy="168" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="839,252 839,284 1011,284 1011,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="925,284 925,307" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="925" cy="284" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="925" y="136" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v1</text>
+<text x="925" y="329" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v2</text>
+<text x="1059" y="304" fill="#006e62" font-size="16" font-weight="700" text-anchor="middle">S1   /   Track</text>
+<g id="Mwiden"><title>Mwiden (v1 wide v2 vss) nch_mac w=1.75u l=30n nf=1 multi=4</title>
+<polyline points="1303,200 1303,209 1283,209 1283,243 1303,243 1303,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1283,207 1283,245" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1275,204 1275,248" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1257,226 1275,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1257,226 1242,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1235" y="232" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">wide</text>
+<text x="1314" y="232" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mwiden</text>
+</g>
+<g id="Mwidep"><title>Mwidep (v1 wideb v2 vdd) pch_mac w=1.81u l=30n nf=1 multi=6</title>
+<polyline points="1445,200 1445,209 1465,209 1465,243 1445,243 1445,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1465,207 1465,245" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1473,204 1473,248" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1491,226 1473,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1479" cy="226" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="1491,226 1506,226" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1513" y="232" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">wideb</text>
+<text x="1434" y="232" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mwidep</text>
+</g>
+<polyline points="1303,200 1303,168 1445,168 1445,200" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1374,168 1374,145" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1374" cy="168" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="1303,252 1303,284 1445,284 1445,252" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1374,284 1374,307" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1374" cy="284" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1374" y="136" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v1</text>
+<text x="1374" y="329" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v2</text>
+<text x="1508" y="304" fill="#006e62" font-size="16" font-weight="700" text-anchor="middle">S1   /   Acquire</text>
+<g id="Msetn"><title>Msetn (v1 res cm vss) nch_mac w=2u l=30n nf=1 multi=11</title>
+<polyline points="1088,440 1088,449 1068,449 1068,483 1088,483 1088,492" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1068,447 1068,485" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1060,444 1060,488" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1042,466 1060,466" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1042,466 1027,466" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1020" y="472" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">res</text>
+<text x="1099" y="472" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Msetn</text>
+</g>
+<g id="Msetp"><title>Msetp (v1 ressb cm vdd) pch_mac w=1.94u l=30n nf=1 multi=17</title>
+<polyline points="1230,440 1230,449 1250,449 1250,483 1230,483 1230,492" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1250,447 1250,485" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1258,444 1258,488" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="1276,466 1258,466" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1264" cy="466" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<polyline points="1276,466 1291,466" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1298" y="472" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">ressb</text>
+<text x="1219" y="472" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Msetp</text>
+</g>
+<polyline points="1088,440 1088,408 1230,408 1230,440" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1159,408 1159,385" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1159" cy="408" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="1088,492 1088,524 1230,524 1230,492" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1159,524 1159,547" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="1159" cy="524" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1159" y="376" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v1</text>
+<text x="1159" y="569" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">cm</text>
+<text x="1293" y="544" fill="#006e62" font-size="16" font-weight="700" text-anchor="middle">S2   /   Reset</text>
+<polyline points="32,618 1558,618" fill="none" stroke="#c5d2da" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="642" fill="#006e62" font-size="20" font-weight="700" text-anchor="start">Proportional RC and transconductance integrator</text>
+<text x="1558" y="642" fill="#475f72" font-size="17" font-weight="400" text-anchor="end">vp     /     proportional output                                      vt     /     integral output</text>
+<g id="Rpole"><title>Rpole (v2 vp) rupolym w=2u l=6.1u multi=1</title>
+<polyline points="110,849 234,849 239,857 245,841 251,857 257,841 263,857 269,841 275,857 280,849 562,849" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="257" y="826" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rpole</text>
+</g>
+<text x="110" y="837" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">v2</text>
+<g id="Ctwo"><title>Ctwo (v2 vss) cfmom_2t nr=120 lr=14.315u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="110,849 110,906" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,916 110,974" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="95,906 125,906" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="95,916 125,916" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="135" y="917" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Ctwo</text>
+</g>
+<polyline points="97,974 123,974" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="101,979 119,979" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="105,984 115,984" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="406" cy="849" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<g id="Cpole"><title>Cpole (vp vss) cfmom_2t nr=160 lr=21.045u w=50n s=50n stm=1 spm=5 multi=1</title>
+<polyline points="406,849 406,906" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="406,916 406,974" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="391,906 421,906" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="391,916 421,916" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="431" y="917" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cpole</text>
+</g>
+<polyline points="393,974 419,974" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="397,979 415,979" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="401,984 411,984" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<text x="485" y="837" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vp</text>
+<g id="Mlds"><title>Mlds (gd gd vdd vdd) pch_mac w=1.61u l=460n nf=1 multi=5</title>
+<polyline points="608,714 608,723 628,723 628,757 608,757 608,766" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="628,721 628,759" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="636,718 636,762" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="654,740 636,740" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="642" cy="740" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<text x="597" y="746" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Mlds</text>
+</g>
+<g id="Mldr"><title>Mldr (ci gd vdd vdd) pch_mac w=1.61u l=460n nf=1 multi=5</title>
+<polyline points="944,714 944,723 924,723 924,757 944,757 944,766" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="924,721 924,759" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="916,718 916,762" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="898,740 916,740" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="910" cy="740" r="5.2" fill="white" stroke="#122334" stroke-width="1"/>
+<text x="955" y="746" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mldr</text>
+</g>
+<polyline points="608,714 608,699 944,699 944,714" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="759,699 793,699" fill="none" stroke="#122334" stroke-width="3" stroke-linejoin="round"/>
+<text x="776" y="690" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vdd</text>
+<polyline points="654,740 898,740" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="608,791 699,791 699,740" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="699" cy="740" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="765" y="728" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">gd</text>
+<g id="Mins"><title>Mins (gd vp gs vss) nch_mac w=1.735u l=460n nf=1 multi=3</title>
+<polyline points="608,823 608,832 588,832 588,866 608,866 608,875" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="588,830 588,868" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="580,827 580,871" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="562,849 580,849" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="619" y="855" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mins</text>
+</g>
+<g id="Minr"><title>Minr (ci cm gs vss) nch_mac w=1.735u l=460n nf=1 multi=3</title>
+<polyline points="944,823 944,832 964,832 964,866 944,866 944,875" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="964,830 964,868" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="972,827 972,871" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="990,849 972,849" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="990,849 1005,849" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1012" y="855" fill="#005f9e" font-size="18" font-weight="700" text-anchor="start">cm</text>
+<text x="933" y="855" fill="#122334" font-size="16" font-weight="500" text-anchor="end">Minr</text>
+</g>
+<polyline points="608,766 608,823" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="608,875 608,922" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="608" cy="791" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="944,766 944,823" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="944,875 944,922" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="944" cy="791" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="608,922 944,922" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="736" y="910" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">gs</text>
+<circle cx="776" cy="922" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<polyline points="776,922 776,957" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<g id="Mtail"><title>Mtail (gs cm vss vss) nch_mac w=820.00n l=460n nf=1 multi=1</title>
+<polyline points="776,957 776,966 756,966 756,1000 776,1000 776,1009" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="756,964 756,1002" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="748,961 748,1005" fill="none" stroke="#122334" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="730,983 748,983" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="730,983 715,983" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="708" y="989" fill="#005f9e" font-size="18" font-weight="700" text-anchor="end">cm</text>
+<text x="787" y="989" fill="#122334" font-size="16" font-weight="500" text-anchor="start">Mtail</text>
+</g>
+<polyline points="776,1009 776,1041" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="763,1041 789,1041" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="767,1046 785,1046" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="771,1051 781,1051" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Rfour"><title>Rfour (ci vt) rupolym w=2u l=2.59u multi=3</title>
+<polyline points="944,791 1259,791 1264,799 1270,783 1276,799 1282,783 1288,799 1294,783 1300,799 1305,791 1461,791" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="1282" y="768" fill="#122334" font-size="16" font-weight="400" text-anchor="middle">Rfour</text>
+</g>
+<circle cx="1128" cy="791" r="4.2" fill="#122334" stroke="#122334" stroke-width="1"/>
+<text x="1084" y="778" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">ci</text>
+<text x="1461" y="778" fill="#005f9e" font-size="18" font-weight="700" text-anchor="middle">vt</text>
+<g id="Cint"><title>Cint (ci vss) cfmom_2t nr=160 lr=21.635u w=50n s=50n stm=1 spm=5 multi=59</title>
+<polyline points="1128,791 1128,877" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1128,887 1128,974" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1113,877 1143,877" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1113,887 1143,887" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1153" y="888" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cint</text>
+</g>
+<polyline points="1115,974 1141,974" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1119,979 1137,979" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1123,984 1133,984" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<g id="Cfour"><title>Cfour (vt vss) cfmom_2t nr=160 lr=21.045u w=50n s=50n stm=1 spm=5 multi=4</title>
+<polyline points="1461,791 1461,877" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1461,887 1461,974" fill="none" stroke="#122334" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="1446,877 1476,877" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="1446,887 1476,887" fill="none" stroke="#122334" stroke-width="3.8" stroke-linejoin="round"/>
+<text x="1486" y="888" fill="#122334" font-size="16" font-weight="400" text-anchor="start">Cfour</text>
+</g>
+<polyline points="1448,974 1474,974" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1452,979 1470,979" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1456,984 1466,984" fill="none" stroke="#122334" stroke-width="2" stroke-linejoin="round"/>
+</svg>
